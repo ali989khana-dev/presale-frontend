@@ -1,0 +1,354 @@
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import {
+  usePublicClient,
+  useAccount,
+  useWalletClient,
+  useChainId
+} from 'wagmi';
+import { useQuery } from '@tanstack/react-query';
+import { getContractAddresses } from '@/lib/web3Config';
+import PaymentReceiverABI from '@/abis/PaymentReceiver.json';
+import { toast } from 'sonner';
+import {
+  trackButtonClick,
+  trackReferral,
+  trackPresaleAction
+} from '@/lib/analytics';
+import { wrapButtonWithStaging } from '@/utils/staging';
+
+interface ReferralProps {
+  propsWalletAddress: string;
+  renderTopBar: boolean;
+}
+
+export default function Referral({
+  propsWalletAddress,
+  renderTopBar
+}: ReferralProps) {
+  const walletAddress = propsWalletAddress;
+  const { address: userAddress } = useAccount();
+  const publicClient = usePublicClient();
+  const { data: walletClient } = useWalletClient();
+  const chainId = useChainId();
+  const [tweetUrl, setTweetUrl] = useState('');
+  const [isValidating, setIsValidating] = useState(false);
+  const [isActivating, setIsActivating] = useState(false);
+  const [hasExtraBones, setHasExtraBones] = useState(false);
+  const [capEnabled, setCapEnabled] = useState<boolean | null>(null);
+
+  // Get the appropriate contract addresses for the current network
+  const networkContracts = getContractAddresses(chainId);
+  const paymentReceiverAddress = networkContracts?.PaymentReceiverAddress;
+
+  // Query to check if user has extra bones activated
+  const { data: extraBonesStatus, refetch: refetchExtraBones } = useQuery({
+    queryKey: ['extraBones', userAddress, chainId],
+    queryFn: async () => {
+      if (!userAddress || !publicClient) {
+        // toast.error('No userAddress or publicClient, returning false');
+        return false;
+      }
+
+      if (
+        !paymentReceiverAddress ||
+        paymentReceiverAddress === '0x0000000000000000000000000000000000000000'
+      ) {
+        // toast.error(
+        //   `Payment receiver contract not deployed on this network (Chain ID: ${chainId})`
+        // );
+        return false;
+      }
+
+      try {
+        let hasExtraBones = false;
+
+        // Method 1: Try hasExtraBones function
+        try {
+          hasExtraBones = (await publicClient?.readContract({
+            address: paymentReceiverAddress as `0x${string}`,
+            abi: PaymentReceiverABI.abi,
+            functionName: 'hasExtraBones',
+            args: [userAddress]
+          })) as boolean;
+        } catch (error1) {
+          console.error('Error calling hasExtraBones function:', error1);
+
+          // Method 2: Try userExtraBones mapping
+          try {
+            hasExtraBones = (await publicClient?.readContract({
+              address: paymentReceiverAddress as `0x${string}`,
+              abi: PaymentReceiverABI.abi,
+              functionName: 'userExtraBones',
+              args: [userAddress]
+            })) as boolean;
+          } catch (error2) {
+            console.error('Error calling userExtraBones mapping:', error2);
+            hasExtraBones = false;
+          }
+        }
+
+        return hasExtraBones;
+      } catch (error) {
+        console.error('Error checking extra bones status:', error);
+        return false;
+      }
+    },
+    enabled:
+      !!userAddress &&
+      !!publicClient &&
+      !!paymentReceiverAddress &&
+      paymentReceiverAddress !== '0x0000000000000000000000000000000000000000',
+    refetchInterval: 5000, // Refetch every 5 seconds
+    staleTime: 0 // Always consider data stale
+  });
+
+  // Query bonusDistributionCapEnabled to gate activation when disabled
+  const { data: capStatus } = useQuery({
+    queryKey: ['bonusCapEnabled', chainId],
+    queryFn: async () => {
+      if (
+        !publicClient ||
+        !paymentReceiverAddress ||
+        paymentReceiverAddress === '0x0000000000000000000000000000000000000000'
+      ) {
+        return false;
+      }
+      try {
+        const enabled = await publicClient.readContract({
+          address: paymentReceiverAddress as `0x${string}`,
+          abi: PaymentReceiverABI.abi,
+          functionName: 'bonusDistributionCapEnabled'
+        });
+        return Boolean(enabled);
+      } catch (e) {
+        return false;
+      }
+    },
+    enabled:
+      !!publicClient &&
+      !!paymentReceiverAddress &&
+      paymentReceiverAddress !== '0x0000000000000000000000000000000000000000',
+    refetchInterval: 15000,
+    staleTime: 0
+  });
+
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || window.location.origin;
+  const referralLink = `${baseUrl}?ref=${walletAddress}`;
+
+  // Update hasExtraBones state when query result changes
+  useEffect(() => {
+    setHasExtraBones(extraBonesStatus || false);
+  }, [extraBonesStatus]);
+
+  useEffect(() => {
+    if (typeof capStatus === 'boolean') setCapEnabled(capStatus);
+  }, [capStatus]);
+
+  // Auto-refresh status when user address changes
+  useEffect(() => {
+    if (userAddress) {
+      refetchExtraBones();
+    }
+  }, [userAddress, refetchExtraBones]);
+
+  const handleShare = async () => {
+    trackReferral(walletAddress, 'referral_link_shared');
+    trackPresaleAction('referral_share_attempt', 0, '5%_bonus');
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/twitter/tweet`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ walletAddress })
+        }
+      );
+
+      const data = await response.json();
+      const shareText = data.success
+        ? data.data.content
+        : `Join the presale and get 5% bonus! Use my referral link: ${referralLink}`;
+      const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+        shareText
+      )}`;
+      window.open(twitterUrl, '_blank');
+    } catch (error) {
+      const fallbackText = `Join the presale and get 5% bonus! Use my referral link: ${referralLink}`;
+      const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+        fallbackText
+      )}`;
+      window.open(twitterUrl, '_blank');
+    }
+  };
+
+  const extractTweetId = (url: string) => {
+    const match = url.match(/\/status\/(\d+)/);
+    return match ? match[1] : null;
+  };
+
+  const activateExtraBones = async () => {
+    if (!userAddress) return;
+
+    if (capEnabled === false) {
+      toast.info('Bonus is currently unavailable');
+      return;
+    }
+
+    setIsActivating(true);
+    try {
+      // Use dynamic payment receiver address based on current chain
+      if (
+        !paymentReceiverAddress ||
+        paymentReceiverAddress === '0x0000000000000000000000000000000000000000'
+      ) {
+        toast.error('Payment receiver contract not available on this network');
+        return;
+      }
+
+      if (!publicClient || !walletClient) {
+        toast.error('Public client or wallet client not found');
+        return;
+      }
+
+      const { request } = await publicClient.simulateContract({
+        address: paymentReceiverAddress as `0x${string}`,
+        abi: PaymentReceiverABI.abi,
+        functionName: 'activateExtraBones',
+        args: [],
+        account: userAddress
+      });
+
+      await walletClient.writeContract(request);
+      setHasExtraBones(true);
+      toast.success('5% bonus activated!');
+    } catch (error) {
+      console.error('Bonus activation error:', error);
+      toast.error(
+        `Failed to activate bonus: ${
+          error instanceof Error ? error.message : 'Unknown error'
+        }`
+      );
+    } finally {
+      setIsActivating(false);
+    }
+  };
+
+  const handleValidate = async () => {
+    if (!userAddress) {
+      toast.error('Please connect your wallet first');
+      return;
+    }
+
+    if (!tweetUrl.trim()) {
+      toast.error('Please enter a tweet URL');
+      return;
+    }
+
+    const tweetId = extractTweetId(tweetUrl);
+    if (!tweetId) {
+      toast.error('Invalid tweet URL format');
+      return;
+    }
+
+    setIsValidating(true);
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/twitter/tweet/${tweetId}?walletAddress=${userAddress}`
+      );
+      const data = await response.json();
+
+      if (data.verified) {
+        toast.success('Tweet verified successfully!');
+        await activateExtraBones();
+      } else {
+        toast.error('Tweet verification failed');
+      }
+    } catch (error) {
+      toast.error('Error validating tweet');
+    } finally {
+      setIsValidating(false);
+    }
+  };
+
+  useEffect(() => {
+    refetchExtraBones();
+  }, []);
+
+  return (
+    <div
+      className="referralCard"
+      style={renderTopBar ? { width: '380px' } : { width: '100%' }}
+    >
+      <div className="referralCard__border" />
+
+      <div className="referralCard__content">
+        {/* Top Row */}
+        <div className="flex items-center justify-between">
+          <p className="text-[12px] font-medium font-spaceGrotesk leading-[16px] text-white flex items-center gap-1">
+            Get 5% bonus sharing this link 🔥
+          </p>
+          <div className="flex items-center gap-1">
+            <span
+              className={`text-[12px] font-spaceGrotesk font-medium ${
+                hasExtraBones ? 'text-[#009DFF]' : 'text-[#009DFF]'
+              }`}
+            >
+              {hasExtraBones ? 'Active' : 'Inactive'}
+            </span>
+            <div
+              className={`w-[16px] h-[16px] rounded-full border flex items-center justify-center ${
+                hasExtraBones ? 'text-[#FFFFFF99]/60' : 'border-gray-400'
+              }`}
+            >
+              {hasExtraBones ? (
+                <span className="text-white text-[8px]">✓</span>
+              ) : (
+                <span className="text-[#FFFFFF99]/60 text-[12px]">i</span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Row */}
+        <div className="referralInputBar">
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              <button
+                onClick={wrapButtonWithStaging(handleShare, 'Share Referral')}
+                className="text-[#009DFF] text-[12px] font-spaceGrotesk font-medium cursor-pointer hover:text-blue-500"
+              >
+                Share
+              </button>
+              <Image
+                src="/images/presale/hero/iconshare.png"
+                alt="share icon"
+                width={16}
+                height={16}
+              />
+            </div>
+
+            <input
+              placeholder="https://x.com/post"
+              value={tweetUrl}
+              onChange={e => setTweetUrl(e.target.value)}
+              className="text-[12px] font-medium font-spaceGrotesk text-white"
+            />
+          </div>
+
+          <button
+            onClick={() => {
+              trackButtonClick('Validate Tweet for Bonus', 'referral-widget');
+              handleValidate();
+            }}
+            disabled={isValidating || isActivating}
+            className="text-white text-[12px] font-normal font-spaceGrotesk cursor-pointer hover:text-blue-500"
+          >
+            {isValidating ? 'Validating' : 'Validate'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

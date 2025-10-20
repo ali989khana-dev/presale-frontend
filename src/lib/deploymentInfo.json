@@ -1,0 +1,24 @@
+{
+  "amoy": {
+    "USDTAddress": "0x13d570544bd23E023620200aB19053704361f9F4",
+    "USDCAddress": "0x15B05F46Ff6d623e8401CD8A9F5cf0bbb72b47d5",
+    "PaymentReceiverAddress": "0x08ff68589F5AadA98e5035180c873A20bf76c93b",
+    "TokenStakingAddress": "0x9F7bC5051c9c863aeDA0B1ab277AF84a13df7499"
+  },
+  "bsctest": {
+    "USDTAddress": "0x77eF6dB25b2960CBD52773ba7e38128e20690eaf",
+    "USDCAddress": "0x67b15925Fd6bdE9e5782758702A6F8A7e1F18934",
+    "PaymentReceiverAddress": "0xb4BD97a502CFb3b74605136Cdc7dB0804514eF62",
+    "TokenStakingAddress": "0x5B6395525500e145619cb9b9a854935cEE71828E"
+  },
+  "sepolia": {
+    "MetAddress": "0xb3813BAa11112053EFF4FD60Da208FabE291c894",
+    "USDTAddress": "0x68c40aB1B5e052aD604543CB0eA1EC2aFD4Ae9e1",
+    "USDCAddress": "0x136767C25d7751E000eF72ca46E165C288C245D1",
+    "PaymentReceiverAddress": "0x4bA2c43510E9A6aDe5bf17F71Fc81C5ceFd86449",
+    "TokenStakingAddress": "0xC58C0e5b8eaa6aaE47A6B291d77D0C770e3436A1",
+    "PresaleManagerAddress": "0xeF21138729e2498CfF7350067665C0Dec77348Fd",
+    "TokenClaimAddress": "0x0AB9D5d7ad9419BDe307A148e2426235CF224Cbb",
+    "MetUserStateAddress": "0x7eD0e4d11cc86E8F5EFfc0Ae97120829e6b13f48"
+  }
+}
