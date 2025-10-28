@@ -8,11 +8,11 @@ export const handleStagingClick = (
 ) => {
   return () => {
     if (isStaging) {
-      toast.info('Coming soon', {
-        description: featureName
-          ? `${featureName} feature is coming soon!`
-          : 'This feature is coming soon!'
-      });
+      toast.info(
+        featureName
+          ? `${featureName} feature is not available in the private session`
+          : 'This feature is not available in the private session'
+      );
     } else if (originalHandler) {
       originalHandler();
     }

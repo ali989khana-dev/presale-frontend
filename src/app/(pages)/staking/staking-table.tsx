@@ -5,6 +5,7 @@ import { useUnStakeTokens } from '@/hooks/useUnStakeToken';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useWalletClient } from 'wagmi';
+import { trackUnstakeButtonClick } from '@/lib/analytics';
 
 const StakingTable = () => {
   const { data: walletClient } = useWalletClient();
@@ -149,6 +150,8 @@ const StakingTable = () => {
                           : 'text-opacity-50 text-white/70'
                       }`}
                       onClick={() => {
+                        // Track unstake button click
+                        trackUnstakeButtonClick(stake.stakeIndex);
                         unStake({
                           stakeIndex: stake.stakeIndex
                         });

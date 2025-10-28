@@ -8,7 +8,7 @@ import { sepolia, bscTestnet, polygonAmoy } from 'wagmi/chains';
 import deploymentInfo from './deploymentInfo.json';
 
 export const config = getDefaultConfig({
-  appName: 'Meta News',
+  appName: 'Metanews',
   projectId: 'YOUR_PROJECT_ID', // Get this from https://cloud.walletconnect.com
   chains: [sepolia, bscTestnet, polygonAmoy],
   transports: {

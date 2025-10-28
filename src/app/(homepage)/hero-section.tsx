@@ -1,7 +1,11 @@
+'use client';
+
 import Image from 'next/image';
 import PresaleWidget from '@/components/presale-widget/PresaleWidget';
 import InfiniteScroll from '@/components/infinite-scroll';
+import { usePresaleStats } from '@/hooks/usePresaleStats';
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 const platformsList = [
   {
@@ -35,6 +39,16 @@ const platformsList = [
 ];
 
 const HeroSection = () => {
+  const { stats, loading, error, refetch } = usePresaleStats();
+
+  // Refetch API data every 10 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetch();
+    }, 10000); // 10 seconds
+
+    return () => clearInterval(interval);
+  }, [refetch]);
   return (
     <section className="bg-black w-full">
       <div className="relative flex flex-col justify-between min-h-screen w-full overflow-hidden">
@@ -46,7 +60,7 @@ const HeroSection = () => {
           height={100}
           className="absolute inset-0 size-full max-w-[879px] max-h-[660px] object-cover z-[1px] pointer-events-none"
         />
-        <div className="relative z-10 w-full mb-4 md:mb-10 xl:mb-0 grid grid-cols-1 xl:grid-cols-3 gap-y-8 md:gap-y-0 max-w-[1300px] mx-auto pt-[149px] pb-[5rem] md:pb-4 pointer-events-none">
+        <div className="relative z-10 w-full mb-4 md:mb-10 xl:mb-0 grid grid-cols-1 xl:grid-cols-3 gap-y-8 md:gap-y-0 max-w-[1300px] mx-auto pt-28 pb-[5rem] md:pb-4 pointer-events-none">
           <div className="pt-6 col-span-1 xl:col-span-2 px-4 h-full w-full flex flex-col justify-center items-center xl:justify-start xl:items-start">
             <h1 className="font-spaceGrotesk text-white text-[48px] text-center xl:text-left md:text-[40px] xl:text-[70px] font-bold leading-[110%] tracking-[0%] xl:max-w-[612px]">
               Who Can You <span className="text-[#FEAD08]">Trust Anymore?</span>
@@ -66,17 +80,39 @@ const HeroSection = () => {
               blockchain as your proof of trust.
             </p>
 
-            <Link
-              href="/presale"
-              className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 mt-4 flex items-center justify-center text-white text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
-              style={{
-                border: '1px solid transparent',
-                borderRadius: 8,
-                background: '#FF9500'
-              }}
-            >
-              Learn About the Presale
-            </Link>
+            <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 mt-4">
+              <Link
+                href="/presale"
+                className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
+                style={{
+                  border: '1px solid transparent',
+                  borderRadius: 8,
+                  background: '#FF9500'
+                }}
+              >
+                Learn About the Presale
+              </Link>
+
+              {/* Presale Stats Box */}
+              <div className="bg-transparent border border-white/30 rounded-2xl p-4 max-w-[280px]">
+                <div className="text-white">
+                  <div className="text-sm font-medium text-white/90 tracking-wide">
+                    Confirmed presale
+                  </div>
+                  <div className="text-xl font-bold text-white mt-1">
+                    {loading ? (
+                      <span className="animate-pulse">Loading...</span>
+                    ) : error ? (
+                      <span className="text-red-400">Error loading stats</span>
+                    ) : (
+                      `Participants ${
+                        stats?.data?.totalParticipants?.toLocaleString() || '0'
+                      }`
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Right column: Presale Card */}

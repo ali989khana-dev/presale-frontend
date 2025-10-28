@@ -39,6 +39,11 @@
     },
     {
       "inputs": [],
+      "name": "BonusCapExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
       "name": "CapMustBeGreaterThanDistributed",
       "type": "error"
     },

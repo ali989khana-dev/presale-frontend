@@ -19,7 +19,8 @@ export async function fetchNativePurchaseSignature(
   stageId: string | number,
   pricePerToken: string | number,
   nonce?: bigint | number,
-  nativeAmount?: string
+  nativeAmount?: string,
+  chainId?: number
 ) {
   const response = await fetch(`${API_URL}/api/purchases/signature/native`, {
     method: 'POST',
@@ -31,13 +32,18 @@ export async function fetchNativePurchaseSignature(
       stageId,
       pricePerToken,
       nonce: nonce !== undefined ? nonce.toString() : undefined,
-      nativeAmount
+      nativeAmount,
+      chainId
     })
   });
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(errorData.message || 'Failed to fetch signature');
+    // Create a more detailed error object for supply validation
+    const error = new Error(errorData.message || 'Failed to fetch signature');
+    (error as any).data = errorData.data; // Include additional error data
+    (error as any).status = response.status;
+    throw error;
   }
 
   const data = await response.json();
@@ -60,7 +66,8 @@ export async function fetchTokenPurchaseSignature(
   amount: string | number,
   stageId: string | number,
   pricePerToken: string | number,
-  nonce?: bigint | number
+  nonce?: bigint | number,
+  chainId?: number
 ) {
   const response = await fetch(`${API_URL}/api/purchases/signature/token`, {
     method: 'POST',
@@ -73,13 +80,18 @@ export async function fetchTokenPurchaseSignature(
       amount,
       stageId,
       pricePerToken,
-      nonce: nonce !== undefined ? nonce.toString() : undefined
+      nonce: nonce !== undefined ? nonce.toString() : undefined,
+      chainId
     })
   });
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(errorData.message || 'Failed to fetch signature');
+    // Create a more detailed error object for supply validation
+    const error = new Error(errorData.message || 'Failed to fetch signature');
+    (error as any).data = errorData.data; // Include additional error data
+    (error as any).status = response.status;
+    throw error;
   }
 
   const data = await response.json();
@@ -118,4 +130,19 @@ export async function fetchWalletAddressByReferralCode(referralCode: string) {
     console.error('Error fetching wallet address by referral code:', error);
     throw new Error('Failed to fetch wallet address by referral code');
   }
+}
+
+/**
+ * Fetch current stage status information including supply details
+ * @returns Current stage status with supply information
+ */
+export async function fetchCurrentStageStatus() {
+  const response = await fetch(`${API_URL}/api/stages/status`);
+
+  if (!response.ok) {
+    throw new Error('Failed to get current stage status');
+  }
+
+  const data = await response.json();
+  return data.data;
 }

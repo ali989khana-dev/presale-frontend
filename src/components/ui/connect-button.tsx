@@ -98,7 +98,7 @@ export function ConnectButton() {
                       {account.displayName}
                     </span>
                     <span className="flex items-center gap-1 text-[16px] leading-[16px]">
-                      {Number(account.balanceFormatted)?.toFixed(2)}
+                      {/* {Number(account.balanceFormatted)?.toFixed(2)} */}
                       {chain.hasIcon && (
                         <div className="w-5 h-5">
                           {chain.iconUrl && (

@@ -13,7 +13,9 @@ import { toast } from 'sonner';
 import {
   trackButtonClick,
   trackReferral,
-  trackPresaleAction
+  trackPresaleAction,
+  trackBonusShareClick,
+  trackBonusValidateClick
 } from '@/lib/analytics';
 import { wrapButtonWithStaging } from '@/utils/staging';
 
@@ -155,6 +157,7 @@ export default function Referral({
   const handleShare = async () => {
     trackReferral(walletAddress, 'referral_link_shared');
     trackPresaleAction('referral_share_attempt', 0, '5%_bonus');
+    trackBonusShareClick(walletAddress);
 
     try {
       const response = await fetch(
@@ -340,6 +343,7 @@ export default function Referral({
           <button
             onClick={() => {
               trackButtonClick('Validate Tweet for Bonus', 'referral-widget');
+              trackBonusValidateClick(tweetUrl);
               handleValidate();
             }}
             disabled={isValidating || isActivating}

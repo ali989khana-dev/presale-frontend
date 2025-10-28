@@ -13,7 +13,7 @@ import { wrapButtonWithStaging } from '@/utils/staging';
 import { IStakingStats } from '@/hooks/useStakingStats';
 import { cn } from '@/lib/utils';
 import { useConnectModal } from '@rainbow-me/rainbowkit';
-import { trackWalletConnection } from '@/lib/analytics';
+import { trackWalletConnection, trackStakeButtonClick } from '@/lib/analytics';
 import { NETWORKS } from './presale-widget/constants';
 import { Loader2 } from 'lucide-react';
 
@@ -53,6 +53,9 @@ export function StakingModal({
           setModalState('insufficient-balance');
           return;
         }
+
+        // Track stake button click
+        trackStakeButtonClick(Number(stakeAmount), durationMonths);
 
         const result = await stake({
           amount: Number(stakeAmount),

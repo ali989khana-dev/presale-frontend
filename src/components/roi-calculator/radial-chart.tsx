@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { RadialBarChart, RadialBar, PolarRadiusAxis } from "recharts"
+import { RadialBarChart, RadialBar, PolarRadiusAxis } from 'recharts';
 
 export function ChartRadialStacked({
   currentStageROI,
@@ -10,7 +10,8 @@ export function ChartRadialStacked({
   launchPrice: number;
 }) {
   const roiPct = currentStageROI;
-  const data = [{ roi: roiPct, rest: 100 - roiPct }]
+  const visualFill = Math.min(roiPct, 100);
+  const data = [{ roi: visualFill, rest: 100 - visualFill }];
 
   return (
     <div className="w-full max-w-[200px] h-[140px] sm:h-[160px] md:h-[150px] flex flex-col items-center justify-start mx-auto">
@@ -38,29 +39,48 @@ export function ChartRadialStacked({
           <PolarRadiusAxis tick={false} tickLine={false} axisLine={false} />
 
           {/* 1) Gradient segment on the LEFT */}
-          <RadialBar dataKey="roi" stackId="a" fill="url(#roiGrad)" cornerRadius={999} className="stroke-transparent" />
+          <RadialBar
+            dataKey="roi"
+            stackId="a"
+            fill="url(#roiGrad)"
+            cornerRadius={999}
+            className="stroke-transparent"
+          />
 
           {/* 2) Black remainder on the RIGHT */}
-          <RadialBar dataKey="rest" stackId="a" fill="#000000" cornerRadius={999} className="stroke-transparent" />
+          <RadialBar
+            dataKey="rest"
+            stackId="a"
+            fill="#000000"
+            cornerRadius={999}
+            className="stroke-transparent"
+          />
         </RadialBarChart>
 
         {/* Center value + small '!' puck */}
         <div className="absolute inset-0 flex items-center justify-center -translate-y-1">
           <span
             className="text-white font-bold tabular-nums text-sm sm:text-base md:text-lg"
-            style={{ fontFamily: "Space Grotesk, sans-serif", lineHeight: "52px" }}
+            style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              lineHeight: '52px'
+            }}
           >
             {currentStageROI}%
           </span>
 
           {/* tiny ring with "!" slightly below the text */}
           <div className="absolute top-[70%] left-1/2 -translate-x-1/2 w-3 h-3 sm:w-4 sm:h-4 rounded-full border border-white/35 flex items-center justify-center">
-            <span className="text-white/45 text-[10px] sm:text-[12px] leading-none">!</span>
+            <span className="text-white/45 text-[10px] sm:text-[12px] leading-none">
+              !
+            </span>
           </div>
         </div>
       </div>
 
-      <p className="text-center text-xs sm:text-sm text-gray-400 mb-2 sm:mb-4 mt-2 sm:mt-0">vs Launch Price {launchPrice}</p>
+      <p className="text-center text-xs sm:text-sm text-gray-400 mb-2 sm:mb-4 mt-2 sm:mt-0">
+        vs Launch Price {launchPrice}
+      </p>
     </div>
   );
 }

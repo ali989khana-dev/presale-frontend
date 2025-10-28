@@ -151,7 +151,8 @@ export function useBuyWithToken({
           parsedAmount.toString(),
           stageId,
           pricePerToken,
-          BigInt(nonce.toString())
+          BigInt(nonce.toString()),
+          chainId
         );
 
         // Step 5: Simulate the transaction to check for errors
@@ -226,6 +227,18 @@ export function useBuyWithToken({
 
         return result;
       } catch (error: any) {
+        // Handle supply validation errors from backend
+        if (error.status === 400 && error.data) {
+          const { remainingSupply, requestedAmount, maxAllowed } = error.data;
+          if (remainingSupply !== undefined) {
+            throw new Error(
+              `Insufficient tokens available! Only ${remainingSupply.toFixed(
+                2
+              )} tokens remaining in current stage. Please reduce your purchase amount.`
+            );
+          }
+        }
+
         // Handle user rejection
         if (error.message?.includes('User rejected')) {
           throw new Error('Transaction rejected by user');

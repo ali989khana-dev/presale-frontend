@@ -1,11 +1,58 @@
 'use client';
-import { ChevronDown } from 'lucide-react';
+// import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useWalletClient } from 'wagmi';
+import axios from 'axios';
+import { toast } from 'sonner';
 
 const HeroSection = () => {
   const yellowGlow = useRef<HTMLDivElement | null>(null);
   const blueGlow = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const playerRef = useRef(null);
+  const containerRef = useRef(null);
+
+  // Wallet and API state
+  const { data: walletClient } = useWalletClient();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const walletAddress = walletClient?.account?.address;
+
+  // API call function for daily poll participants
+  const handleConfirmClick = async () => {
+    if (!walletAddress) {
+      toast.error('Please connect your wallet first');
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/daily-poll/participants`,
+        {
+          walletAddress: walletAddress
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+
+      if (response.data.success) {
+        toast.success('Successfully joined the presale poll!');
+      } else {
+        toast.error(response.data.message || 'Failed to join poll');
+      }
+    } catch (error: any) {
+      toast.error(error.response.data.message || 'Failed to join poll');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   useEffect(() => {
     const el = yellowGlow.current;
     const el2 = blueGlow.current;
@@ -44,8 +91,58 @@ const HeroSection = () => {
       animation2.cancel();
     };
   }, []);
+
+  // YouTube embed functionality
+  useEffect(() => {
+    // --- 1. Load the YouTube IFrame API only once ---
+    const existingScript = document.getElementById('youtube-iframe-api');
+    if (!existingScript) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.id = 'youtube-iframe-api';
+      document.body.appendChild(tag);
+    }
+
+    // --- 2. Wait until API is ready ---
+    window.onYouTubeIframeAPIReady = () => {
+      playerRef.current = new window.YT.Player('youtube-player', {
+        videoId: 'VUosqE8AklI', // 👈 your YouTube video ID
+        playerVars: {
+          autoplay: 0,
+          mute: 1,
+          rel: 0,
+          modestbranding: 1
+        }
+      });
+    };
+
+    // --- 3. Observe visibility using IntersectionObserver ---
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!playerRef.current) return;
+
+          if (entry.isIntersecting) {
+            (playerRef.current as any).playVideo();
+          } else {
+            (playerRef.current as any).pauseVideo();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <section className="min-h-screen w-full">
+    <section ref={sectionRef} className="min-h-screen w-full">
       <div className="relative flex flex-col justify-center min-h-screen w-full overflow-hidden">
         <div className="relative z-10 w-full mb-4 md:mb-10 xl:mb-0 flex flex-col max-w-[1300px] mx-auto px-4 sm:px-0 pt-28 md:pt-[80px] pb-20 md:pb-4 gap-4">
           <div className="col-span-1 xl:col-span-2 px-2 h-full w-full flex flex-col justify-center items-center xl:justify-start xl:items-start">
@@ -89,20 +186,16 @@ const HeroSection = () => {
                   className="opacity-90 mix-blend-screen scale-110"
                 />
               </div>
-              <div className="relative z-20 w-[800px] h-[400px] rounded-[12px] overflow-hidden">
-                <video
-                  src="/images/presale/hero/hero-video.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
+              <div
+                ref={containerRef}
+                className="relative z-20 w-[800px] h-[400px] rounded-[12px] overflow-hidden bg-[#000]"
+              >
+                <div id="youtube-player" className="w-full h-full" />
               </div>
             </div>
           </div>
         </div>
-        <a
+        {/* <a
           href="#presale"
           className="flex w-full max-w-[400px] items-center justify-center mr-auto ml-auto px-8 py-4 mt-12 rounded-[10px] gap-3 glow-button font-extrabold text-2xl"
           onClick={e => {
@@ -121,7 +214,23 @@ const HeroSection = () => {
             <ChevronDown className={`w-6 h-6`} />
             <ChevronDown className={`w-6 h-6 -mt-4`} />
           </div>
-        </a>
+        </a> */}
+
+        {/* New heading and confirm button */}
+        <div className="flex flex-col items-center gap-4 mt-10">
+          <h2 className="text-white text-2xl md:text-3xl font-bold text-center">
+            Will you join presale?
+          </h2>
+          <button
+            onClick={handleConfirmClick}
+            disabled={isSubmitting}
+            className={`px-8 py-3 bg-[#FEAD08] text-black font-bold text-lg rounded-[10px] hover:bg-[#E09D07] transition-colors duration-200 cursor-pointer ${
+              isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
+          >
+            {isSubmitting ? 'Joining...' : 'Confirm'}
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -99,7 +99,7 @@ const ComingSoon = () => {
           {/* Footer text */}
           <div className="mt-12">
             <p className="font-spaceGrotesk text-white/50 text-sm">
-              &copy; 2024 Meta News. All rights reserved.
+              &copy; 2024 Metanews. All rights reserved.
             </p>
           </div>
         </div>

@@ -115,7 +115,7 @@ export default function Tokenomics() {
               height={30}
               className="inline-block px-1 pb-1.5"
             />
-            token has a limited supply of 1.5 billion tokens and cannot be
+            token has a limited supply of 1 billion tokens and cannot be
             increased.
           </p>
         </div>

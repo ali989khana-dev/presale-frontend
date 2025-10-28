@@ -9,7 +9,6 @@ import Image from 'next/image';
 import GradientButton from '@/components/gradient-button';
 // @ts-expect-error
 import QRCode from 'qrcode';
-import { wrapButtonWithStaging } from '@/utils/staging';
 
 interface SolanaPaymentModalProps {
   isOpen: boolean;
@@ -458,13 +457,7 @@ export function SolanaPaymentModal({
                   </div>
 
                   {/* Success → Continue */}
-                  <GradientButton
-                    onClick={wrapButtonWithStaging(
-                      handleContinue,
-                      'Continue Solana Payment'
-                    )}
-                    className="mt-4"
-                  >
+                  <GradientButton onClick={handleContinue} className="mt-4">
                     Continue
                   </GradientButton>
                 </div>
@@ -513,12 +506,7 @@ export function SolanaPaymentModal({
                       Please try again.
                     </p>
                   </div>
-
-                  {/* Error → Try Again */}
-                  <GradientButton
-                    onClick={wrapButtonWithStaging(handleClose, 'Close Modal')}
-                    className="mt-4"
-                  >
+                  <GradientButton onClick={handleClose} className="mt-4">
                     Close
                   </GradientButton>
                 </div>

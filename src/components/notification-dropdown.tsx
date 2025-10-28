@@ -8,12 +8,13 @@ import axios from 'axios';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { NotificationModal } from '@/components/notification-modal';
 
-export function NotificationDropdown() {
+export function NotificationDropdown({ mobile }: { mobile?: boolean }) {
   const { data: walletClient } = useWalletClient();
   const walletAddress = walletClient?.account?.address;
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -44,7 +45,8 @@ export function NotificationDropdown() {
       time: 'New',
       type: 'reward',
       orderId: reward.orderId,
-      referralReward: reward.referralReward
+      referralReward: reward.referralReward,
+      createdAt: reward.createdAt
     })) || [];
 
   const allNotifications = notifications;
@@ -52,54 +54,95 @@ export function NotificationDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="text-white hover:text-blue-500 relative cursor-pointer outline-none">
-          <Bell className="h-5 w-5" />
-          {allNotifications.some(
-            (notification: any) => notification.referralReward > 0
-          ) && (
-            <div className="absolute -top-0.5 -right-0.5 size-2.5 bg-red-500 rounded-full"></div>
-          )}
+        <button
+          aria-label="Notifications"
+          className={`relative rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors p-2 flex items-center justify-center ${
+            mobile ? 'w-12 h-12' : 'w-10 h-10'
+          }`}
+        >
+          <Bell className="w-5 h-5 text-white/80" />
+          <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-[10px] leading-none font-semibold rounded-full px-1.5 py-0.5 shadow">
+            {allNotifications.length}
+          </span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80 mt-5">
-        {allNotifications.length > 0 ? (
-          allNotifications.map((notification: any) => (
-            <DropdownMenuItem
-              key={notification.id}
-              className="flex items-start gap-3 p-3 cursor-pointer"
-              onClick={() => {
-                if (
-                  notification.type === 'reward' &&
-                  notification.referralReward > 0
-                ) {
-                  setSelectedOrderId({
-                    orderId: notification.orderId,
-                    referralReward: notification.referralReward
-                  });
-                  setIsModalOpen(true);
-                }
-              }}
-            >
-              {notification.type === 'reward' ? (
-                <Gift className="h-4 w-4 text-green-500 mt-0.5" />
-              ) : (
-                <Bell className="h-4 w-4 text-blue-500 mt-0.5" />
-              )}
-              <div className="flex flex-col">
-                <div className="text-sm font-medium">
-                  {notification.message}
+      <DropdownMenuContent
+        align="end"
+        className="w-[380px] max-h-[460px] overflow-hidden p-0 bg-[#111319]/95 backdrop-blur border border-white/10 rounded-2xl shadow-xl z-[200]"
+      >
+        <DropdownMenuLabel className="px-4 py-3 text-sm font-semibold text-white/90 flex items-center justify-between">
+          <span>Notifications</span>
+          {/* <button className="text-[11px] font-medium text-blue-400 hover:text-blue-300 transition-colors">
+            Mark all read
+          </button> */}
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator className="bg-white/10" />
+        <ul className="max-h-[360px] overflow-y-auto custom-scrollbar">
+          {allNotifications.length > 0 ? (
+            allNotifications.map((notification: any) => (
+              <li
+                key={notification.id}
+                className="group px-4 py-3 flex gap-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors"
+                onClick={() => {
+                  if (
+                    notification.type === 'reward' &&
+                    notification.referralReward > 0
+                  ) {
+                    setSelectedOrderId({
+                      orderId: notification.orderId,
+                      referralReward: notification.referralReward
+                    });
+                    setIsModalOpen(true);
+                  }
+                }}
+              >
+                <div className="mt-0.5">
+                  {notification.type === 'reward' ? (
+                    <Gift className="h-5 w-5 text-green-500 mt-0.5" />
+                  ) : (
+                    <Bell className="h-5 w-5 text-blue-500 mt-0.5" />
+                  )}
                 </div>
-                <div className="text-xs text-gray-500">{notification.time}</div>
-              </div>
-            </DropdownMenuItem>
-          ))
-        ) : (
-          <div className="p-4 ">
-            <p className="text-gray-500 text-center text-[14px]">
+                <div className="flex-1 min-w-0">
+                  <p className="text-[13px] font-semibold text-white/90 leading-tight truncate">
+                    {notification.message}
+                  </p>
+                  <p className="text-[12px] text-white/60 leading-snug line-clamp-2">
+                    {notification.time}
+                  </p>
+                  <span className="text-[11px] text-white/40 mt-1 inline-block">
+                    {notification.createdAt
+                      ? (() => {
+                          const now = new Date();
+                          const created = new Date(notification.createdAt);
+                          const diff = Math.floor(
+                            (now.getTime() - created.getTime()) / 1000
+                          );
+
+                          if (diff < 60) {
+                            return `${diff}s ago`;
+                          } else if (diff < 3600) {
+                            const min = Math.floor(diff / 60);
+                            return `${min}m ago`;
+                          } else if (diff < 86400) {
+                            const hr = Math.floor(diff / 3600);
+                            return `${hr}h ago`;
+                          } else {
+                            const days = Math.floor(diff / 86400);
+                            return `${days}d ago`;
+                          }
+                        })()
+                      : ''}
+                  </span>
+                </div>
+              </li>
+            ))
+          ) : (
+            <li className="px-4 py-12 text-center text-white/40 text-sm">
               No notifications
-            </p>
-          </div>
-        )}
+            </li>
+          )}
+        </ul>
       </DropdownMenuContent>
 
       <NotificationModal

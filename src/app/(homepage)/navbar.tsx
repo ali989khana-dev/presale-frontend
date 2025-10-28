@@ -9,22 +9,23 @@ import {
   ChevronDown,
   Send,
   Github,
-  Bell,
-  CheckCircle2,
-  Info,
-  AlertTriangle
+  Youtube
+  // Bell,
+  // CheckCircle2,
+  // Info,
+  // AlertTriangle
 } from 'lucide-react';
 import { NotificationDropdown } from '@/components/notification-dropdown';
 import { VipTag } from '@/components/vip-tag';
 import { VipRegister } from '@/components/vip-register';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-  DropdownMenuLabel,
-  DropdownMenuSeparator
-} from '@/components/ui/dropdown-menu';
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuTrigger,
+//   DropdownMenuLabel,
+//   DropdownMenuSeparator
+// } from '@/components/ui/dropdown-menu';
 import { ConnectButton } from '@/components/ui/connect-button';
 import {
   HoverCard,
@@ -139,7 +140,7 @@ export default function Navbar() {
             {/* Desktop Navigation */}
             <div className="hidden xl:flex items-center gap-10">
               <HoverCard openDelay={50} closeDelay={80}>
-                <HoverCardTrigger className="flex items-center gap-1 cursor-pointer text-white/80 hover:text-blue-500 transition-colors text-[20px] font-spaceGrotesk leading-[100%]">
+                <HoverCardTrigger className="flex items-center gap-1 cursor-default text-white/80 hover:text-blue-500 transition-colors text-[20px] font-spaceGrotesk leading-[100%]">
                   <span>Blockchain</span>
                   <ChevronDown className="w-4 h-4" />
                 </HoverCardTrigger>
@@ -170,7 +171,7 @@ export default function Navbar() {
                 </HoverCardContent>
               </HoverCard>
               <HoverCard openDelay={50} closeDelay={80}>
-                <HoverCardTrigger className="flex items-center gap-1 cursor-pointer text-white/80 hover:text-blue-500 transition-colors text-[20px] font-spaceGrotesk leading-[100%]">
+                <HoverCardTrigger className="flex items-center gap-1 cursor-default text-white/80 hover:text-blue-500 transition-colors text-[20px] font-spaceGrotesk leading-[100%]">
                   <span>Docs</span>
                   <ChevronDown className="w-4 h-4" />
                 </HoverCardTrigger>
@@ -213,7 +214,7 @@ export default function Navbar() {
               ))}
               <div className="flex items-center gap-3 pl-4 border-l border-white/10">
                 <a
-                  href="https://x.com"
+                  href="https://x.com/metanews_com?s=09"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Twitter"
@@ -228,7 +229,7 @@ export default function Navbar() {
                   />
                 </a>
                 <a
-                  href="https://t.me"
+                  href="https://t.me/MetaNewsCom"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Telegram"
@@ -237,7 +238,47 @@ export default function Navbar() {
                   <Send className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://www.youtube.com/@MetaNewsCOM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Youtube"
+                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <Youtube className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://www.instagram.com/metanewsblockchain?igsh=YXEyZHpvbGl4MWwy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20px"
+                    height="20px"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="#B7B8BA"
+                      d="M16 7a1 1 0 1 1 2 0a1 1 0 0 1-2 0"
+                    />
+                    <path
+                      fill="#B7B8BA"
+                      fillRule="evenodd"
+                      d="M12 7.25a4.75 4.75 0 1 0 0 9.5a4.75 4.75 0 0 0 0-9.5M8.75 12a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 0 1-6.5 0"
+                      clipRule="evenodd"
+                    />
+                    <path
+                      fill="#B7B8BA"
+                      fillRule="evenodd"
+                      d="M17.258 2.833a47.7 47.7 0 0 0-10.516 0c-2.012.225-3.637 1.81-3.873 3.832a46 46 0 0 0 0 10.67c.236 2.022 1.86 3.607 3.873 3.832a47.8 47.8 0 0 0 10.516 0c2.012-.225 3.637-1.81 3.873-3.832a46 46 0 0 0 0-10.67c-.236-2.022-1.86-3.607-3.873-3.832m-10.35 1.49a46.2 46.2 0 0 1 10.184 0c1.33.15 2.395 1.199 2.55 2.517a44.4 44.4 0 0 1 0 10.32a2.89 2.89 0 0 1-2.55 2.516a46.2 46.2 0 0 1-10.184 0a2.89 2.89 0 0 1-2.55-2.516a44.4 44.4 0 0 1 0-10.32a2.89 2.89 0 0 1 2.55-2.516"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/MetaNews-Presale"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
@@ -249,10 +290,8 @@ export default function Navbar() {
             </div>
 
             <div className="hidden xl:flex items-center gap-3">
-              {/* Notifications */}
-              <NotificationsBell />
-              <ConnectButton />
               <NotificationDropdown />
+              <ConnectButton />
               <VipTag />
             </div>
 
@@ -402,7 +441,47 @@ export default function Navbar() {
                   <Send className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://www.youtube.com/@MetaNewsCOM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Youtube"
+                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <Youtube className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://www.instagram.com/metanewsblockchain?igsh=YXEyZHpvbGl4MWwy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20px"
+                    height="20px"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="#B7B8BA"
+                      d="M16 7a1 1 0 1 1 2 0a1 1 0 0 1-2 0"
+                    />
+                    <path
+                      fill="#B7B8BA"
+                      fillRule="evenodd"
+                      d="M12 7.25a4.75 4.75 0 1 0 0 9.5a4.75 4.75 0 0 0 0-9.5M8.75 12a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 0 1-6.5 0"
+                      clipRule="evenodd"
+                    />
+                    <path
+                      fill="#B7B8BA"
+                      fillRule="evenodd"
+                      d="M17.258 2.833a47.7 47.7 0 0 0-10.516 0c-2.012.225-3.637 1.81-3.873 3.832a46 46 0 0 0 0 10.67c.236 2.022 1.86 3.607 3.873 3.832a47.8 47.8 0 0 0 10.516 0c2.012-.225 3.637-1.81 3.873-3.832a46 46 0 0 0 0-10.67c-.236-2.022-1.86-3.607-3.873-3.832m-10.35 1.49a46.2 46.2 0 0 1 10.184 0c1.33.15 2.395 1.199 2.55 2.517a44.4 44.4 0 0 1 0 10.32a2.89 2.89 0 0 1-2.55 2.516a46.2 46.2 0 0 1-10.184 0a2.89 2.89 0 0 1-2.55-2.516a44.4 44.4 0 0 1 0-10.32a2.89 2.89 0 0 1 2.55-2.516"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/MetaNews-Presale"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
@@ -414,7 +493,7 @@ export default function Navbar() {
 
               <div className="mt-6">
                 <div className="flex items-center gap-4">
-                  <NotificationsBell mobile />
+                  <NotificationDropdown mobile />
                   <ConnectButton />
                 </div>
               </div>
@@ -427,108 +506,108 @@ export default function Navbar() {
 }
 
 // --- NotificationsBell Component ---
-interface NotificationsBellProps {
-  mobile?: boolean;
-}
+// interface NotificationsBellProps {
+//   mobile?: boolean;
+// }
 
-const mockNotifications = [
-  {
-    id: '1',
-    type: 'success' as const,
-    title: 'Purchase Confirmed',
-    message: 'You successfully bought 12,500 MET.',
-    time: '2m'
-  },
-  {
-    id: '2',
-    type: 'info' as const,
-    title: 'Staking Reward',
-    message: 'Daily rewards have been distributed.',
-    time: '1h'
-  },
-  {
-    id: '3',
-    type: 'warning' as const,
-    title: 'Bonus Inactive',
-    message: 'Activate referral to claim +5% bonus.',
-    time: '3h'
-  }
-];
+// const mockNotifications = [
+//   {
+//     id: '1',
+//     type: 'success' as const,
+//     title: 'Purchase Confirmed',
+//     message: 'You successfully bought 12,500 MET.',
+//     time: '2m'
+//   },
+//   {
+//     id: '2',
+//     type: 'info' as const,
+//     title: 'Staking Reward',
+//     message: 'Daily rewards have been distributed.',
+//     time: '1h'
+//   },
+//   {
+//     id: '3',
+//     type: 'warning' as const,
+//     title: 'Bonus Inactive',
+//     message: 'Activate referral to claim +5% bonus.',
+//     time: '3h'
+//   }
+// ];
 
-function NotificationsBell({ mobile }: NotificationsBellProps) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          aria-label="Notifications"
-          className={`relative rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors p-2 flex items-center justify-center ${
-            mobile ? 'w-12 h-12' : 'w-10 h-10'
-          }`}
-        >
-          <Bell className="w-5 h-5 text-white/80" />
-          <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-[10px] leading-none font-semibold rounded-full px-1.5 py-0.5 shadow">
-            {mockNotifications.length}
-          </span>
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-[380px] max-h-[460px] overflow-hidden p-0 bg-[#111319]/95 backdrop-blur border border-white/10 rounded-2xl shadow-xl z-[200]"
-      >
-        <DropdownMenuLabel className="px-4 py-3 text-sm font-semibold text-white/90 flex items-center justify-between">
-          <span>Notifications</span>
-          <button className="text-[11px] font-medium text-blue-400 hover:text-blue-300 transition-colors">
-            Mark all read
-          </button>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator className="bg-white/10" />
-        <ul className="max-h-[360px] overflow-y-auto custom-scrollbar">
-          {mockNotifications.map(n => (
-            <li
-              key={n.id}
-              className="group px-4 py-3 flex gap-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors"
-            >
-              <div className="mt-0.5">
-                {n.type === 'success' && (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                )}
-                {n.type === 'info' && (
-                  <Info className="w-5 h-5 text-blue-400" />
-                )}
-                {n.type === 'warning' && (
-                  <AlertTriangle className="w-5 h-5 text-amber-400" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-semibold text-white/90 leading-tight truncate">
-                  {n.title}
-                </p>
-                <p className="text-[12px] text-white/60 leading-snug line-clamp-2">
-                  {n.message}
-                </p>
-                <span className="text-[11px] text-white/40 mt-1 inline-block">
-                  {n.time} ago
-                </span>
-              </div>
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                <button className="text-white/40 hover:text-white/70 text-[11px]">
-                  Hide
-                </button>
-              </div>
-            </li>
-          ))}
-          {mockNotifications.length === 0 && (
-            <li className="px-4 py-12 text-center text-white/40 text-sm">
-              No notifications
-            </li>
-          )}
-        </ul>
-        <div className="p-3 flex justify-center">
-          <button className="text-[12px] font-medium text-white/60 hover:text-white/90 transition-colors">
-            View all activity
-          </button>
-        </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
+// function NotificationsBell({ mobile }: NotificationsBellProps) {
+//   return (
+//     <DropdownMenu>
+//       <DropdownMenuTrigger asChild>
+//         <button
+//           aria-label="Notifications"
+//           className={`relative rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors p-2 flex items-center justify-center ${
+//             mobile ? 'w-12 h-12' : 'w-10 h-10'
+//           }`}
+//         >
+//           <Bell className="w-5 h-5 text-white/80" />
+//           <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-[10px] leading-none font-semibold rounded-full px-1.5 py-0.5 shadow">
+//             {mockNotifications.length}
+//           </span>
+//         </button>
+//       </DropdownMenuTrigger>
+//       <DropdownMenuContent
+//         align="end"
+//         className="w-[380px] max-h-[460px] overflow-hidden p-0 bg-[#111319]/95 backdrop-blur border border-white/10 rounded-2xl shadow-xl z-[200]"
+//       >
+//         <DropdownMenuLabel className="px-4 py-3 text-sm font-semibold text-white/90 flex items-center justify-between">
+//           <span>Notifications</span>
+//           <button className="text-[11px] font-medium text-blue-400 hover:text-blue-300 transition-colors">
+//             Mark all read
+//           </button>
+//         </DropdownMenuLabel>
+//         <DropdownMenuSeparator className="bg-white/10" />
+//         <ul className="max-h-[360px] overflow-y-auto custom-scrollbar">
+//           {mockNotifications.map(n => (
+//             <li
+//               key={n.id}
+//               className="group px-4 py-3 flex gap-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors"
+//             >
+//               <div className="mt-0.5">
+//                 {n.type === 'success' && (
+//                   <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+//                 )}
+//                 {n.type === 'info' && (
+//                   <Info className="w-5 h-5 text-blue-400" />
+//                 )}
+//                 {n.type === 'warning' && (
+//                   <AlertTriangle className="w-5 h-5 text-amber-400" />
+//                 )}
+//               </div>
+//               <div className="flex-1 min-w-0">
+//                 <p className="text-[13px] font-semibold text-white/90 leading-tight truncate">
+//                   {n.title}
+//                 </p>
+//                 <p className="text-[12px] text-white/60 leading-snug line-clamp-2">
+//                   {n.message}
+//                 </p>
+//                 <span className="text-[11px] text-white/40 mt-1 inline-block">
+//                   {n.time} ago
+//                 </span>
+//               </div>
+//               <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+//                 <button className="text-white/40 hover:text-white/70 text-[11px]">
+//                   Hide
+//                 </button>
+//               </div>
+//             </li>
+//           ))}
+//           {mockNotifications.length === 0 && (
+//             <li className="px-4 py-12 text-center text-white/40 text-sm">
+//               No notifications
+//             </li>
+//           )}
+//         </ul>
+//         <div className="p-3 flex justify-center">
+//           <button className="text-[12px] font-medium text-white/60 hover:text-white/90 transition-colors">
+//             View all activity
+//           </button>
+//         </div>
+//       </DropdownMenuContent>
+//     </DropdownMenu>
+//   );
+// }

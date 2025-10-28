@@ -115,7 +115,8 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
           stageId,
           pricePerToken,
           BigInt(nonce.toString()),
-          parsedAmount.toString()
+          parsedAmount.toString(),
+          chainId
         );
 
         // First simulate the transaction to check for errors
@@ -193,6 +194,18 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
 
         return result;
       } catch (error: any) {
+        // Handle supply validation errors from backend
+        if (error.status === 400 && error.data) {
+          const { remainingSupply, requestedAmount, maxAllowed } = error.data;
+          if (remainingSupply !== undefined) {
+            throw new Error(
+              `Insufficient tokens available! Only ${remainingSupply.toFixed(
+                2
+              )} tokens remaining in current stage. Please reduce your purchase amount.`
+            );
+          }
+        }
+
         // Handle user rejection
         if (error.message?.includes('User rejected')) {
           throw new Error('Transaction rejected by user');

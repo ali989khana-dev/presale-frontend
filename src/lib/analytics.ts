@@ -53,6 +53,182 @@ export const trackPresaleAction = (
   }
 };
 
+// Track specific network purchases
+export const trackBuyWithETH = (amount: number, currency: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'buy_with_eth', {
+      event_category: 'presale',
+      event_label: 'buy_with_eth',
+      value: amount,
+      currency: currency,
+      network: 'ethereum'
+    });
+  }
+};
+
+export const trackBuyWithPOL = (amount: number, currency: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'buy_with_pol', {
+      event_category: 'presale',
+      event_label: 'buy_with_pol',
+      value: amount,
+      currency: currency,
+      network: 'polygon'
+    });
+  }
+};
+
+export const trackBuyWithBSC = (amount: number, currency: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'buy_with_bsc', {
+      event_category: 'presale',
+      event_label: 'buy_with_bsc',
+      value: amount,
+      currency: currency,
+      network: 'bsc'
+    });
+  }
+};
+
+export const trackBuyWithSOL = (amount: number, currency: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'buy_with_sol', {
+      event_category: 'presale',
+      event_label: 'buy_with_sol',
+      value: amount,
+      currency: currency,
+      network: 'solana'
+    });
+  }
+};
+
+// Track USDT purchases
+export const trackBuyWithUSDT = (amount: number, currency: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'buy_with_usdt', {
+      event_category: 'presale',
+      event_label: 'buy_with_usdt',
+      value: amount,
+      currency: currency,
+      token_type: 'stablecoin'
+    });
+  }
+};
+
+// Track USDC purchases
+export const trackBuyWithUSDC = (amount: number, currency: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'buy_with_usdc', {
+      event_category: 'presale',
+      event_label: 'buy_with_usdc',
+      value: amount,
+      currency: currency,
+      token_type: 'stablecoin'
+    });
+  }
+};
+
+// Track Visa/Card button clicks
+export const trackVisaButtonClick = (amount?: number) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'visa_button_click', {
+      event_category: 'payment',
+      event_label: 'visa_card_payment',
+      value: amount,
+      payment_method: 'card'
+    });
+  }
+};
+
+// Track 5% bonus share button clicks
+export const trackBonusShareClick = (referralCode?: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'bonus_share_click', {
+      event_category: 'referral',
+      event_label: '5%_bonus_share',
+      referral_code: referralCode,
+      bonus_type: '5%'
+    });
+  }
+};
+
+// Track validate button clicks for bonus
+export const trackBonusValidateClick = (tweetUrl?: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'bonus_validate_click', {
+      event_category: 'referral',
+      event_label: '5%_bonus_validate',
+      tweet_url: tweetUrl,
+      bonus_type: '5%'
+    });
+  }
+};
+
+// Track "My Referral Link" button clicks
+export const trackMyReferralLinkClick = (referralCode?: string, referralLink?: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'my_referral_link_copy', {
+      event_category: 'referral',
+      event_label: 'my_referral_link_copy',
+      referral_code: referralCode,
+      referral_link: referralLink,
+      action: 'copy_referral_link'
+    });
+  }
+};
+
+// Track stake button clicks
+export const trackStakeButtonClick = (amount: number, durationMonths: number) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'stake_button_click', {
+      event_category: 'staking',
+      event_label: 'stake_tokens',
+      value: amount,
+      duration_months: durationMonths,
+      action: 'stake'
+    });
+  }
+};
+
+// Track unstake button clicks
+export const trackUnstakeButtonClick = (stakeIndex: number) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'unstake_button_click', {
+      event_category: 'staking',
+      event_label: 'unstake_tokens',
+      stake_index: stakeIndex,
+      action: 'unstake'
+    });
+  }
+};
+
+// Track ROI Calculator interactions
+export const trackROICalculatorUse = (chain: string, amount: number, calculatedTokens: number) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'roi_calculator_use', {
+      event_category: 'calculator',
+      event_label: 'roi_calculation',
+      chain: chain,
+      input_amount: amount,
+      calculated_tokens: calculatedTokens,
+      action: 'calculate_roi'
+    });
+  }
+};
+
+// Track ROI Calculator tab changes
+export const trackROICalculatorTabChange = (fromChain: string, toChain: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'roi_calculator_tab_change', {
+      event_category: 'calculator',
+      event_label: 'tab_change',
+      from_chain: fromChain,
+      to_chain: toChain,
+      action: 'switch_chain'
+    });
+  }
+};
+
 // Track staking actions
 export const trackStakingAction = (action: string, amount?: number) => {
   if (typeof window !== 'undefined' && window.gtag) {

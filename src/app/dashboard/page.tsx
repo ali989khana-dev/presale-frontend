@@ -9,7 +9,6 @@ import { IconWallet } from '@tabler/icons-react';
 import { LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
-import { wrapButtonWithStaging } from '@/utils/staging';
 import { toast } from 'sonner';
 import { authService } from '@/lib/auth';
 
@@ -311,7 +310,7 @@ export default function Page() {
           <p className="text-gray-300">Welcome back, {user?.username}</p>
         </div>
         <Button
-          onClick={wrapButtonWithStaging(logout, 'Logout')}
+          onClick={logout}
           variant="outline"
           className="border-red-500 text-red-500 hover:bg-red-500 hover:text-white"
         >

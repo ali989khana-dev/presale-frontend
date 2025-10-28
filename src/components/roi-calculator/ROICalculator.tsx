@@ -11,6 +11,10 @@ import { getContractAddresses } from '@/lib/web3Config';
 import { parseEther, formatUnits } from 'viem';
 import PaymentReceiverJSON from '@/abis/PaymentReceiver.json';
 import { sepolia, bscTestnet, polygonAmoy } from 'wagmi/chains';
+import {
+  trackROICalculatorUse,
+  trackROICalculatorTabChange
+} from '@/lib/analytics';
 
 const PaymentReceiverABI = PaymentReceiverJSON.abi;
 
@@ -37,6 +41,12 @@ export default function ROICalculator() {
       switchChain({ chainId: bscTestnet.id });
     }
   }, [tab, chainId, switchChain]);
+
+  // Track tab changes
+  const handleTabChange = (newTab: Chain) => {
+    trackROICalculatorTabChange(tab, newTab);
+    setTab(newTab);
+  };
 
   // put your 16×16 icons in /public/icons/
   const iconSrc: Record<Chain, string> = {
@@ -82,31 +92,27 @@ export default function ROICalculator() {
     staleTime: 30000
   });
 
-  console.log(presaleStages);
-
   const currentStageId =
     presaleStages?.find((stage: any) => stage.isActive)?.stageId ||
     presaleStages?.[0]?.stageId ||
     1;
 
-  const currentStage = presaleStages?.find((stage: any) => stage.isActive);
+  const [selectedStageId, setSelectedStageId] = useState(currentStageId);
 
-  const currentIndex =
+  // Calculate next stage based on selected stage (for slider)
+  const selectedStageIndex =
     presaleStages?.findIndex(
-      (stage: any) => stage.stageId === currentStageId
+      (stage: any) => stage.stageId === selectedStageId
     ) ?? -1;
-  const nextStageId =
+
+  const nextStageForSelected =
     presaleStages &&
-    currentIndex >= 0 &&
-    currentIndex + 1 < presaleStages.length
-      ? presaleStages[currentIndex + 1].stageId
+    selectedStageIndex >= 0 &&
+    selectedStageIndex + 1 < presaleStages.length
+      ? presaleStages[selectedStageIndex + 1]
       : null;
 
-  const nextStagePrice = presaleStages?.find(
-    (stage: any) => stage.stageId === nextStageId
-  )?.pricePerToken;
-
-  const [selectedStageId, setSelectedStageId] = useState(currentStageId);
+  const nextStagePriceForSelected = nextStageForSelected?.pricePerToken;
 
   const selectedStage =
     presaleStages?.find((stage: any) => stage.stageId === selectedStageId) ||
@@ -173,17 +179,15 @@ export default function ROICalculator() {
     return tokens;
   };
 
-  // Calculate USD value of tokens
-  // const calculateUsdValue = (tokenAmount: number) => {
-  //   return tokenAmount * LaunchPrice;
-  // };
-
   // Update calculations when inputs change
   useEffect(() => {
     const updateTokens = async () => {
       if (ethAmount !== null && ethAmount > 0) {
         const calculatedTokens = await calculateTokenAmount(ethAmount);
         setTokenAmount(calculatedTokens);
+
+        // Track ROI calculation
+        trackROICalculatorUse(tab, ethAmount, calculatedTokens);
       } else {
         setTokenAmount(0);
       }
@@ -210,17 +214,6 @@ export default function ROICalculator() {
     chainId
   ]);
 
-  // Get current token price in USD
-  // const getCurrentTokenPrice = () => {
-  //   if (tab === 'USDT') return 1;
-  //   if (!tokenPrices) return 0;
-  //   const coinId = coinGeckoIds[tab];
-  //   return tokenPrices[coinId]?.usd || 0;
-  // };
-
-  // const currentTokenPrice = getCurrentTokenPrice();
-
-  const maxStage = presaleStages?.length || 1;
   const LaunchPrice =
     presaleStages?.[presaleStages.length - 1]?.pricePerToken || 0;
 
@@ -229,9 +222,23 @@ export default function ROICalculator() {
     return ((LaunchPrice / presalePrice - 1) * 100).toFixed(0);
   }
 
+  // Calculate ROI from selected stage to next stage
+  function calculateNextStageROI(selectedPrice: number, nextPrice: number) {
+    if (!selectedPrice || !nextPrice) return '0';
+    return ((nextPrice / selectedPrice - 1) * 100).toFixed(0);
+  }
+
   const gainEths = (investment: number | null) => {
-    if (!currentStage?.pricePerToken || !LaunchPrice || !investment || investment <= 0) return '0.00';
-    return (investment * (LaunchPrice / currentStage.pricePerToken)).toFixed(2);
+    if (
+      !selectedStage?.pricePerToken ||
+      !LaunchPrice ||
+      !investment ||
+      investment <= 0
+    )
+      return '0.00';
+    return (investment * (LaunchPrice / selectedStage.pricePerToken)).toFixed(
+      2
+    );
   };
 
   return (
@@ -254,20 +261,20 @@ export default function ROICalculator() {
           </h5>
           <div className="flex items-center justify-between gap-3 md:gap-6">
             <span className="shrink-0 text-[14px] md:text-[16px] font-bold leading-[24px] text-white/60">
-              Stage {presaleStages?.[0]?.stageId || 1}
+              Stage {presaleStages?.[0]?.stageId}
             </span>
             <div className="relative mx-2 md:mx-4 w-full flex-1">
               <Slider
                 defaultValue={[selectedStageId]}
-                min={1}
-                max={maxStage}
+                min={0}
+                max={presaleStages?.length - 1 || 0}
                 step={1}
                 onValueChange={value => setSelectedStageId(value[0])}
                 className="cursor-pointer"
               />
             </div>
             <span className="shrink-0 text-[14px] md:text-[16px] font-bold leading-[24px] text-white/60">
-              Stage {presaleStages?.[maxStage - 1]?.stageId || maxStage}
+              Stage {presaleStages?.length - 1 || 0}
             </span>
           </div>
         </div>
@@ -290,7 +297,14 @@ export default function ROICalculator() {
                   <p className="text-[14px] md:text-[16px] font-semibold leading-[22px] text-white/70 text-right">
                     Next Stage ROI{' '}
                     <span className="text-[#FF9500]">
-                      +{calculateROI(nextStagePrice)}%
+                      +
+                      {nextStagePriceForSelected
+                        ? calculateNextStageROI(
+                            selectedStage?.pricePerToken,
+                            nextStagePriceForSelected
+                          )
+                        : '0'}
+                      %
                     </span>
                   </p>
                 </div>
@@ -298,7 +312,7 @@ export default function ROICalculator() {
               <div className="scale-[1.08] origin-top">
                 <ChartRadialStacked
                   currentStageROI={Number(
-                    calculateROI(currentStage?.pricePerToken)
+                    calculateROI(selectedStage?.pricePerToken)
                   )}
                   launchPrice={Number(LaunchPrice)}
                 />
@@ -362,7 +376,7 @@ export default function ROICalculator() {
                 return (
                   <button
                     key={t}
-                    onClick={() => setTab(t)}
+                    onClick={() => handleTabChange(t)}
                     aria-pressed={active}
                     className={`inline-flex items-center justify-center gap-1 w-[92px] h-9 px-3 py-2 rounded-lg bg-[#21252C] text-white text-base leading-5 font-medium transition-colors border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009DFF]/60 ${
                       active
@@ -411,11 +425,6 @@ export default function ROICalculator() {
                     }}
                     value={tokenInputAmount ?? ''}
                   />
-                  {/* {currentTokenPrice > 0 && (
-                    <span className="text-[#FFFFFF99]/60 text-sm">
-                      ≈ ${(tokenInputAmount || 0) * currentTokenPrice}
-                    </span>
-                  )} */}
                 </div>
               </div>
 
@@ -433,38 +442,8 @@ export default function ROICalculator() {
                         })
                       : '0.00'}
                   </span>
-                  {/* {tokenAmount && (
-                    <span className="text-[#FFFFFF99]/60 text-sm">
-                      ≈ $
-                      {calculateUsdValue(tokenAmount).toLocaleString('en-US', {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                      })}
-                    </span>
-                  )} */}
                 </div>
               </div>
-
-              {/* {tokenAmount && (
-                <div className="bg-[#1a1f2e] rounded-lg p-3 border border-[#2a2f3e]">
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-[#FFFFFF99]/60">Stage Price:</span>
-                    <span className="text-white">
-                      ${selectedStage?.pricePerToken}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm mt-1">
-                    <span className="text-[#FFFFFF99]/60">Launch Price:</span>
-                    <span className="text-white">${LaunchPrice}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm mt-1">
-                    <span className="text-[#FFFFFF99]/60">Potential ROI:</span>
-                    <span className="text-[#FF9500] font-medium">
-                      +{calculateROI(selectedStage?.pricePerToken)}%
-                    </span>
-                  </div>
-                </div>
-              )} */}
             </div>
           </div>
         </div>

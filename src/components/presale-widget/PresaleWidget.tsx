@@ -6,10 +6,9 @@ import TgeOccured from './TgeOccured';
 import BuyWithCard from './BuyWithCard';
 import Referral from './components/Referral';
 import { Loader2 } from 'lucide-react';
-import { useSwitchChain } from 'wagmi';
+import { useSwitchChain, useAccount, useBalance } from 'wagmi';
 import { usePresale } from '@/hooks/usePresale';
-import { trackButtonClick } from '@/lib/analytics';
-import { wrapButtonWithStaging } from '@/utils/staging';
+import { trackButtonClick, trackVisaButtonClick } from '@/lib/analytics';
 import { PresaleHeader } from './components/PresaleHeader';
 import { CountdownTimer } from './components/CountdownTimer';
 import { SolanaPaymentModal } from './components/SolanaPaymentModal';
@@ -26,6 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '../ui/dropdown-menu';
+import { wrapButtonWithPublicLocked } from '@/utils/public-locked';
 
 export default function PresaleWidget({
   renderTopBar
@@ -33,6 +33,7 @@ export default function PresaleWidget({
   renderTopBar: boolean;
 }) {
   const { switchChain } = useSwitchChain();
+  const { address } = useAccount();
   const [buyWithCard, setBuyWithCard] = React.useState(false);
 
   const {
@@ -45,6 +46,8 @@ export default function PresaleWidget({
     metAmount,
     presaleStats,
     handleMaxAmount,
+    handleAmountChange,
+    handleMetAmountChange,
     isPending,
     walletAddress,
     handleBuyCoins,
@@ -53,33 +56,11 @@ export default function PresaleWidget({
     solanaWalletData
   } = usePresale();
 
-  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-
-    if (value === '' || /^\d*\.?\d*$/.test(value)) {
-      // Check if there are more than 8 decimal places
-      const parts = value.split('.');
-      if (parts.length > 1 && parts[1].length > 8) {
-        return; // Don't update if more than 8 decimal places
-      }
-
-      // Prevent inputs like ".1" by adding a leading zero
-      if (value.startsWith('.')) {
-        setAmount(`0${value}`);
-      } else {
-        // Prevent multiple leading zeros (e.g., "00.1")
-        if (
-          value.length > 1 &&
-          value.startsWith('0') &&
-          !value.startsWith('0.')
-        ) {
-          setAmount(value.slice(1));
-        } else {
-          setAmount(value);
-        }
-      }
-    }
-  };
+  // Get balance for the selected network
+  const { data: balance } = useBalance({
+    address: address,
+    chainId: selectedNetwork.chainId
+  });
 
   return (
     <div
@@ -98,7 +79,7 @@ export default function PresaleWidget({
       )}
 
       <div
-        className="flex flex-col text-white overflow-hidden h-[499px] p-[1px] backdrop-blur-[8px] opacity-100 bg-gradient-to-r from-[#FF9500] via-[#1185FE] to-[#FEAD08] animate-gradient-border"
+        className="flex flex-col text-white overflow-hidden h-fit p-[1px] backdrop-blur-[8px] opacity-100 bg-gradient-to-r from-[#FF9500] via-[#1185FE] to-[#FEAD08] animate-gradient-border"
         style={
           renderTopBar
             ? {
@@ -206,10 +187,7 @@ export default function PresaleWidget({
               </div>
 
               {buyWithCard ? (
-                <BuyWithCard
-                  handleMaxAmount={handleMaxAmount}
-                  setBuyWithCard={setBuyWithCard}
-                />
+                <BuyWithCard setBuyWithCard={setBuyWithCard} />
               ) : (
                 <>
                   <div className="flex flex-col gap-3">
@@ -261,6 +239,16 @@ export default function PresaleWidget({
                           </button>
                         )
                       )}
+                    </div>
+
+                    <div className="flex items-center justify-end gap-1 text-[12px] leading-[16px]">
+                      <span className="text-white">Balance:</span>
+                      <span className="text-white font-bold">
+                        {balance
+                          ? Number(balance.formatted).toFixed(4)
+                          : '0.0000'}{' '}
+                        {selectedNetwork.name}
+                      </span>
                     </div>
 
                     <div className="space-y-2">
@@ -333,8 +321,8 @@ export default function PresaleWidget({
                         <input
                           className="bg-transparent outline-none ml-8 text-[#ffffff99] placeholder-[#ffffff99] text-[12px] font-medium font-spaceGrotesk leading-normal flex-1 mx-3"
                           placeholder="0.00"
-                          readOnly
                           value={metAmount}
+                          onChange={handleMetAmountChange}
                         />
                         <button
                           onClick={handleMaxAmount}
@@ -352,7 +340,10 @@ export default function PresaleWidget({
 
                   <div className="grid grid-cols-2 gap-3">
                     <button
-                      onClick={wrapButtonWithStaging(handleBuyCoins, 'Buy MET')}
+                      onClick={wrapButtonWithPublicLocked(
+                        handleBuyCoins,
+                        'Buy MET'
+                      )}
                       disabled={isPending}
                       className="connect-wallet-button text-[18px] font-medium font-clashGrotesk text-white leading-[20px] -tracking-[0.084px] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer flex-1 min-w-0 h-10 rounded-[8px] hover:brightness-[0.85]"
                     >
@@ -372,6 +363,8 @@ export default function PresaleWidget({
                     </button>
                     <button
                       onClick={() => {
+                        // Track Visa button click
+                        trackVisaButtonClick(Number(amount));
                         setBuyWithCard(true);
                         setSelectedNetwork({
                           id: 1,

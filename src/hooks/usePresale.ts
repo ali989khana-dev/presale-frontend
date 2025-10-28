@@ -14,11 +14,39 @@ import {
 } from '../components/presale-widget/constants';
 import { useQuery } from '@tanstack/react-query';
 import { useBuyWithToken } from '@/hooks/useBuyWithToken';
-import { useWalletClient } from 'wagmi';
+import { useWalletClient, usePublicClient, useChainId } from 'wagmi';
 import { useTokenCalculator } from '@/hooks/useTokenCalculator';
 import { useBuyWithNative } from '@/hooks/useBuyWithNative';
-import { trackPresaleAction } from '@/lib/analytics';
+import { formatUnits, parseEther } from 'viem';
+import { getContractAddresses } from '@/lib/web3Config';
+import PaymentReceiverJSON from '@/abis/PaymentReceiver.json';
+
+const PaymentReceiverABI = PaymentReceiverJSON.abi;
+
+import {
+  trackPresaleAction,
+  trackBuyWithETH,
+  trackBuyWithPOL,
+  trackBuyWithBSC,
+  trackBuyWithSOL,
+  trackBuyWithUSDT,
+  trackBuyWithUSDC,
+  trackVisaButtonClick
+} from '@/lib/analytics';
 import { toast } from 'sonner';
+
+// Developer-friendly mapping for network-specific tracking
+const trackByNetwork: Record<
+  string,
+  (amount: number, currency: string) => void
+> = {
+  ETH: trackBuyWithETH,
+  POL: trackBuyWithPOL,
+  BSC: trackBuyWithBSC,
+  SOL: trackBuyWithSOL,
+  USDT: trackBuyWithUSDT,
+  USDC: trackBuyWithUSDC
+};
 
 export function usePresale() {
   const [refferalCode, setRefferalCode] = useState<string | null>(null);
@@ -45,7 +73,107 @@ export function usePresale() {
   );
   const [amount, setAmount] = useState('');
   const [metAmount, setMetAmount] = useState('0');
+  const [isEditingMet, setIsEditingMet] = useState(false);
+  const [priceCache, setPriceCache] = useState<{
+    [key: string]: { price: number; timestamp: number };
+  }>({});
   const { data: walletClient } = useWalletClient();
+  const publicClient = usePublicClient();
+  const chainId = useChainId();
+
+  // Get price using Chainlink contracts (same as useTokenCalculator)
+  const getChainlinkPrice = async (currency: string, amount: number) => {
+    if (!publicClient) {
+      throw new Error('Wallet not connected');
+    }
+
+    const contractAddresses = getContractAddresses(chainId);
+    if (!contractAddresses?.PaymentReceiverAddress) {
+      throw new Error(`Contract not available for chain ${chainId}`);
+    }
+
+    // Use the same contract call as useTokenCalculator
+    const parsedAmount = parseEther(amount.toString());
+
+    try {
+      const contractUsdValue = (await publicClient.readContract({
+        address: contractAddresses.PaymentReceiverAddress as `0x${string}`,
+        abi: PaymentReceiverABI,
+        functionName: 'getNativeUsdValue',
+        args: [parsedAmount]
+      })) as bigint;
+
+      const usdValue = Number(formatUnits(contractUsdValue, 18));
+      // Calculate price per unit
+      return usdValue / amount;
+    } catch (error) {
+      throw new Error(`Chainlink price feed unavailable: ${error}`);
+    }
+  };
+
+  // Get price with fallback to CoinGecko for SOL and when Chainlink fails
+  const getPrice = async (currency: string) => {
+    const now = Date.now();
+    const cacheKey = currency;
+    const cached = priceCache[cacheKey];
+
+    // Use cached price if it's less than 30 seconds old
+    if (cached && now - cached.timestamp < 30000) {
+      return cached.price;
+    }
+
+    try {
+      let price = 0;
+
+      if (currency === 'SOL') {
+        // SOL uses CoinGecko since it's not on contract chains
+        const response = await axios.get(
+          'https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd'
+        );
+        price = response.data.solana?.usd || 100;
+      } else if (['USDT', 'USDC'].includes(currency)) {
+        price = 1;
+      } else if (['ETH', 'POL', 'BSC'].includes(currency)) {
+        // Use Chainlink for contract chains
+        try {
+          price = await getChainlinkPrice(currency, 1); // Get price for 1 unit
+        } catch (chainlinkError) {
+          console.warn(
+            `Chainlink failed for ${currency}, falling back to CoinGecko:`,
+            chainlinkError
+          );
+          // Fallback to CoinGecko if Chainlink fails
+          const response = await axios.get(
+            'https://api.coingecko.com/api/v3/simple/price?ids=ethereum,matic-network,binancecoin&vs_currencies=usd'
+          );
+          const prices = {
+            ETH: response.data.ethereum?.usd || 2000,
+            POL: response.data['matic-network']?.usd || 0.8,
+            BSC: response.data.binancecoin?.usd || 300
+          };
+          price = prices[currency as keyof typeof prices] || 1;
+        }
+      }
+
+      // Cache the price
+      setPriceCache(prev => ({
+        ...prev,
+        [cacheKey]: { price, timestamp: now }
+      }));
+
+      return price;
+    } catch (error) {
+      console.error(`Error fetching price for ${currency}:`, error);
+      // Return cached price or fallback
+      const fallbackPrice =
+        currency === 'USDT' || currency === 'USDC'
+          ? 1
+          : currency === 'POL'
+          ? 0.8
+          : 100;
+      return cached?.price || fallbackPrice;
+    }
+  };
   const walletAddress = walletClient?.account?.address;
 
   // Get referral code from URL on client side
@@ -114,9 +242,127 @@ export function usePresale() {
     widgetData?.pricing.currentPrice || 0
   );
 
+  // Calculate MET amount from currency amount
   useEffect(() => {
-    setMetAmount(tokenCalculation.tokenAmount);
-  }, [tokenCalculation.tokenAmount]);
+    if (!isEditingMet) {
+      setMetAmount(tokenCalculation.tokenAmount);
+    }
+  }, [tokenCalculation.tokenAmount, isEditingMet]);
+
+  // Calculate currency amount from MET amount using cached prices for consistency
+  const calculateCurrencyFromMet = async (metValue: string) => {
+    const metAmount = parseFloat(metValue);
+    if (
+      isNaN(metAmount) ||
+      metAmount <= 0 ||
+      !widgetData?.pricing.currentPrice
+    ) {
+      return '0';
+    }
+
+    try {
+      // Calculate USD value needed for the MET amount
+      const usdValue = metAmount * widgetData.pricing.currentPrice;
+
+      // Get the current price for the selected currency using Chainlink
+      const price = await getPrice(selectedCurrency.name);
+
+      // Calculate currency amount
+      const currencyAmount = usdValue / price;
+
+      return currencyAmount.toFixed(6);
+    } catch (error) {
+      console.error('Error calculating currency from MET:', error);
+      // Fallback calculation
+      const fallbackPrices = {
+        ETH: 2000,
+        POL: 0.8,
+        BSC: 300,
+        SOL: 100,
+        USDT: 1,
+        USDC: 1
+      };
+      const price =
+        fallbackPrices[selectedCurrency.name as keyof typeof fallbackPrices] ||
+        1;
+
+      const usdValue = metAmount * widgetData.pricing.currentPrice;
+      const currencyAmount = usdValue / price;
+      return currencyAmount.toFixed(6);
+    }
+  };
+
+  // Handler for MET amount changes
+  const handleMetAmountChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const value = e.target.value;
+
+    if (value === '' || /^\d*\.?\d*$/.test(value)) {
+      // Check if there are more than 8 decimal places
+      const parts = value.split('.');
+      if (parts.length > 1 && parts[1].length > 8) {
+        return;
+      }
+
+      // Prevent inputs like ".1" by adding a leading zero
+      if (value.startsWith('.')) {
+        const newValue = `0${value}`;
+        setMetAmount(newValue);
+        setIsEditingMet(true);
+        const currencyAmount = await calculateCurrencyFromMet(newValue);
+        setAmount(currencyAmount);
+      } else {
+        // Prevent multiple leading zeros
+        if (
+          value.length > 1 &&
+          value.startsWith('0') &&
+          !value.startsWith('0.')
+        ) {
+          const newValue = value.slice(1);
+          setMetAmount(newValue);
+          setIsEditingMet(true);
+          const currencyAmount = await calculateCurrencyFromMet(newValue);
+          setAmount(currencyAmount);
+        } else {
+          setMetAmount(value);
+          setIsEditingMet(true);
+          const currencyAmount = await calculateCurrencyFromMet(value);
+          setAmount(currencyAmount);
+        }
+      }
+    }
+  };
+
+  // Reset editing state when currency amount changes
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setIsEditingMet(false);
+
+    if (value === '' || /^\d*\.?\d*$/.test(value)) {
+      // Check if there are more than 8 decimal places
+      const parts = value.split('.');
+      if (parts.length > 1 && parts[1].length > 8) {
+        return; // Don't update if more than 8 decimal places
+      }
+
+      // Prevent inputs like ".1" by adding a leading zero
+      if (value.startsWith('.')) {
+        setAmount(`0${value}`);
+      } else {
+        // Prevent multiple leading zeros (e.g., "00.1")
+        if (
+          value.length > 1 &&
+          value.startsWith('0') &&
+          !value.startsWith('0.')
+        ) {
+          setAmount(value.slice(1));
+        } else {
+          setAmount(value);
+        }
+      }
+    }
+  };
 
   const { mutate: buyTokens, isPending } = useBuyWithToken({
     tokenType: selectedCurrency.name === 'USDT' ? 'usdt' : 'usdc',
@@ -129,6 +375,12 @@ export function usePresale() {
       );
       trackPresaleAction(
         'buy_success_crypto',
+        Number(amount),
+        selectedCurrency.name
+      );
+
+      // Track specific network success
+      trackByNetwork[selectedNetwork.name]?.(
         Number(amount),
         selectedCurrency.name
       );
@@ -188,6 +440,12 @@ export function usePresale() {
         );
         trackPresaleAction(
           'buy_success_crypto',
+          Number(amount),
+          selectedCurrency.name
+        );
+
+        // Track specific network success
+        trackByNetwork[selectedNetwork.name]?.(
           Number(amount),
           selectedCurrency.name
         );
@@ -256,6 +514,7 @@ export function usePresale() {
     // Track the purchase attempt with payment method
     const paymentMethod = isNativeCurrency ? 'crypto_native' : 'crypto_token';
     const currencyName = selectedCurrency.name;
+    const networkName = selectedNetwork.name;
 
     trackPresaleAction('buy_attempt', Number(amount), currencyName);
     trackPresaleAction(
@@ -263,6 +522,9 @@ export function usePresale() {
       Number(amount),
       currencyName
     );
+
+    // Track specific network purchases
+    trackByNetwork[networkName]?.(Number(amount), currencyName);
 
     if (isNativeCurrency) {
       if (selectedCurrency.name === 'SOL') {
@@ -413,6 +675,8 @@ export function usePresale() {
     presaleStats,
     handleBuyCoins,
     handleMaxAmount,
+    handleAmountChange,
+    handleMetAmountChange,
     isPending,
     isNativePending,
     walletAddress,

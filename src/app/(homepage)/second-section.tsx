@@ -2,6 +2,9 @@
 
 import AnimateText from '@/components/animate-text';
 import Image from 'next/image';
+import { useEffect, useRef } from 'react';
+import TrustSection from '@/components/TrustSection';
+// import RatingsSection from '@/components/RatingsSection';
 
 const poweredBy = [
   {
@@ -52,6 +55,57 @@ const poweredBy = [
 ];
 
 export default function SecondSection() {
+  const playerRef = useRef(null);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    // --- 1. Load the YouTube IFrame API only once ---
+    const existingScript = document.getElementById('youtube-iframe-api');
+    if (!existingScript) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.id = 'youtube-iframe-api';
+      document.body.appendChild(tag);
+    }
+
+    // --- 2. Wait until API is ready ---
+    window.onYouTubeIframeAPIReady = () => {
+      playerRef.current = new window.YT.Player('youtube-player', {
+        videoId: 'pOLG5XRGzz0', // 👈 your YouTube video ID
+        playerVars: {
+          autoplay: 0,
+          mute: 1,
+          rel: 0,
+          modestbranding: 1
+        }
+      });
+    };
+
+    // --- 3. Observe visibility using IntersectionObserver ---
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!playerRef.current) return;
+
+          if (entry.isIntersecting) {
+            (playerRef.current as any).playVideo();
+          } else {
+            (playerRef.current as any).pauseVideo();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <section
       className="bg-[url('/images/second-section/bg-1_2.png')] bg-[#F0F0F0] bg-cover bg-center bg-no-repeat  py-[40px] md:py-[87px] "
@@ -60,28 +114,23 @@ export default function SecondSection() {
       <div className="w-full h-full">
         <div className="bg-[url('/images/second-section/bg-2.png')] bg-cover bg-center bg-no-repeat w-full h-full">
           <div className="max-w-[1228px] mx-auto px-4 xl:px-0">
-            <h5 className="font-spaceGrotesk text-[30px] font-bold leading-[100%] tracking-[0%] text-[#111111]">
+            {/* <h5 className="font-spaceGrotesk text-[30px] font-bold leading-[100%] tracking-[0%] text-[#111111]">
               The Problem:
-            </h5>
-            <AnimateText
-              className="font-spaceGrotesk text-[48px] md:text-[70px] font-medium leading-[109.7%] tracking-[0%] text-[#111111] translate-y-6 opacity-0 transition-all duration-1000 ease-out"
-              text="Fake Is Going Viral"
-            />
-            <p className="font-spaceGrotesk max-w-[587px] text-[16px] md:text-[18px] font-normal leading-[100%] tracking-[0%] text-[#111111] mt-5">
-              Anyone can now generate realistic but completely fake videos,
-              headlines, and profiles in minutes. Fake movie trailers. Made-up
-              disasters. AI-generated influencers.
-            </p>
-            <div className="py-20 xl:pt-[60px] xl:pb-[180px] pl-[132px]">
-              <div className="w-[800px] h-[502px]">
-                <video
-                  src="/images/presale/hero/hero-video2.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full object-cover h-[502px] rounded-[12px]"
-                />
+            </h5> */}
+            {/* Trust and Verification Section */}
+            <div className="mb-12">
+              <div className="flex flex-col lg:flex-row items-start justify-between gap-12                                                                                                                                                                                                                                                                                                                                                                                                       lg:gap-20">
+                <TrustSection />
+                {/* <RatingsSection /> */}
+              </div>
+            </div>
+
+            <div className="py-20 xl:pt-[50px] xl:pb-[180px] pl-[132px]">
+              <div
+                ref={containerRef}
+                className="w-[800px] h-[502px] bg-[#000] rounded-[12px]"
+              >
+                <div id="youtube-player" className="w-full h-full" />
               </div>
             </div>
           </div>

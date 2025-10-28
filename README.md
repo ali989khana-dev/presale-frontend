@@ -1,6 +1,6 @@
-# Meta News Project Setup Guide
+# Metanews Project Setup Guide
 
-This guide will help you set up and run the Meta News project locally. The project consists of three main components: smart contracts, backend API, and frontend application.
+This guide will help you set up and run the Metanews project locally. The project consists of three main components: smart contracts, backend API, and frontend application.
 
 ## Prerequisites
 

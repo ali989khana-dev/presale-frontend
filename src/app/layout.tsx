@@ -20,8 +20,8 @@ const alexandria = Alexandria({
 });
 
 export const metadata: Metadata = {
-  title: 'Meta News',
-  description: 'Meta News Description',
+  title: 'Metanews',
+  description: 'Metanews Description',
   icons: {
     icon: [
       { url: '/images/favicon.ico', sizes: '32x32', type: 'image/png' },
@@ -44,13 +44,13 @@ export default function RootLayout({
       >
         <Providers>
           {children}
-          <GoogleAnalytics gaId="G-QL198HJTW8" />
+          <GoogleAnalytics gaId="G-PDLLJXP1XJ" />
           <Script id="google-analytics" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-QL198HJTW8');
+              gtag('config', 'G-PDLLJXP1XJ');
             `}
           </Script>
           <AnalyticsInitializer />

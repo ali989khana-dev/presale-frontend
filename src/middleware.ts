@@ -50,7 +50,10 @@ export function middleware(request: NextRequest) {
     '/audit',
     '/animations',
     '/coming-soon',
-    '/reward-claim'
+    '/reward-claim',
+    '/terms-and-conditions',
+    '/public-token-sale-offer',
+    '/terms-of-service'
   ];
 
   if (allowedPaths.includes(url.pathname)) {

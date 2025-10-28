@@ -146,8 +146,8 @@ export function WertTokenPurchaseModal({
             extra: {
               item_info: {
                 author: 'Metanews',
-                author_image_url: `${process.env.NEXT_PUBLIC_FRONTEND_URL}/images/footer/Group.svg`,
-                image_url: `${process.env.NEXT_PUBLIC_FRONTEND_URL}/images/footer/Group.svg`,
+                author_image_url: `${typeof window !== 'undefined' ? window.location.origin : ''}/images/footer/Group.svg`,
+                image_url: `${typeof window !== 'undefined' ? window.location.origin : ''}/images/footer/Group.svg`,
                 name: '$MET',
                 category: '$MET'
               }
@@ -166,6 +166,11 @@ export function WertTokenPurchaseModal({
           }
         }
       }
+    },
+    onError: (error: any) => {
+      toast.error(
+        error.response.data.message || 'Failed to open payment widget'
+      );
     }
   });
 

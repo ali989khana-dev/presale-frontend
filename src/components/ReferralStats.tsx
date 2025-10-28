@@ -10,11 +10,10 @@ import {
   trackButtonClick,
   trackCopyToClipboard,
   trackReferral,
-  trackPresaleAction
+  trackPresaleAction,
+  trackMyReferralLinkClick
 } from '@/lib/analytics';
-import { wrapButtonWithStaging } from '@/utils/staging';
 
-// Types
 interface ReferralCodeData {
   referralCode: string;
   wasCreated: boolean;
@@ -66,7 +65,7 @@ export default function ReferralStats() {
 
   // Build referral link with referral code (only when we have the code)
   const referralLink = referralCodeData?.referralCode
-    ? `${process.env.NEXT_PUBLIC_FRONTEND_URL}?ref=${referralCodeData.referralCode}`
+    ? `${typeof window !== 'undefined' ? window.location.origin : ''}?ref=${referralCodeData.referralCode}`
     : null;
 
   const { data: referralStats } = useQuery({
@@ -86,6 +85,9 @@ export default function ReferralStats() {
       return;
     }
 
+    // Track "My Referral Link" button click
+    trackMyReferralLinkClick(referralCodeData?.referralCode, referralLink);
+    
     trackButtonClick('Copy Referral Link', 'referral-stats');
     trackCopyToClipboard('referral_link', referralLink);
     trackReferral(walletClient?.account?.address || '', 'link_copied');
@@ -224,10 +226,7 @@ export default function ReferralStats() {
                   style={{
                     background: `linear-gradient(90deg, #040813 0%, #150024 54.33%, #241500 100%)`
                   }}
-                  onClick={wrapButtonWithStaging(
-                    handleCopyReferralLink,
-                    'Copy Referral Link'
-                  )}
+                  onClick={handleCopyReferralLink}
                 >
                   <div className="overflow-hidden max-w-[260px]">
                     <span className="text-white text-[12px] font-medium font-spaceGrotesk truncate block">
