@@ -108,7 +108,7 @@ export default function SecondSection() {
 
   return (
     <section
-      className="bg-[url('/images/second-section/bg-1_2.png')] bg-[#F0F0F0] bg-cover bg-center bg-no-repeat  py-[40px] md:py-[87px] "
+      className="md:block hidden bg-[url('/images/second-section/bg-1_2.png')] bg-[#F0F0F0] bg-cover bg-center bg-no-repeat  py-[40px] md:py-[87px] "
       style={{ backgroundAttachment: 'fixed' }}
     >
       <div className="w-full h-full">

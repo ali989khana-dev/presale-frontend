@@ -1,0 +1,203 @@
+'use client';
+
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState } from 'react';
+import { Menu, X, ChevronDown, Send, Github } from 'lucide-react';
+import { NotificationDropdown } from '@/components/notification-dropdown';
+import { Button } from '@/components/ui/button';
+import { ConnectButton } from '@/components/ui/connect-button';
+import { usePathname } from 'next/navigation';
+import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
+
+export default function MobileNavbar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isBlockchainMenuOpen, setIsBlockchainMenuOpen] = useState(false);
+  const [isDocsMenuOpen, setIsDocsMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => pathname === href;
+
+  return (
+    <div className="fixed inset-x-0 top-6 md:top-[30px] z-[100]">
+      <nav
+        className="relative mx-auto flex items-center justify-center text-white w-full max-w-[93%] h-16 px-6 border border-white/10 rounded-[10px] bg-[linear-gradient(90deg,#1C1E32_0%,#0C0B19_100%)] mix-blend-normal shadow-[0_4px_16px_rgba(0,0,0,0.25),_inset_8px_8px_12px_rgba(32,26,55,0.12)] before:content-[''] before:absolute before:inset-0 before:rounded-[10px] before:pointer-events-none before:bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0)_40%)]
+      "
+      >
+        <div className="flex justify-between items-center relative z-[100] w-full">
+          <Link href="/" className="cursor-pointer flex items-center gap-2">
+            <div className="flex items-center gap-2">
+              <Image
+                src="/images/logo.png"
+                alt="logo"
+                width={38}
+                height={30}
+                className="w-[38px] h-[30px] object-contain"
+              />
+              <span className="text-white font-spaceGrotesk text-[18px] font-medium tracking-[0.2px]">
+                Metanews
+              </span>
+            </div>
+          </Link>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-white"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {!isMobileMenuOpen ? (
+              <Menu className="size-6 md:size-8 text-white" />
+            ) : (
+              <X className="size-6 md:size-8 text-white" />
+            )}
+          </Button>
+        </div>
+      </nav>
+
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 w-full h-full bg-black/95 backdrop-blur-sm z-[150]">
+          <div className="relative w-full h-full p-6 overflow-y-auto">
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-4">
+                <Image
+                  src="/images/logo.png"
+                  alt="logo"
+                  width={34}
+                  height={28}
+                  className="w-[34px] h-7"
+                />
+                <h1 className="text-2xl font-bold font-spaceGrotesk">
+                  Metanews
+                </h1>
+              </div>
+              <button
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-white hover:text-gray-300 transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-2 text-white">
+              <button
+                onClick={() => setIsBlockchainMenuOpen(o => !o)}
+                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
+                aria-expanded={isBlockchainMenuOpen}
+              >
+                <span>Blockchain</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${
+                    isBlockchainMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {isBlockchainMenuOpen && (
+                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
+                  {blockchainItems.map(item => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <button
+                onClick={() => setIsDocsMenuOpen(o => !o)}
+                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
+                aria-expanded={isDocsMenuOpen}
+              >
+                <span>Docs</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${
+                    isDocsMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {isDocsMenuOpen && (
+                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
+                  {docsItems.map(item => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-2 flex flex-col">
+                {navLinks.map(link => (
+                  <Link
+                    href={link.href}
+                    key={link.label}
+                    className={`text-xl font-normal font-spaceGrotesk leading-[100%] tracking-[3%] hover:text-gray-300 transition-colors py-4 border-b border-white/10 ${
+                      isActive(link.href) ? 'text-blue-500' : ''
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="flex gap-4 items-center py-6 border-b border-white/10">
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Twitter"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                >
+                  <Image
+                    src="/images/footer/x.png"
+                    alt="twitter"
+                    width={20}
+                    height={20}
+                    className="transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
+                  />
+                </a>
+                <a
+                  href="https://t.me"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Telegram"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                >
+                  <Send className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                >
+                  <Github className="w-5 h-5" />
+                </a>
+              </div>
+
+              <div className="mt-6">
+                <div className="flex items-center gap-4">
+                  <NotificationDropdown mobile />
+                  <ConnectButton />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

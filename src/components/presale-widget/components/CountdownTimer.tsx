@@ -44,29 +44,29 @@ export function CountdownTimer({ timer }: { timer: string }) {
 
   return (
     <div className="grid grid-cols-4 gap-2">
-      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1c202680]">
+      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1C202680]/[50%] backdrop:blur-in-sm stroke-black stroke-1">
         <div className="text-[20px] font-bold leading-[24px] text-white">
           {isNaN(timeLeft.days) ? 0 : timeLeft.days}
         </div>
-        <div className="text-[12px] font-medium text-[#ffffff80]">Days</div>
+        <div className="text-[12px] font-medium text-white/50">Days</div>
       </div>
-      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1c202680]">
+      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1C202680]/[50%] backdrop:blur-in-sm stroke-black stroke-1">
         <div className="text-[20px] font-bold leading-[24px] text-white">
           {isNaN(timeLeft.hours) ? 0 : timeLeft.hours}
         </div>
-        <div className="text-[12px] font-medium text-[#ffffff80]">Hours</div>
+        <div className="text-[12px] font-medium text-white/50">Hours</div>
       </div>
-      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1c202680]">
+      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1C202680]/[50%] backdrop:blur-in-sm stroke-black stroke-1">
         <div className="text-[20px] font-bold leading-[24px] text-white">
           {isNaN(timeLeft.minutes) ? 0 : timeLeft.minutes}
         </div>
-        <div className="text-[12px] font-medium text-[#ffffff80]">Mins</div>
+        <div className="text-[12px] font-medium text-white/50">Mins</div>
       </div>
-      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1c202680]">
+      <div className="flex flex-col items-center justify-center rounded-[18px] py-2 bg-[#1C202680]/[50%] backdrop:blur-in-sm stroke-black stroke-1">
         <div className="text-[20px] font-bold leading-[24px] text-white">
           {isNaN(timeLeft.seconds) ? 0 : timeLeft.seconds}
         </div>
-        <div className="text-[12px] font-medium text-[#ffffff80]">Secs</div>
+        <div className="text-[12px] font-medium text-white/50">Secs</div>
       </div>
     </div>
   );

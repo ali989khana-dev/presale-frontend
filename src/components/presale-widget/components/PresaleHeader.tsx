@@ -27,57 +27,54 @@ export function PresaleHeader({
           : { width: 380, height: 55, gap: 4, opacity: 1 }
       }
     >
-      <div
-        className="relative flex flex-col items-center justify-center font-medium chipRing w-full h-[55px] py-[10px] pr-[16px] pl-[16px] backdrop-blur-[16px] opacity-100"
-        style={
-          renderBonusStatus
-            ? { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '12px' }
-            : {
-                background: '#0e2d614d',
-                borderRadius: '16px',
-                border: '0.5px solid #006fffcc'
-              }
-        }
-      >
-        <div className="relative z-10 flex flex-col gap-1 items-center justify-center">
-          <span className="text-center font-medium leading-[15px] tracking-[0%] text-[12px] text-[#ffffff99]">
-            Your $MET Balance
-          </span>
-          <span
-            className={`font-bold text-center leading-[16px] tracking-[0%] text-[#f0c610] ${
-              renderBonusStatus ? 'text-[20px]' : 'text-[14px]'
-            }`}
-          >
-            {Number(myTotalMETBalance).toFixed(2)} MET
-          </span>
-        </div>
-      </div>
-
-      <div
-        className="relative flex flex-col items-center justify-center font-medium chipRing w-full h-[55px] py-[10px] pr-[16px] pl-[16px] backdrop-blur-[16px] opacity-100"
-        style={
-          renderBonusStatus
-            ? { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '12px' }
-            : {
-                background: '#0e2d614d',
-                borderRadius: '16px',
-                border: '0.5px solid #006fffcc'
-              }
-        }
-      >
-        <div className="relative z-10 flex flex-col gap-1 items-center justify-center">
-          <span className="text-center font-medium leading-[15px] tracking-[0%] text-[12px] text-[#ffffff99]">
-            Value at Launch
-          </span>
-          <div className="flex items-center justify-center gap-1">
-            <span className="text-[14px]">🔥</span>
+      <div className="bg-[#0F0C1A]/[65%] border-[0.5px] border-white flex items-center justify-center gap-[55px] rounded-[16px] w-full p-[10px]">
+        <div
+          className="relative flex flex-col items-center justify-center font-medium chipRing w-full"
+          style={
+            renderBonusStatus
+              ? {
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  borderRadius: '12px'
+                }
+              : undefined
+          }
+        >
+          <div className="relative z-10 flex flex-col gap-1 items-center justify-center">
+            <span className="text-center font-medium leading-[15px] tracking-[0%] text-[12px] text-white/60">
+              Your $MET Balance
+            </span>
             <span
-              className={`font-bold text-center leading-[16px] tracking-[0%] text-[#f0c610] ${
+              className={`font-bold text-center leading-[16px] tracking-[0%] text-[#00C3FF] ${
                 renderBonusStatus ? 'text-[20px]' : 'text-[14px]'
               }`}
             >
-              ${Number(myCoinWorthAtLaunch).toFixed(2)}
+              {Number(myTotalMETBalance).toFixed(2)} MET
             </span>
+          </div>
+        </div>
+
+        <div
+          className="relative flex flex-col items-center justify-center font-medium chipRing w-full"
+          style={
+            renderBonusStatus
+              ? { background: 'rgba(255, 255, 255, 0.1)', borderRadius: '12px' }
+              : undefined
+          }
+        >
+          <div className="relative z-10 flex flex-col gap-1 items-center justify-center">
+            <span className="text-center font-medium leading-[15px] tracking-[0%] text-[12px] text-white/60">
+              Value at Launch
+            </span>
+            <div className="flex items-center justify-center gap-1">
+              <span className="text-[14px]">🔥</span>
+              <span
+                className={`font-bold text-center leading-[16px] tracking-[0%] text-[#FF9500] ${
+                  renderBonusStatus ? 'text-[20px]' : 'text-[14px]'
+                }`}
+              >
+                ${Number(myCoinWorthAtLaunch).toFixed(2)}
+              </span>
+            </div>
           </div>
         </div>
       </div>

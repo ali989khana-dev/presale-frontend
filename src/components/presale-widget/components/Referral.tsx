@@ -281,11 +281,9 @@ export default function Referral({
 
   return (
     <div
-      className="referralCard"
+      className="bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] rounded-[16px] border-[0.5px] border-white/60 px-4 py-[10px]"
       style={renderTopBar ? { width: '380px' } : { width: '100%' }}
     >
-      <div className="referralCard__border" />
-
       <div className="referralCard__content">
         {/* Top Row */}
         <div className="flex items-center justify-between">
@@ -315,7 +313,7 @@ export default function Referral({
         </div>
 
         {/* Bottom Row */}
-        <div className="referralInputBar">
+        <div className="bg-[#21252C] rounded-[8px] px-3 py-[10px] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1">
               <button
@@ -329,6 +327,7 @@ export default function Referral({
                 alt="share icon"
                 width={16}
                 height={16}
+                className="size-4 object-contain"
               />
             </div>
 

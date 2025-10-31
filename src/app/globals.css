@@ -1118,3 +1118,19 @@
     );
   }
 }
+
+.presale-background {
+  background: black;
+}
+
+@media (max-width: 768px) {
+  .presale-background {
+    background: linear-gradient(
+      180deg,
+      #050916 0%,
+      #0f1b41 12.5%,
+      #070d20 25.48%,
+      #010205 100%
+    );
+  }
+}

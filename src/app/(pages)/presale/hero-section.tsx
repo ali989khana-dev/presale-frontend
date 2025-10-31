@@ -142,7 +142,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="min-h-screen w-full">
+    <section ref={sectionRef} className="min-h-screen w-full hidden md:block">
       <div className="relative flex flex-col justify-center min-h-screen w-full overflow-hidden">
         <div className="relative z-10 w-full mb-4 md:mb-10 xl:mb-0 flex flex-col max-w-[1300px] mx-auto px-4 sm:px-0 pt-28 md:pt-[80px] pb-20 md:pb-4 gap-4">
           <div className="col-span-1 xl:col-span-2 px-2 h-full w-full flex flex-col justify-center items-center xl:justify-start xl:items-start">
