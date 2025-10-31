@@ -87,7 +87,10 @@ export default function FourthSectionMobile() {
         </p>
         <div className="mt-[24px] flex flex-col gap-7">
           {firstList.map(item => (
-            <div className="flex flex-col md:flex-row gap-4 md:gap-[15px] bg-[#0F0C1AD4]/[83%] border-[0.1px] border-white/[10%] rounded-[10px]">
+            <div
+              key={item.id}
+              className="flex flex-col md:flex-row gap-4 md:gap-[15px] bg-[#0F0C1AD4]/[83%] border-[0.1px] border-white/[10%] rounded-[10px]"
+            >
               <Image
                 src={item.banner}
                 alt={item.title}
@@ -211,7 +214,7 @@ export default function FourthSectionMobile() {
             defaultValue="item-1"
           >
             {AccordionList.map(item => (
-              <AccordionItem value={item.id.toString()}>
+              <AccordionItem key={item.id} value={item.id.toString()}>
                 <AccordionTrigger className="border-b-[0.5px] border-white rounded-none">
                   <div className="flex items-center gap-3">
                     <Image
