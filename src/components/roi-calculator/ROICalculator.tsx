@@ -268,7 +268,7 @@ export default function ROICalculator() {
                 defaultValue={[selectedStageId]}
                 min={0}
                 max={presaleStages?.length - 1 || 0}
-                step={1}
+                step={0.001}
                 onValueChange={value => setSelectedStageId(value[0])}
                 className="cursor-pointer"
               />

@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { RadialBarChart, RadialBar, PolarRadiusAxis } from 'recharts';
 
 export function ChartRadialStacked({
@@ -9,6 +10,8 @@ export function ChartRadialStacked({
   currentStageROI: number;
   launchPrice: number;
 }) {
+  const gradientId = useId().replace(/:/g, '');
+
   const roiPct = currentStageROI;
   const visualFill = Math.min(roiPct, 100);
   const data = [{ roi: visualFill, rest: 100 - visualFill }];
@@ -29,7 +32,7 @@ export function ChartRadialStacked({
           outerRadius={104}
         >
           <defs>
-            <linearGradient id="roiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#CA7600" />
               <stop offset="37.02%" stopColor="#FF9500" />
               <stop offset="75.48%" stopColor="#FFB44C" />
@@ -42,7 +45,7 @@ export function ChartRadialStacked({
           <RadialBar
             dataKey="roi"
             stackId="a"
-            fill="url(#roiGrad)"
+            fill={`url(#${gradientId})`}
             cornerRadius={999}
             className="stroke-transparent"
           />

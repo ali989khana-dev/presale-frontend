@@ -160,14 +160,11 @@ export default function ROICalculatorMobile() {
 
   const stages = presaleStages ?? [];
 
-  // visual slider: 0..30 (always)
-  const sliderMinVisual = 0;
-  const sliderMaxVisual = 30;
-  const sliderStep = 0.01;
-
-  // actual on-chain stages: 0..(n-1)
+  // slider reflects actual number of stages from API
+  const sliderMin = 0;
   const maxIndex = stages.length > 0 ? stages.length - 1 : 0;
-  const indexToSliderFactor = maxIndex > 0 ? sliderMaxVisual / maxIndex : 0; // e.g. 30 / 3 = 10
+  const sliderMax = maxIndex > 0 ? maxIndex : 0;
+  const sliderStep = 0.001;
 
   const currentIndex =
     stages.findIndex((s: any) => s.isActive) !== -1
@@ -177,15 +174,15 @@ export default function ROICalculatorMobile() {
       : -1;
 
   const [selectedIndex, setSelectedIndex] = useState<number>(currentIndex);
-  const [sliderValue, setSliderValue] = useState<number>(0); // 0..30
+  const [sliderValue, setSliderValue] = useState<number>(0);
 
-  // when API stages load, sync slider to active stage (0,10,20,30)
+  // when API stages load, sync slider to active stage index
   useEffect(() => {
-    if (currentIndex !== -1 && indexToSliderFactor > 0) {
+    if (currentIndex !== -1) {
       setSelectedIndex(currentIndex);
-      setSliderValue(currentIndex * indexToSliderFactor);
+      setSliderValue(currentIndex);
     }
-  }, [currentIndex, indexToSliderFactor]);
+  }, [currentIndex]);
 
   const selectedStage = useMemo(
     () => (selectedIndex >= 0 ? stages[selectedIndex] : null),
@@ -401,8 +398,8 @@ export default function ROICalculatorMobile() {
 
   // ========= DISPLAY VALUES =========
 
-  // Stage number you see in the card (0..30)
-  const displayStageId = Math.round(sliderValue);
+  const displayStageId =
+    selectedStage?.stageId !== undefined ? selectedStage.stageId + 1 : 0;
 
   return (
     <>
@@ -429,38 +426,28 @@ export default function ROICalculatorMobile() {
             <div className="px-2">
               <Slider
                 value={[sliderValue]}
-                min={sliderMinVisual}
-                max={sliderMaxVisual}
+                min={sliderMin}
+                max={sliderMax}
                 step={sliderStep}
                 onValueChange={v => {
-                  const raw = v[0] ?? 0;
-                  const clampedRaw = Math.min(
-                    sliderMaxVisual,
-                    Math.max(sliderMinVisual, raw)
-                  );
-                  setSliderValue(clampedRaw);
-
-                  if (indexToSliderFactor > 0) {
-                    const approxIndex = Math.round(
-                      clampedRaw / indexToSliderFactor
-                    );
-                    const clampedIndex = Math.min(
-                      maxIndex,
-                      Math.max(0, approxIndex)
-                    );
-                    setSelectedIndex(clampedIndex);
-                  }
+                  const raw = v[0] ?? sliderMin;
+                  const clamped = Math.min(sliderMax, Math.max(sliderMin, raw));
+                  setSliderValue(clamped);
+                  setSelectedIndex(Math.round(clamped));
                 }}
                 className="cursor-pointer"
               />
 
               {/* Labels BELOW the track */}
-              <div className="mt-3 flex w-full justify-between text-[13px] text-white/70">
-                <span>Stage 0</span>
-                <span>Stage 10</span>
-                <span>Stage 20</span>
-                <span>Stage 30</span>
-              </div>
+              {stages.length > 0 && (
+                <div className="mt-3 flex w-full items-center justify-between gap-2 text-[13px] text-white/70">
+                  {stages.map((stage: any) => (
+                    <span key={stage.stageId} className="whitespace-nowrap">
+                      Stage {stage.stageId + 1}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -491,7 +478,7 @@ export default function ROICalculatorMobile() {
       <section className="hidden lg:block font-spaceGrotesk overflow-hidden">
         <div className="relative z-10 mx-auto flex w-full max-w-[1160px] flex-col items-center px-4 py-16 md:py-[80px]">
           <header className="mb-10 md:mb-16 w-full text-center">
-            <h1 className="mx-auto mb-4 max-w-[900px] font-spaceGrotesk font-bold leading-[1] tracking-[-0.02em] text-white text-[clamp(30px,4.8vw,56px)]">
+            <h1 className="mx-auto mb-4 max-w-[900px] font-spaceGrotesk font-bold leading-none tracking-[-0.02em] text-white text-[clamp(30px,4.8vw,56px)]">
               ROI Calculator
             </h1>
             <p className="mx-auto max-w-[760px] text-[16px] leading-7 text-white/70">
@@ -510,36 +497,26 @@ export default function ROICalculatorMobile() {
             <div className="mx-auto max-w-[1080px]">
               <Slider
                 value={[sliderValue]}
-                min={sliderMinVisual}
-                max={sliderMaxVisual}
+                min={sliderMin}
+                max={sliderMax}
                 step={sliderStep}
                 onValueChange={v => {
-                  const raw = v[0] ?? 0;
-                  const clampedRaw = Math.min(
-                    sliderMaxVisual,
-                    Math.max(sliderMinVisual, raw)
-                  );
-                  setSliderValue(clampedRaw);
-
-                  if (indexToSliderFactor > 0) {
-                    const approxIndex = Math.round(
-                      clampedRaw / indexToSliderFactor
-                    );
-                    const clampedIndex = Math.min(
-                      maxIndex,
-                      Math.max(0, approxIndex)
-                    );
-                    setSelectedIndex(clampedIndex);
-                  }
+                  const raw = v[0] ?? sliderMin;
+                  const clamped = Math.min(sliderMax, Math.max(sliderMin, raw));
+                  setSliderValue(clamped);
+                  setSelectedIndex(Math.round(clamped));
                 }}
                 className="cursor-pointer"
               />
-              <div className="mt-3 flex w-full justify-between text-[13px] text-white/70">
-                <span>Stage 0</span>
-                <span>Stage 10</span>
-                <span>Stage 20</span>
-                <span>Stage 30</span>
-              </div>
+              {stages.length > 0 && (
+                <div className="mt-3 flex w-full items-center justify-between gap-2 text-[13px] text-white/70">
+                  {stages.map((stage: any) => (
+                    <span key={stage.stageId} className="whitespace-nowrap">
+                      Stage {stage.stageId + 1}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -575,7 +552,7 @@ export default function ROICalculatorMobile() {
                 backdropFilter: 'blur(10px)'
               }}
             >
-              <div className="mb-6 flex flex-wrap gap-2 justify-center md:justify-start pt-10">
+              <div className="mb-6 flex flex-wrap gap-2 justify-center pt-10">
                 {desktopTabs.map(t => {
                   const active = t === desktopTab;
                   return (

@@ -77,73 +77,78 @@ export default function PresaleReferralLeaderboardMobile() {
   }, [updateScrollState]);
 
   return (
-    <div className="mt-4 relative flex flex-col w-full max-w-[490px] xl:max-w-[560px] 2xl:max-w-[600px] h-[614px] border-[0.5px]  rounded-[12px] backdrop-blur-md overflow-hidden mb-15"  style={{ background:
-      'linear-gradient(0deg, rgba(15, 12, 26, 0.32), rgba(15, 12, 26, 0.32)), linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(43, 63, 109, 0.38) 100%)',
-    borderColor: '#FFFFFF8C'}}>
+    <div
+      className="mt-4 md:mt-0 relative flex flex-col w-full max-w-[490px] xl:max-w-[560px] 2xl:max-w-[600px] h-[614px] border-[0.5px]  rounded-[12px] backdrop-blur-md overflow-hidden mb-15"
+      style={{
+        background:
+          'linear-gradient(0deg, rgba(15, 12, 26, 0.32), rgba(15, 12, 26, 0.32)), linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(43, 63, 109, 0.38) 100%)',
+        borderColor: '#FFFFFF8C'
+      }}
+    >
       {/* Header */}
       <h3 className="text-[20px] leading-[24px] font-bold font-spaceGrotesk pl-4 pt-4">
         Join Presale
       </h3>
-<div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1 md:px-4 md:pt-3 md:pb-3">
-  <p className="text-white md:pt-2 md:text-[#FFFFFF] font-spaceGrotesk text-[15px] leading-snug md:text-[15px] md:leading-[160%] md:text-left md:w-full">
-    Top 30 referral champions
-  </p>
+      <div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1 md:px-4 md:pt-3 md:pb-3">
+        <p className="text-white md:pt-2 md:text-[#FFFFFF] font-spaceGrotesk text-[15px] leading-snug md:text-[15px] md:leading-[160%] md:text-left md:w-full">
+          Top 30 referral champions
+        </p>
         {/* Scroll Arrows (Horizontal) */}
         <div className="flex items-center gap-2">
-  <button
-    onClick={() => scrollByAmount('up')}
-    disabled={!canScrollUp}
-    aria-label="Scroll up"
-    className="w-8 h-8 flex items-center justify-center
+          <button
+            onClick={() => scrollByAmount('up')}
+            disabled={!canScrollUp}
+            aria-label="Scroll up"
+            className="w-8 h-8 flex items-center justify-center
                rounded-[8px]
                bg-[#252D43F0]
                border-[0.5px] border-white/[87%]
                hover:bg-[#252D43F0]/90
                disabled:cursor-not-allowed
                disabled:bg-[#252D43F0] disabled:border-white/50"
-  >
-    <ChevronUp className="w-4 h-4 text-white" strokeWidth={2.5} />
-  </button>
+          >
+            <ChevronUp className="w-4 h-4 text-white" strokeWidth={2.5} />
+          </button>
 
-  <button
-    onClick={() => scrollByAmount('down')}
-    disabled={!canScrollDown}
-    aria-label="Scroll down"
-    className="w-8 h-8 flex items-center justify-center
+          <button
+            onClick={() => scrollByAmount('down')}
+            disabled={!canScrollDown}
+            aria-label="Scroll down"
+            className="w-8 h-8 flex items-center justify-center
                rounded-[8px]
                bg-[#252D43F0]
                border-[0.5px] border-white/[87%]
                hover:bg-[#252D43F0]/90
                disabled:cursor-not-allowed
                disabled:bg-[#252D43F0] disabled:border-white/50"
-  >
-    <ChevronDown className="w-4 h-4 text-white" strokeWidth={2.5} />
-  </button>
-</div>
-
+          >
+            <ChevronDown className="w-4 h-4 text-white" strokeWidth={2.5} />
+          </button>
+        </div>
       </div>
 
       {/* Table header */}
-<div className="px-4 xl:px-5">
-  <div className="grid grid-cols-5 items-center px-3 py-2 rounded-[10px]
+      <div className="px-4 xl:px-5">
+        <div
+          className="grid grid-cols-5 items-center px-3 py-2 rounded-[10px]
                   bg-[#1D2537] md:bg-[#1D2537]  /* desktop color */
-                  text-white font-spaceGrotesk">
-    {['Rank','Wallet','Users','Bought','Earned'].map((label, i) => (
-      <div
-        key={label}
-        className={[
-          'md:font-simple md:text-[14px] md:leading-[16.5px] md:tracking-[0.28px] md:capitalize',
-          'text-[14px] leading-[24px] font-light uppercase',
-          'text-[#FFFFFF99]',
-          i === 0 ? 'text-left' : i === 4 ? 'text-right' : 'text-center'
-        ].join(' ')}
-      >
-        {label}
+                  text-white font-spaceGrotesk"
+        >
+          {['Rank', 'Wallet', 'Users', 'Bought', 'Earned'].map((label, i) => (
+            <div
+              key={label}
+              className={[
+                'md:font-simple md:text-[14px] md:leading-[16.5px] md:tracking-[0.28px] md:capitalize',
+                'text-[14px] leading-[24px] font-light uppercase',
+                'text-[#FFFFFF99]',
+                i === 0 ? 'text-left' : i === 4 ? 'text-right' : 'text-center'
+              ].join(' ')}
+            >
+              {label}
+            </div>
+          ))}
+        </div>
       </div>
-    ))}
-  </div>
-</div>
-
 
       {/* Rows */}
       <div
@@ -181,8 +186,10 @@ export default function PresaleReferralLeaderboardMobile() {
       {/* Bottom summary (always shows user slot & coin worth) */}
       <div className="-mt-26 mx-4 mb-1 px-[18px] py-4 rounded-[10px] relative border-[0.5px] border-[#FFFFFF8C]">
         <div className="relative flex flex-col gap-2 font-spaceGrotesk">
-          <div className="flex items-center justify-between text-[14px] text-[#D5D5D5]
-">
+          <div
+            className="flex items-center justify-between text-[14px] text-[#D5D5D5]
+"
+          >
             <span>
               #{userRank} {userRank !== '--' ? 'Your Position' : 'Not Ranked'}
             </span>

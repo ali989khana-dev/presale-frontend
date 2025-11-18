@@ -76,7 +76,7 @@ export default function PresaleWidgetMobile({
 
   return (
     <div
-      className="relative flex flex-col gap-[10px] pb-0"
+      className="relative flex flex-col gap-[10px] pb-0 pointer-events-auto"
       style={renderTopBar ? { width: '380px' } : { width: '100%' }}
     >
       {/* ---- TOP BAR (md+ only panel visuals when panelTopMd) ---- */}
@@ -101,8 +101,8 @@ export default function PresaleWidgetMobile({
       <div
         className={[
           // Mobile spacing as-is; md+ pe compact ho to top margin 0
-          compact ? 'mt-3 sm:mt-4 md:mt-0' : 'mt-3 sm:mt-4',
-          'pl-4 pr-4 flex flex-col h-full py-4 px-6 gap-4 bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] border-[0.5px] rounded-[16px] relative overflow-hidden border-[#FFFFFF99] md:border-[0.5px] md:border-white/60 md:bg-gradient-to-r from-black/0 to-[#2B3F6D] md:backdrop-blur-[14.9px] md:bg-[#0F0C1AA1]'
+          compact ? 'mt-3 sm:mt-4 md:mt-0' : 'mt-3 sm:mt-0',
+          'pl-4 pr-4 flex flex-col h-full py-4 px-6 gap-4 bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] border-[0.5px] rounded-[16px] relative overflow-hidden border-[#FFFFFF99] md:border-[0.5px] md:border-white/60 md:bg-gradient-to-r from-black/0 to-[#2B3F6D] md:backdrop-blur-[14.9px] md:bg-[#0F0C1AA1] pointer-events-auto'
         ].join(' ')}
         style={
           renderTopBar ? { borderRadius: '15px' } : { borderRadius: '10px' }
@@ -117,7 +117,7 @@ export default function PresaleWidgetMobile({
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 relative z-10">
           <div className="flex items-center justify-between">
             <h3 className="text-[20px] leading-[24px] font-bold font-spaceGrotesk pl-3">
               Join Presale
@@ -128,14 +128,15 @@ export default function PresaleWidgetMobile({
                 {presaleStats.stage.current}
               </span>
               &nbsp;
-              <span className="font-medium text-white/60">/</span>&nbsp;0
+              <span className="font-medium text-white/60">/</span>&nbsp;
+              {presaleStats.stage.total}
             </div>
           </div>
 
           <CountdownTimer timer={presaleStats.currentStageEndDate} />
         </div>
 
-        <div className="grid grid-cols-2 gap-1">
+        <div className="grid grid-cols-2 gap-1 relative z-10">
           <div className="rounded-[16px] px-2 py-3 bg-[#08162B] md:bg-[#08162B] md:border md:border-[#FFFFFF1A]">
             <div className="text-[10px] font-medium text-[#8792A2] text-center font-spaceGrotesk leading-[16px]">
               Total Amount Raised
@@ -156,7 +157,7 @@ export default function PresaleWidgetMobile({
         </div>
 
         {/* ---- Progress + Price ---- */}
-        <div className="space-y-2">
+        <div className="space-y-2 relative z-10">
           <div className="rounded-full h-6 bg-[#0D0E12] border border-white/10 relative">
             <div
               className="flex items-center justify-center h-6 gap-2 text-black font-semibold text-[12px] overflow-hidden rounded-[20px]"
@@ -167,8 +168,11 @@ export default function PresaleWidgetMobile({
               }}
             >
               <div className="absolute left-1/2 -translate-x-1/2 z-10">
+                <span className="text-white font-medium text-[12px] leading-[16px] font-spaceGrotesk">
+                  Remaining{' '}
+                </span>
                 <span className="text-white font-bold text-[14px] leading-[16px] font-spaceGrotesk">
-                  Coming Soon
+                  {presaleStats.remainingCoins}
                 </span>
               </div>
             </div>
@@ -192,7 +196,7 @@ export default function PresaleWidgetMobile({
           <BuyWithCard setBuyWithCard={setBuyWithCard} />
         ) : (
           <>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 relative z-10">
               <div className="flex items-center justify-center gap-1">
                 {NETWORKS.map(network =>
                   network.id === 4 ? (
@@ -341,7 +345,7 @@ export default function PresaleWidgetMobile({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 relative z-10">
               <button
                 onClick={wrapButtonWithPublicLocked(handleBuyCoins, 'Buy MET')}
                 disabled={isPending}
