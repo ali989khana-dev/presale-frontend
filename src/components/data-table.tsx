@@ -49,6 +49,9 @@ import {
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
+import axios from 'axios';
+import { authService } from '@/lib/auth';
+import { toast } from 'sonner';
 // import { Checkbox } from "@/components/ui/checkbox";
 // import {
 //   DropdownMenu,
@@ -80,8 +83,67 @@ export const schema = z.object({
   number: z.number(),
   tokenPrice: z.number(),
   tokensSold: z.number(),
-  totalTokens: z.number()
+  totalTokens: z.number(),
+  startTime: z.string().optional(),
+  endTime: z.string().optional(),
+  isActive: z.boolean().optional()
 });
+
+// Component for Active cell with Start button
+function ActiveCell({ 
+  row, 
+  onDataRefresh 
+}: { 
+  row: Row<z.infer<typeof schema>>;
+  onDataRefresh?: () => void;
+}) {
+  const [loading, setLoading] = React.useState(false);
+
+  const handleStart = async (ev: React.MouseEvent) => {
+    ev.stopPropagation();
+    const stageId = row.original.number;
+
+    if (stageId === undefined || stageId === null) {
+      toast.error('Stage ID not found');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const headers = authService.getAuthHeaders();
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/stages/${stageId}/start`,
+        {},
+        { headers }
+      );
+
+      if (response.data.success) {
+        toast.success('Stage started successfully');
+        // Refresh only the data instead of reloading the entire page
+        if (onDataRefresh) {
+          onDataRefresh();
+        }
+      } else {
+        toast.error(response.data.message || 'Failed to start stage');
+      }
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to start stage');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex items-center gap-2">
+      <span>{row.original.isActive ? 'Active' : 'Inactive'}</span>
+      {!row.original.isActive && (
+        <Button size="sm" variant="outline" onClick={handleStart} disabled={loading}>
+          {loading ? 'Starting...' : 'Start'}
+        </Button>
+      )}
+    </div>
+  );
+}
 
 // Create a separate component for the drag handle
 // function DragHandle({ id }: { id: number }) {
@@ -151,6 +213,14 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
     enableHiding: false
   },
   {
+    accessorKey: 'totalTokens',
+    header: 'Supply',
+    enableHiding: false,
+    cell: ({ row }) => {
+      return row.original.totalTokens.toLocaleString();
+    }
+  },
+  {
     header: '% Sold',
     enableHiding: false,
     cell: ({ row }) => {
@@ -158,6 +228,53 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
       const totalTokens = row.original.totalTokens;
       const percentage = (tokensSold / totalTokens) * 100;
       return `${percentage.toFixed(2)}%`;
+    }
+  },
+  {
+    accessorKey: 'startTime',
+    header: 'Start Time',
+    enableHiding: false,
+    cell: ({ row }) => {
+      if (!row.original.startTime) return 'N/A';
+      try {
+        return new Date(row.original.startTime).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return row.original.startTime;
+      }
+    }
+  },
+  {
+    accessorKey: 'endTime',
+    header: 'End Time',
+    enableHiding: false,
+    cell: ({ row }) => {
+      if (!row.original.endTime) return 'N/A';
+      try {
+        return new Date(row.original.endTime).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return row.original.endTime;
+      }
+    }
+  },
+  {
+    accessorKey: 'isActive',
+    header: 'Active',
+    enableHiding: false,
+    cell: ({ row, table }) => {
+      const onDataRefresh = (table.options.meta as any)?.onDataRefresh;
+      return <ActiveCell row={row} onDataRefresh={onDataRefresh} />;
     }
   }
   // {
@@ -209,11 +326,18 @@ function DraggableRow({ row }: { row: Row<z.infer<typeof schema>> }) {
 }
 
 export function DataTable({
-  data: initialData
+  data: initialData,
+  onDataRefresh
 }: {
   data: z.infer<typeof schema>[];
+  onDataRefresh?: () => void;
 }) {
   const [data, setData] = React.useState(() => initialData);
+
+  // Update data when initialData changes (e.g., after refresh)
+  React.useEffect(() => {
+    setData(initialData);
+  }, [initialData]);
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -246,6 +370,9 @@ export function DataTable({
       rowSelection,
       columnFilters,
       pagination
+    },
+    meta: {
+      onDataRefresh
     },
     getRowId: row => row.number.toString(),
     enableRowSelection: true,

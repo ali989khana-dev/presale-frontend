@@ -281,7 +281,7 @@ export default function Referral({
 
   return (
     <div
-      className="bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] rounded-[16px] border-[0.5px] border-white/60 px-4 py-[10px]"
+      className="bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] rounded-[16px] border-[0.5px] border-white/60 px-4 py-[10px] md:border-[0.5px] md:border-white/60 md:bg-gradient-to-r from-black/0 to-[#2B3F6D] md:backdrop-blur-[14.9px] md:bg-[#0F0C1AA1]"
       style={renderTopBar ? { width: '380px' } : { width: '100%' }}
     >
       <div className="referralCard__content">

@@ -1,6 +1,7 @@
-import { usePublicClient } from 'wagmi';
+import { usePublicClient, useChainId } from 'wagmi';
 import { useQuery } from '@tanstack/react-query';
-import { contractAddresses } from '@/lib/web3Config';
+import { getContractAddresses } from '@/lib/web3Config';
+import { NETWORK_CONFIG } from '@/lib/networkConfig';
 import TokenClaimJSON from '@/abis/TokenClaim.json';
 import { useAccount } from 'wagmi';
 import { formatEther } from 'viem';
@@ -16,9 +17,10 @@ interface ClaimStatus {
 export function useClaimStatus() {
   const publicClient = usePublicClient();
   const { address } = useAccount();
+  const chainId = useChainId();
 
   return useQuery<ClaimStatus>({
-    queryKey: ['claimStatus', address],
+    queryKey: ['claimStatus', address, chainId],
     queryFn: async (): Promise<ClaimStatus> => {
       if (!address || !publicClient) {
         return {
@@ -28,10 +30,30 @@ export function useClaimStatus() {
         };
       }
 
+      // TokenClaim contract is only deployed on Ethereum chain (Sepolia testnet or Ethereum mainnet)
+      if (chainId !== NETWORK_CONFIG.CHAIN_IDS.ETHEREUM) {
+        return {
+          hasClaimed: false,
+          claimedAmount: 0,
+          canClaim: false
+        };
+      }
+
       try {
+        const contractAddresses = getContractAddresses(chainId);
+        const tokenClaimAddress = contractAddresses?.TokenClaimAddress as `0x${string}`;
+        
+        if (!tokenClaimAddress || tokenClaimAddress === '0x0000000000000000000000000000000000000000') {
+          return {
+            hasClaimed: false,
+            claimedAmount: 0,
+            canClaim: false
+          };
+        }
+
         // Get claim info from the smart contract
         const result = (await publicClient.readContract({
-          address: contractAddresses.tokenClaim,
+          address: tokenClaimAddress,
           abi: TokenClaimABI,
           functionName: 'getUserClaimInfo',
           args: [address]
@@ -69,7 +91,7 @@ export function useClaimStatus() {
         };
       }
     },
-    enabled: !!address && !!publicClient,
+    enabled: !!address && !!publicClient && chainId === NETWORK_CONFIG.CHAIN_IDS.ETHEREUM,
     staleTime: 30000, // 30 seconds
     refetchOnWindowFocus: true
   });

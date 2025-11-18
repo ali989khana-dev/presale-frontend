@@ -32,6 +32,7 @@ import {
 } from 'wagmi';
 import { parseUnits, formatUnits } from 'viem';
 import { getContractAddresses } from '@/lib/web3Config';
+import { NETWORK_CONFIG } from '@/lib/networkConfig';
 import PaymentReceiverABI from '@/abis/PaymentReceiver.json';
 import {
   Select,
@@ -66,11 +67,23 @@ export default function TokenCapPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Network options (Testnets only)
+  // Network options (dynamic based on network mode)
   const networks = [
-    { id: 11155111, name: 'Sepolia Testnet', symbol: 'ETH' },
-    { id: 97, name: 'BSC Testnet', symbol: 'tBNB' },
-    { id: 80002, name: 'Amoy Testnet', symbol: 'MATIC' }
+    {
+      id: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM,
+      name: NETWORK_CONFIG.IS_MAINNET ? 'Ethereum Mainnet' : 'Sepolia Testnet',
+      symbol: 'ETH'
+    },
+    {
+      id: NETWORK_CONFIG.CHAIN_IDS.BSC,
+      name: NETWORK_CONFIG.IS_MAINNET ? 'BSC Mainnet' : 'BSC Testnet',
+      symbol: NETWORK_CONFIG.IS_MAINNET ? 'BNB' : 'tBNB'
+    },
+    {
+      id: NETWORK_CONFIG.CHAIN_IDS.POLYGON,
+      name: NETWORK_CONFIG.IS_MAINNET ? 'Polygon Mainnet' : 'Amoy Testnet',
+      symbol: 'MATIC'
+    }
   ];
 
   // Handle network switch

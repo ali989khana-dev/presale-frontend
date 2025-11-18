@@ -5,8 +5,8 @@ import React from 'react';
 import { toast } from 'sonner';
 import { v4 as uuidv4 } from 'uuid';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useAccount, usePublicClient } from 'wagmi';
-import { contractAddresses } from '@/lib/web3Config';
+import { useAccount, usePublicClient, useChainId } from 'wagmi';
+import { getContractAddresses } from '@/lib/web3Config';
 import PaymentReceiverJSON from '@/abis/PaymentReceiver.json';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useWertWidget } from '@wert-io/module-react-component';
@@ -58,12 +58,31 @@ export function WertTokenPurchaseModal({
   });
   const { address } = useAccount();
   const publicClient = usePublicClient();
+  const chainId = useChainId();
 
   const { mutateAsync: createSmartContractOrder, isPending } = useMutation({
     mutationFn: async () => {
       if (!publicClient) {
         toast.error('Public client not found');
         return;
+      }
+
+      if (!address) {
+        toast.error('Please connect your wallet');
+        return;
+      }
+
+      const contractAddresses = getContractAddresses(chainId);
+      const paymentReceiverAddress =
+        contractAddresses?.PaymentReceiverAddress as `0x${string}`;
+
+      if (
+        !paymentReceiverAddress ||
+        paymentReceiverAddress === '0x0000000000000000000000000000000000000000'
+      ) {
+        throw new Error(
+          `Payment receiver contract not deployed on this network (Chain ID: ${chainId})`
+        );
       }
 
       // Get referrer from URL
@@ -101,7 +120,7 @@ export function WertTokenPurchaseModal({
       const { stageId, pricePerToken } = stageInfo;
 
       const contractUsdValue = (await publicClient.readContract({
-        address: contractAddresses.sepolia.paymentReceiver,
+        address: paymentReceiverAddress,
         abi: PaymentReceiverJSON.abi,
         functionName: 'getNativeUsdValue',
         args: [parseEther('1')]
@@ -112,7 +131,7 @@ export function WertTokenPurchaseModal({
 
       // Get nonce from contract
       const nonce = await publicClient.readContract({
-        address: contractAddresses.sepolia.paymentReceiver,
+        address: paymentReceiverAddress,
         abi: PaymentReceiverJSON.abi,
         functionName: 'nonces',
         args: [address]
@@ -146,8 +165,12 @@ export function WertTokenPurchaseModal({
             extra: {
               item_info: {
                 author: 'Metanews',
-                author_image_url: `${typeof window !== 'undefined' ? window.location.origin : ''}/images/footer/Group.svg`,
-                image_url: `${typeof window !== 'undefined' ? window.location.origin : ''}/images/footer/Group.svg`,
+                author_image_url: `${
+                  typeof window !== 'undefined' ? window.location.origin : ''
+                }/images/footer/Group.svg`,
+                image_url: `${
+                  typeof window !== 'undefined' ? window.location.origin : ''
+                }/images/footer/Group.svg`,
                 name: '$MET',
                 category: '$MET'
               }

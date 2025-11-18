@@ -1,21 +1,22 @@
 import { Network, CurrencyToken } from './types';
+import { NETWORK_CONFIG } from '@/lib/networkConfig';
 
 export const NETWORKS: Network[] = [
   {
     id: 1,
-    chainId: 11155111,
+    chainId: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM,
     name: 'ETH',
     icon: '/images/icons/eth.png'
   },
   {
     id: 2,
-    chainId: 80002,
+    chainId: NETWORK_CONFIG.CHAIN_IDS.POLYGON,
     name: 'POL',
     icon: '/images/icons/pol.png'
   },
   {
     id: 3,
-    chainId: 97,
+    chainId: NETWORK_CONFIG.CHAIN_IDS.BSC,
     name: 'BSC',
     icon: '/images/icons/bsc.png'
   },

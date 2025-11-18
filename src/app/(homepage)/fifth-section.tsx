@@ -53,7 +53,7 @@ const features = [
 //     id: 'q2-2026',
 //     title: 'Q2 2026',
 //     list: [
-//       'Mobile App Launch (MetaNews verification tool on iOS/Android)',
+//       'Mobile App Launch (Metanews verification tool on iOS/Android)',
 //       'On-Chain Reputation Profiles (aggregating verification + engagement into a portable Web3 identity)',
 //       'First Enterprise Integrations (forums, news outlets, or marketplaces using MetaVerify API for moderation/trust layers)'
 //     ]
@@ -80,7 +80,7 @@ const features = [
 //     id: 'q1-2027',
 //     title: 'Q1 2027',
 //     list: [
-//       'Full Cross-Chain Verification Layer (MetaNews as an identity oracle across multiple L1/L2 chains)',
+//       'Full Cross-Chain Verification Layer (Metanews as an identity oracle across multiple L1/L2 chains)',
 //       'AI Disinformation Detection API released for builders (detect deepfakes, fake headlines, spam)',
 //       'Governance shift: DAO takes over key network parameter decisions'
 //     ]
@@ -100,14 +100,14 @@ const features = [
 //     list: [
 //       'Mass Adoption Push: consumer-friendly wallets, 1-click verification flows',
 //       'Reputation-Based Access: scoring system integrated into major DeFi, GameFi, and SocialFi platforms',
-//       'Major dApp Ecosystem Growth (independent teams building on MetaNews L2)'
+//       'Major dApp Ecosystem Growth (independent teams building on Metanews L2)'
 //     ]
 //   },
 //   {
 //     id: 'q4-2027',
 //     title: 'Q4 2027',
 //     list: [
-//       'Global Verification Standard: MetaNews positioned as the default trust layer for digital identity',
+//       'Global Verification Standard: Metanews positioned as the default trust layer for digital identity',
 //       'Content Monetization Suite: verified creators earn ad revenue and tips directly on-chain',
 //       'Full DAO Governance of protocol upgrades, treasury, and grant allocations'
 //     ]

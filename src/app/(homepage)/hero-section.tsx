@@ -100,7 +100,7 @@ const HeroSection = () => {
                     Confirmed presale
                   </div>
                   <div className="text-xl font-bold text-white mt-1">
-                    {loading ? (
+                    {/* {loading ? (
                       <span className="animate-pulse">Loading...</span>
                     ) : error ? (
                       <span className="text-red-400">Error loading stats</span>
@@ -108,7 +108,8 @@ const HeroSection = () => {
                       `Participants ${
                         stats?.data?.totalParticipants?.toLocaleString() || '0'
                       }`
-                    )}
+                    )} */}
+                    +78,347
                   </div>
                 </div>
               </div>

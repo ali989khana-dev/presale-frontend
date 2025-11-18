@@ -10,7 +10,7 @@ import { usePublicClient, useChainId, useSwitchChain } from 'wagmi';
 import { getContractAddresses } from '@/lib/web3Config';
 import { parseEther, formatUnits } from 'viem';
 import PaymentReceiverJSON from '@/abis/PaymentReceiver.json';
-import { sepolia, bscTestnet, polygonAmoy } from 'wagmi/chains';
+import { NETWORK_CONFIG } from '@/lib/networkConfig';
 import {
   trackROICalculatorUse,
   trackROICalculatorTabChange
@@ -33,12 +33,12 @@ export default function ROICalculator() {
 
   // Switch network when tab changes
   useEffect(() => {
-    if (tab === 'ETH' && chainId !== sepolia.id) {
-      switchChain({ chainId: sepolia.id });
-    } else if (tab === 'POL' && chainId !== polygonAmoy.id) {
-      switchChain({ chainId: polygonAmoy.id });
-    } else if (tab === 'BSC' && chainId !== bscTestnet.id) {
-      switchChain({ chainId: bscTestnet.id });
+    if (tab === 'ETH' && chainId !== NETWORK_CONFIG.CHAIN_IDS.ETHEREUM) {
+      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM });
+    } else if (tab === 'POL' && chainId !== NETWORK_CONFIG.CHAIN_IDS.POLYGON) {
+      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.POLYGON });
+    } else if (tab === 'BSC' && chainId !== NETWORK_CONFIG.CHAIN_IDS.BSC) {
+      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.BSC });
     }
   }, [tab, chainId, switchChain]);
 
@@ -282,7 +282,7 @@ export default function ROICalculator() {
         <div className="w-full flex flex-col md:flex-row gap-6">
           {/* Left Card */}
           <div
-            className="w-full md:max-w-[300px] rounded-2xl p-[1px] bg-[#0E2D614D]"
+            className="w-full md:max-w-[300px] rounded-2xl p-px bg-[#0E2D614D]"
             style={{
               border: '0.5px solid rgba(0, 111, 255, 0.80)',
               backdropFilter: 'blur(8px)'

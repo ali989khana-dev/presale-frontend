@@ -67,7 +67,7 @@ export default function PresaleWidgetNav() {
   ];
 
   return (
-    <aside className="flex-shrink-0 w-[208px] rounded-[12px] p-2.5 bg-white/10 backdrop-blur-md flex flex-col gap-2">
+    <aside className="flex-shrink-0 w-full h-[720px] rounded-[12px] p-2.5 bg-white/10 backdrop-blur-md flex flex-col gap-2">
       <nav className="flex flex-col gap-1">
         {items.map(item => {
           const active =

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { contractAddresses } from '@/lib/web3Config';
+import { getContractAddresses } from '@/lib/web3Config';
 import {
   useAccount,
   usePublicClient,
@@ -13,7 +13,7 @@ import {
   useChainId,
   useSwitchChain
 } from 'wagmi';
-import { polygonAmoy } from 'wagmi/chains';
+import { NETWORK_CONFIG } from '@/lib/networkConfig';
 import TokenClaimJSON from '@/abis/TokenClaim.json';
 import { useConnectModal } from '@rainbow-me/rainbowkit';
 import { Account, parseUnits } from 'viem';
@@ -34,15 +34,19 @@ export default function PresaleManagement() {
   const { openConnectModal } = useConnectModal();
   const [amountToTransfer, setAmountToTransfer] = useState(0);
 
-  // Check if user is on Amoy network
-  const isAmoyNetwork = chainId === polygonAmoy.id;
+  // TokenClaim contract is only deployed on Ethereum chain (Sepolia testnet or Ethereum mainnet)
+  const isEthereumNetwork = chainId === NETWORK_CONFIG.CHAIN_IDS.ETHEREUM;
+  const contractAddresses = getContractAddresses(chainId);
+  const tokenClaimAddress =
+    contractAddresses?.TokenClaimAddress as `0x${string}`;
+  const mockTokenAddress = contractAddresses?.MetAddress as `0x${string}`;
 
-  // Function to connect wallet and switch to Amoy network
-  const connectToAmoy = async () => {
+  // Function to connect wallet and switch to Ethereum network
+  const connectToEthereum = async () => {
     if (!isConnected) {
       openConnectModal?.();
-    } else if (!isAmoyNetwork) {
-      switchChain({ chainId: polygonAmoy.id });
+    } else if (!isEthereumNetwork) {
+      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM });
     }
   };
 
@@ -52,28 +56,29 @@ export default function PresaleManagement() {
     isLoading: isStatusLoading,
     refetch
   } = useQuery({
-    queryKey: ['claimsActive'],
+    queryKey: ['claimsActive', chainId],
     queryFn: async () => {
-      if (!publicClient) throw new Error('No public client');
+      if (!publicClient || !tokenClaimAddress)
+        throw new Error('No public client or contract address');
       // Call the claimsActive public variable
       return (await publicClient.readContract({
-        address: contractAddresses.tokenClaim,
+        address: tokenClaimAddress,
         abi: TokenClaimABI,
         functionName: 'claimsActive'
       })) as boolean;
     },
     refetchInterval: 10000, // auto-refresh every 10s
-    enabled: isAmoyNetwork && !!publicClient
+    enabled: isEthereumNetwork && !!publicClient && !!tokenClaimAddress
   });
 
   // Query to check if current user is the contract owner
   const { data: isOwner, isLoading: isOwnerLoading } = useQuery({
-    queryKey: ['tokenClaimOwner', address],
+    queryKey: ['tokenClaimOwner', address, chainId],
     queryFn: async () => {
-      if (!publicClient || !address) return false;
+      if (!publicClient || !address || !tokenClaimAddress) return false;
       try {
         const owner = (await publicClient.readContract({
-          address: contractAddresses.tokenClaim,
+          address: tokenClaimAddress,
           abi: TokenClaimABI,
           functionName: 'owner'
         })) as `0x${string}`;
@@ -83,7 +88,8 @@ export default function PresaleManagement() {
         return false;
       }
     },
-    enabled: !!publicClient && !!address && isAmoyNetwork
+    enabled:
+      !!publicClient && !!address && isEthereumNetwork && !!tokenClaimAddress
   });
 
   // Fund the token claim contract
@@ -102,13 +108,18 @@ export default function PresaleManagement() {
           return;
         }
 
+        if (!mockTokenAddress || !tokenClaimAddress) {
+          toast.error('Contract addresses not available on this network');
+          return;
+        }
+
         toast.info('Funding contract...');
         const claimHash = await walletClient.writeContract({
           account: walletClient.account as Account,
-          address: contractAddresses.mockToken,
+          address: mockTokenAddress,
           abi: MetERC20ABI,
           functionName: 'transfer',
-          args: [contractAddresses.tokenClaim, convertedAmount]
+          args: [tokenClaimAddress, convertedAmount]
         });
         toast.success(`Funding successful ${claimHash}`);
         setAmountToTransfer(0);
@@ -125,11 +136,16 @@ export default function PresaleManagement() {
       if (!walletClient) throw new Error('Please connect your wallet');
       if (!publicClient) throw new Error('No public client');
       if (!address) throw new Error('No wallet address');
-      if (!isAmoyNetwork) throw new Error('Please switch to Amoy network');
+      if (!isEthereumNetwork)
+        throw new Error(
+          `Please switch to Ethereum network (Chain ID: ${NETWORK_CONFIG.CHAIN_IDS.ETHEREUM})`
+        );
+      if (!tokenClaimAddress)
+        throw new Error('TokenClaim contract not available on this network');
 
       toast.info('Sending transaction...');
       const txHash = await walletClient.writeContract({
-        address: contractAddresses.tokenClaim,
+        address: tokenClaimAddress,
         abi: TokenClaimABI,
         functionName: 'toggleClaims',
         account: walletClient.account as Account
@@ -147,9 +163,11 @@ export default function PresaleManagement() {
     },
     onError: (err: any) => {
       console.log('err', err);
-      if (err?.message?.includes('Amoy network')) {
-        toast.error('Please switch to Amoy network');
-        switchChain({ chainId: polygonAmoy.id });
+      if (err?.message?.includes('Ethereum network')) {
+        toast.error(
+          `Please switch to Ethereum network (Chain ID: ${NETWORK_CONFIG.CHAIN_IDS.ETHEREUM})`
+        );
+        switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM });
       } else {
         toast.error(err?.message || 'Failed to toggle claims');
       }
@@ -170,15 +188,15 @@ export default function PresaleManagement() {
                 Please connect your wallet to manage presale settings.
               </p>
               <Button
-                onClick={connectToAmoy}
+                onClick={connectToEthereum}
                 className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
               >
-                Connect to Amoy Network
+                Connect to Ethereum Network
               </Button>
             </div>
           </CardContent>
         </Card>
-      ) : !isAmoyNetwork ? (
+      ) : !isEthereumNetwork ? (
         <Card className="mb-4 border-amber-500">
           <CardContent className="pt-6">
             <div className="flex flex-col gap-4">
@@ -187,14 +205,15 @@ export default function PresaleManagement() {
                 <span className="font-medium">Wrong Network</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Please connect to Polygon Amoy network to manage presale
-                settings.
+                Please connect to Ethereum network to manage presale settings.
               </p>
               <Button
-                onClick={() => switchChain({ chainId: polygonAmoy.id })}
+                onClick={() =>
+                  switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM })
+                }
                 className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
               >
-                Switch to Amoy Network
+                Switch to Ethereum Network
               </Button>
             </div>
           </CardContent>
@@ -236,7 +255,7 @@ export default function PresaleManagement() {
             ) : (
               <Button
                 onClick={() => toggleClaims()}
-                disabled={isToggling || !isConnected || !isAmoyNetwork}
+                disabled={isToggling || !isConnected || !isEthereumNetwork}
                 className="w-full"
                 variant={claimsActive ? 'destructive' : 'default'}
               >

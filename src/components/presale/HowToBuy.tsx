@@ -273,34 +273,44 @@ export default function HowToBuy() {
             </div>
 
             {/* Important Note */}
-            <div className="mt-8 sm:mt-10 md:mt-12 p-4 sm:p-6 rounded-xl bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/20">
-              <div className="flex gap-3 items-start">
-                <div className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-yellow-500/20 flex items-center justify-center mt-0.5">
-                  <svg
-                    className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-500"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="text-yellow-500 font-semibold text-sm sm:text-base mb-1 sm:mb-2">
-                    Important
-                  </h4>
-                  <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                    Always verify the selected network, send the exact amount,
-                    and save your TXID/order number for support.
-                  </p>
-                </div>
-              </div>
-            </div>
+            {/* Important Note - Updated Background */}
+{/* Important Note - Updated Background */}
+<div
+  className="mt-8 sm:mt-10 md:mt-12 p-4 sm:p-6 rounded-xl border border-white/10 bg-none"
+  style={{
+    background:
+      'linear-gradient(90.22deg, rgba(0, 0, 0, 0) 7.07%, rgba(43, 63, 109, 0.36) 99.9%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09))'
+  }}
+>
+  <div className="flex gap-3 items-start">
+    <div className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-yellow-500/20 flex items-center justify-center mt-0.5">
+      <svg
+        className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-500"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+        />
+      </svg>
+    </div>
+    <div>
+      <h4 className="text-yellow-500 font-semibold text-sm sm:text-base mb-1 sm:mb-2">
+        Important
+      </h4>
+      <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
+        Always verify the selected network, send the exact amount,
+        and save your TXID/order number for support.
+      </p>
+    </div>
+  </div>
+</div>
+
+
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ import { toast } from 'sonner';
 import { authService } from '@/lib/auth';
 
 export default function Page() {
-  const { data: dashboardStats, isLoading, error } = useDashboardStats();
+  const { data: dashboardStats, isLoading, error, refetch } = useDashboardStats();
   const { user, logout, isAuthenticated, isLoading: authLoading } = useAuth();
 
   // Helper function to download CSV
@@ -334,7 +334,10 @@ export default function Page() {
         maxCols={2}
         actionButtons={row3Actions}
       />
-      <DataTable data={dashboardStats?.data.stageStats || []} />
+      <DataTable 
+        data={dashboardStats?.data.stageStats || []} 
+        onDataRefresh={() => refetch()}
+      />
       <SectionCards
         CardData={CardDataRow4}
         heading={'Total Users & Tokens Sold'}

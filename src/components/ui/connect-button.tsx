@@ -41,8 +41,8 @@ export function ConnectButton() {
             {(() => {
               if (!connected) {
                 return (
-                  <Button
-                    className="connect-wallet-button text-[18px] font-medium font-clashGrotesk text-white leading-[20px] -tracking-[0.084px] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
+                  <button
+                    className="text-[18px] tracking-[0.18px] font-medium font-spaceGrotesk text-white leading-[110%] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer bg-[#212121] py-[15px] px-3 rounded-[8px]"
                     onClick={handleConnectClick}
                   >
                     <span className="button-content flex items-center justify-center gap-2">
@@ -54,7 +54,7 @@ export function ConnectButton() {
                         height={20}
                       />
                     </span>
-                  </Button>
+                  </button>
                 );
               }
 
@@ -71,7 +71,7 @@ export function ConnectButton() {
                   {/* <Button
                     onClick={openChainModal}
                     variant="outline"
-                    className="connect-wallet-button text-[16px] font-normal font-clashGrotesk text-white leading-[20px] -tracking-[0.08%]"
+                    className="text-[16px] font-normal font-clashGrotesk text-white leading-[20px] -tracking-[0.08%]"
                   >
                     <span className="button-content">
                       {chain.hasIcon && (
@@ -90,8 +90,8 @@ export function ConnectButton() {
                     </span>
                   </Button> */}
 
-                  <Button
-                    className="connect-wallet-button text-[16px] leading-[16px] font-normal font-clashGrotesk text-white -tracking-[0.08%] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer flex items-center gap-2"
+                  <button
+                    className="text-[16px] tracking-[0.16px] font-normal font-spaceGrotesk text-white transition-all duration-200 ease-in-out active:scale-95 cursor-pointer flex items-center gap-2 bg-[#212121] py-[15px] px-3 leading-[110%] rounded-[8px]"
                     onClick={handleAccountClick}
                   >
                     <span className="button-content">
@@ -112,7 +112,7 @@ export function ConnectButton() {
                         </div>
                       )}
                     </span>
-                  </Button>
+                  </button>
                 </div>
               );
             })()}

@@ -8,36 +8,19 @@ import {
   CarouselItem,
   type CarouselApi
 } from '@/components/ui/carousel';
+import { TESTIMONIALS_MOBILE } from '@/constants/testimonials';
+type TestimonialCardMobileProps = {
+  /** Desktop par bhi dikhana ho to true */
+  forceDesktop?: boolean;
+};
+export default function TestimonialCardMobile({ forceDesktop = false }: TestimonialCardMobileProps) {
 
-const slides = [
-  {
-    text: 'Finally, a platform that gets it right! I traded CFDs, bought APPLE stocks, sold them for GBY, and grabbed some $PEPE, all within 30 minutes. Highly recommend it for both beginners and pros!',
-    name: 'Lacoste.btc',
-    handle: '@Lacostebtc · 35.1K followers',
-    avatar: '/images/dummy-avatar.png'
-  },
-  {
-    text: 'Finally, a platform that gets it right! I traded CFDs, bought APPLE stocks, sold them for GBY, and grabbed some $PEPE, all within 30 minutes. Highly recommend it for both beginners and pros!',
-    name: 'Aria.eth',
-    handle: '@aria · 22.4K followers',
-    avatar: '/images/dummy-avatar.png'
-  },
-  {
-    text: 'Finally, a platform that gets it right! I traded CFDs, bought APPLE stocks, sold them for GBY, and grabbed some $PEPE, all within 30 minutes. Highly recommend it for both beginners and pros!',
-    name: 'Neo.sol',
-    handle: '@neo · 12.8K followers',
-    avatar: '/images/dummy-avatar.png'
-  }
-];
-
-export default function TestimonialCardMobile() {
   const [api, setApi] = useState<CarouselApi | null>(null);
-  const [progress, setProgress] = useState(0); // 0-100
+  const [progress, setProgress] = useState(0);
   const durationMs = 4000;
   const rafRef = useRef<number | null>(null);
   const startRef = useRef<number | null>(null);
 
-  // Autoplay without visible controls
   useEffect(() => {
     if (!api) return;
     let stopped = false;
@@ -65,8 +48,8 @@ export default function TestimonialCardMobile() {
   }, [api]);
 
   return (
-    <div className="xl:hidden w-full px-4 mt-0 relative">
-      {/* Decorative background ellipses */}
+    <div className={`${forceDesktop ? 'block' : 'xl:hidden'} w-full relative`}>
+
       <div
         className="pointer-events-none absolute -bottom-28 -left-28 z-0"
         style={{ mixBlendMode: 'screen' }}
@@ -108,45 +91,52 @@ export default function TestimonialCardMobile() {
 
       <Carousel setApi={setApi} opts={{ loop: true }}>
         <CarouselContent>
-          {slides.map((s, idx) => (
+          {TESTIMONIALS_MOBILE.map((s, idx) => (
             <CarouselItem key={idx}>
-              <div
-                className="relative z-10 w-full max-w-[400px] h-[295px] mx-auto rounded-[8px] border overflow-hidden"
-                style={{
-                  borderColor: 'rgba(255,255,255,0.16)',
-                  borderWidth: 0.5,
-                  background: '#0F1633',
-                  boxShadow: '0 4px 4px 0 rgba(0,0,0,0.25)'
-                }}
-              >
-                <div className="h-full grid grid-rows-[auto_auto] gap-4 px-5 py-5">
-                  <p className="text-white font-spaceGrotesk text-[15px] leading-[160%] font-normal tracking-[0] text-left">
-                    {s.text}
-                  </p>
+              <div className="relative py-6">
+                <div
+                  className="relative z-10 w-full max-w-[400px] h-[295px] mx-auto rounded-[8px] border overflow-hidden"
+                  style={{
+                    borderColor: 'rgba(255,255,255,0.16)',
+                    borderWidth: 0.5,
+                    background: '#0F1633',
+                    boxShadow: '0 4px 4px 0 rgba(0,0,0,0.25)'
+                  }}
+                >
+                  <div className="relative h-full grid grid-rows-[auto_auto] gap-4 px-5 py-5">
+                    <p className="text-white font-spaceGrotesk text-[15px] leading-[160%] font-normal text-left">
+                      {s.text.length > 260
+                        ? s.text.slice(0, 260) + '...'
+                        : s.text}
+                    </p>
 
-                  <div className="flex items-start gap-3">
-                    <span className="inline-flex items-center justify-center rounded-full overflow-hidden w-10 h-10 shrink-0">
-                      <Image
-                        src={s.avatar}
-                        alt="avatar"
-                        width={40}
-                        height={40}
-                        className="w-full h-full object-cover"
-                      />
-                    </span>
-                    <div className="flex flex-col gap-1 leading-tight">
-                      <span className="text-white font-spaceGrotesk text-[15px] font-semibold">
-                        {s.name}
+                    <div className="flex items-start gap-3">
+                      <span className="inline-flex items-center justify-center rounded-full overflow-hidden w-10 h-10 shrink-0">
+                        <Image
+                          src={s.avatar}
+                          alt={`${s.name} avatar`}
+                          width={40}
+                          height={40}
+                          className="w-full h-full object-cover"
+                        />
                       </span>
-                      <span className="text-white/70 font-spaceGrotesk text-[13px]">
-                        {s.handle}
-                      </span>
-                      <a
-                        href="#"
-                        className="text-[#FF9500] font-spaceGrotesk text-[15px] font-bold leading-[160%]"
-                      >
-                        View X Reviews →
-                      </a>
+                      <div className="flex flex-col gap-1 leading-tight">
+                        <span className="text-white font-spaceGrotesk text-[15px] font-semibold">
+                          {s.name}
+                        </span>
+                        <span className="text-white/70 font-spaceGrotesk text-[13px]">
+                          {s.handle}
+                        </span>
+                        <a
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#FF9500] font-spaceGrotesk text-[15px] font-bold leading-[160%] pointer-events-auto relative z-20 touch-manipulation"
+                          onClick={e => e.stopPropagation()}
+                        >
+                          View X Review →
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -155,11 +145,8 @@ export default function TestimonialCardMobile() {
           ))}
         </CarouselContent>
       </Carousel>
-
-      {/* Progress bar */}
       <div className="mt-4 flex items-center justify-center">
         <div className="relative w-[300px] h-[4px] rounded-full bg-white/35 overflow-hidden">
-          {/* moving cyan segment */}
           <div
             className="absolute top-0 h-full rounded-full bg-[#3BB2E1]"
             style={{

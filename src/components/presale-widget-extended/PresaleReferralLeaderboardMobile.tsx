@@ -5,6 +5,13 @@ import axios from 'axios';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 
+/** ADD: desktop comps for the desktop view */
+import PresaleWidget from '../presale-widget/PresaleWidget';
+import PresaleReferralLeaderboard from './PresaleReferralLeaderboard';
+import PresaleTopBar from './presale-top-bar';
+import PresaleWidgetMobile from '../presale-widget/PresaleWidgetMobile';
+import PresaleWidgetNav from './presale-widget-nav'; // 👈 provider / home tabs
+
 interface LeaderboardDataItem {
   rank: number;
   walletAddress: string;
@@ -43,7 +50,6 @@ export default function PresaleReferralLeaderboardMobile() {
     gcTime: 0
   });
 
-  // Derived values for bottom summary (fallbacks if userPosition missing)
   const userRank = data?.userPosition?.rank ?? '--';
   const userEarned = data?.userPosition?.totalEarned ?? 0;
   const userWallet =
@@ -77,103 +83,149 @@ export default function PresaleReferralLeaderboardMobile() {
   }, [updateScrollState]);
 
   return (
-    <div className="relative flex flex-col w-full max-w-[480px] xl:max-w-[520px] 2xl:max-w-[560px] rounded-[12px] backdrop-blur-md overflow-hidden mt-[63px]">
-      {/* Header */}
-      <h3 className="text-[30px] leading-[106%] -tracking-[0.3%] text-center font-bold font-spaceGrotesk">
-        Join Presale
-      </h3>
-      <div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1">
-        <p className="text-white font-spaceGrotesk text-[15px] leading-snug">
-          Top 30 referral champions
-        </p>
-        {/* Scroll Arrows (Horizontal) */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => scrollByAmount('up')}
-            disabled={!canScrollUp}
-            className={`p-1.5 rounded-md border border-white/10 backdrop-blur-sm transition-colors ${
-              canScrollUp
-                ? 'bg-white/10 hover:bg-white/20 text-white'
-                : 'bg-white/5 text-white/30 cursor-not-allowed'
-            }`}
-            aria-label="Scroll up"
-          >
-            <ChevronUp className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => scrollByAmount('down')}
-            disabled={!canScrollDown}
-            className={`p-1.5 rounded-md border border-white/10 backdrop-blur-sm transition-colors ${
-              canScrollDown
-                ? 'bg-white/10 hover:bg-white/20 text-white'
-                : 'bg-white/5 text-white/30 cursor-not-allowed'
-            }`}
-            aria-label="Scroll down"
-          >
-            <ChevronDown className="w-4 h-4" />
-          </button>
+    <>
+      {/* ---------------- MOBILE CARD (unchanged) ---------------- */}
+      <div className="md:hidden relative flex flex-col w-full max-w-[480px] xl:max-w-[520px] 2xl:max-w-[560px] rounded-[12px] backdrop-blur-md overflow-hidden mt-[63px]">
+        {/* Header */}
+        <h3 className="text-[30px] leading-[106%] -tracking-[0.3%] text-center font-bold font-spaceGrotesk">
+          Join Presale
+        </h3>
+
+        <div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1">
+          <p className="text-white font-spaceGrotesk text-[15px] leading-snug">
+            Top 30 referral champions
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => scrollByAmount('up')}
+              disabled={!canScrollUp}
+              aria-label="Scroll up"
+              className="w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%] hover:bg-[#252D43F0]/90 disabled:cursor-not-allowed disabled:bg-[#252D43F0] disabled:border-white/50"
+            >
+              <ChevronUp className="w-4 h-4 text-white" strokeWidth={2.5} />
+            </button>
+
+            <button
+              onClick={() => scrollByAmount('down')}
+              disabled={!canScrollDown}
+              aria-label="Scroll down"
+              className="w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%] hover:bg-[#252D43F0]/90 disabled:cursor-not-allowed disabled:bg-[#252D43F0] disabled:border-white/50"
+            >
+              <ChevronDown className="w-4 h-4 text-white" strokeWidth={2.5} />
+            </button>
+          </div>
+        </div>
+
+        {/* Table header */}
+        <div className="px-4 xl:px-5">
+          <div className="grid grid-cols-5 items-center text-[14px] font-light uppercase leading-[24px] text-white font-spaceGrotesk px-3 py-2 rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%]">
+            <div>Rank</div>
+            <div>Wallet</div>
+            <div className="text-center">Users</div>
+            <div className="text-center">Bought</div>
+            <div className="text-right">Earned</div>
+          </div>
+        </div>
+
+        {/* Rows */}
+        <div
+          ref={scrollRef}
+          className="mt-3 px-4 xl:px-5 space-y-2 h-[360px] overflow-y-auto pr-3 custom-scrollbar"
+        >
+          {data?.leaderboard?.map(item => (
+            <div
+              key={item.rank}
+              className="grid grid-cols-5 items-center text-white font-spaceGrotesk text-[13px] px-3 py-3 rounded-[14px] bg-[#17375F]/40 hover:bg-[#1C4474]/50 transition-colors ring-1 ring-white/5 shadow-inner"
+            >
+              <div className="font-semibold text-white/90">{item.rank}</div>
+              <div className="truncate text-white/70 text-[12px]">
+                {item.walletAddress}
+              </div>
+              <div className="text-center font-medium text-white/80">
+                {item.usersReferred}
+              </div>
+              <div className="text-center font-medium text-white/80">
+                {item.totalBought}
+              </div>
+              <div className="text-right font-semibold text-[#F0C610]">
+                ${item.totalEarned}
+              </div>
+            </div>
+          ))}
+
+          {!data?.leaderboard?.length && (
+            <div className="text-white text-center py-16 text-[16px] font-medium leading-[140%] tracking-[0%]">
+              No data
+            </div>
+          )}
+        </div>
+
+        {/* Bottom summary */}
+        <div className="mt-4 mx-4 mb-6 px-[18px] py-4 rounded-[10px] relative border-[0.5px] border-white">
+          <div className="relative flex flex-col gap-2 font-spaceGrotesk">
+            <div className="flex items-center justify-between text-[14px] text-[#D5D5D5]">
+              <span>
+                #{userRank} {userRank !== '--' ? 'Your Position' : 'Not Ranked'}
+              </span>
+              <span>Current Earned</span>
+            </div>
+            <div className="flex items-center justify-between text-[20px] font-semibold text-white">
+              <span className="truncate max-w-[180px]">{userWallet}</span>
+              <span className="text-[#FF9500]">${userEarned}</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Table header */}
-      <div className="px-4 xl:px-5">
-        <div className="grid grid-cols-5 items-center text-[14px] font-light uppercase leading-[24px] text-white font-spaceGrotesk px-3 py-2 rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%]">
-          <div>Rank</div>
-          <div>Wallet</div>
-          <div className="text-center">Users</div>
-          <div className="text-center">Bought</div>
-          <div className="text-right">Earned</div>
-        </div>
-      </div>
+            {/* ---------------- DESKTOP / TABLET VIEW ---------------- */}
+      <div className="hidden md:block w-full">
+        {/* outer width: provider + cards */}
+        <div className="mx-auto max-w-[1300px] px-6 md:px-8 lg:px-10 -pb-2">
+          {/* Heading + subtitle */}
+          <div className="text-center mb-10 -mt-10">
+            <h1 className="text-white font-spaceGrotesk font-extrabold text-[64px] leading-none text-center">
+              <span className="block">Participate in the</span>
+              <span className="block -mt-3">Token Presale</span>
+            </h1>
 
-      {/* Rows */}
-      <div
-        ref={scrollRef}
-        className="mt-3 px-4 xl:px-5 space-y-2 h-[360px] overflow-y-auto pr-3 custom-scrollbar"
-      >
-        {data?.leaderboard?.map(item => (
-          <div
-            key={item.rank}
-            className="grid grid-cols-5 items-center text-white font-spaceGrotesk text-[13px] px-3 py-3 rounded-[14px] bg-[#17375F]/40 hover:bg-[#1C4474]/50 transition-colors ring-1 ring-white/5 shadow-inner"
-          >
-            <div className="font-semibold text-white/90">{item.rank}</div>
-            <div className="truncate text-white/70 text-[12px]">
-              {item.walletAddress}
-            </div>
-            <div className="text-center font-medium text-white/80">
-              {item.usersReferred}
-            </div>
-            <div className="text-center font-medium text-white/80">
-              {item.totalBought}
-            </div>
-            <div className="text-right font-semibold text-[#F0C610]">
-              ${item.totalEarned}
-            </div>
+            <p className="text-white/70 font-spaceGrotesk text-[17px] mt-2 mb-4">
+              Be among the first to own $MET tokens and shape the future of
+              verified news.
+            </p>
           </div>
-        ))}
-        {!data?.leaderboard?.length && (
-          <div className="text-white text-center py-16 text-[16px] font-medium leading-[140%] tracking-[0%]">
-            No data
-          </div>
-        )}
-      </div>
 
-      {/* User position card */}
-      {/* Bottom summary (always shows user slot & coin worth) */}
-      <div className="mt-4 mx-4 mb-5 px-[18px] py-4 rounded-[10px] relative border-[0.5px] border-white">
-        <div className="relative flex flex-col gap-2 font-spaceGrotesk">
-          <div className="flex items-center justify-between text-[12px] text-white/55">
-            <span>
-              #{userRank} {userRank !== '--' ? 'Your Position' : 'Not Ranked'}
-            </span>
-            <span>Current Earned</span>
-          </div>
-          <div className="flex items-center justify-between text-[14px] font-semibold text-white">
-            <span className="truncate max-w-[180px]">{userWallet}</span>
-            <span className="text-[#F0C610]">${userEarned}</span>
+          {/* MAIN ROW: left = provider, right = cards container (fixed width) */}
+          <div className="flex w-full gap-4 items-start min-h-0 justify-center">
+            {/* LEFT: provider nav */}
+            <div className="w-[208px] shrink-0 pt-2 h-full self-stretch">
+              <PresaleWidgetNav />
+            </div>
+
+            {/* RIGHT: TopBar + 2 equal cards, width same as pehle */}
+            <div className="flex flex-col gap-6 min-w-0 w-full max-w-[1000px] mr-6">
+              {/* full-width top bar above cards */}
+              <PresaleTopBar />
+
+              {/* Two equal columns: left = presale widget, right = leaderboard */}
+              <div className="flex w-full gap-4 items-stretch min-h-0">
+                {/* LEFT card: Token Presale */}
+                <div className="flex-1 basis-0 flex min-w-0">
+                  <div className="w-full h-full min-h-[640px]">
+                    <PresaleWidgetMobile renderTopBar={false} />
+                  </div>
+                </div>
+
+                {/* RIGHT card: leaderboard */}
+                <div className="flex-1 basis-0 flex min-w-0">
+                  <div className="w-full h-full min-h-0">
+                    <PresaleReferralLeaderboard />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

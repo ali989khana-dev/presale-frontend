@@ -1,14 +1,14 @@
 'use client';
 
-import Footer from '@/app/(homepage)/footer';
+// import Footer from '@/app/(homepage)/footer';
 import Navbar from '@/app/(homepage)/navbar';
-import FAQ from '@/components/presale/FAQ';
+//import FAQ from '@/components/presale/FAQ';
 import FAQMobile from '@/components/presale/FAQMobile';
-import TokenomicsSection from '@/components/presale/TokenomicsSection';
-import ROICalculator from '@/components/roi-calculator/ROICalculator';
-import HeroSection from './hero-section';
-import HowToBuy from '@/components/presale/HowToBuy';
-import PresaleWidgetExtended from '@/components/presale-widget-extended/presale-widget-extended';
+// import TokenomicsSection from '@/components/presale/TokenomicsSection';
+// import ROICalculator from '@/components/roi-calculator/ROICalculator';
+// import HeroSection from './hero-section';
+// import HowToBuy from '@/components/presale/HowToBuy';
+// import PresaleWidgetExtended from '@/components/presale-widget-extended/presale-widget-extended';
 import { useMobile } from '@/hooks/use-mobile';
 import HeroSectionMobile from './hero-section-mobile';
 import FooterMobile from '@/app/(homepage)/footer-mobile';
@@ -22,51 +22,54 @@ export default function PresalePage() {
   const isMobile = useMobile();
 
   return (
-    <main className="font-spaceGrotesk md:h-dvh overflow-y-auto overflow-x-hidden presale-background">
+    <main className="font-spaceGrotesk h-full min-h-dvh overflow-y-auto overflow-x-hidden presale-background">
       <div className="md:block hidden">
         <Navbar />
       </div>
       <div className="md:hidden block">
         <MobileNavbar />
       </div>
-      <div
-        className='lg:bg-[url("/images/staking/bg.png")] bg-cover bg-center bg-no-repeat'
-        style={{ backgroundAttachment: 'fixed' }}
-      >
-        <div className="md:block hidden">
-          <HeroSection />
-        </div>
-        <div className="md:hidden block">
-          <HeroSectionMobile />
-        </div>
-        <div className="md:hidden block">
-          <PresaleReferralLeaderboardMobile />
-        </div>
-        <div className="md:block hidden">
-          <PresaleWidgetExtended />
-        </div>
-        <div className="md:block hidden">
-          <TokenomicsSection />
-        </div>
-        <div className="md:hidden block">
-          <TokenomicsSectionMobile />
-        </div>
+
+      <div className="md:block hidden">
+        <HeroSectionMobile />
+      </div>
+      <div className="md:hidden block">
+        <HeroSectionMobile />
+      </div>
+      <div className="md:hidden block">
+        <PresaleReferralLeaderboardMobile />
+      </div>
+
+      <div className="md:block hidden">
+        <PresaleReferralLeaderboardMobile />
       </div>
       <div className="md:block hidden">
-        <HowToBuy />
+        <TokenomicsSectionMobile />
+      </div>
+      <div className="md:hidden block">
+        <TokenomicsSectionMobile />
+      </div>
+      <div className="md:block hidden">
+        <HowToBuyMobile />
       </div>
       <div className="md:hidden block">
         <HowToBuyMobile />
       </div>
       <div className="md:block hidden">
-        <ROICalculator />
+        <ROICalculatorMobile />
       </div>
       <div className="md:hidden block">
         <ROICalculatorMobile />
       </div>
-      {isMobile ? <FAQMobile /> : <FAQ />}
+      <div className="hidden md:block">
+        <FAQMobile />
+      </div>
+      <div className="md:hidden">
+        <FAQMobile />
+      </div>
+
       <div className="md:block hidden">
-        <Footer />
+        <FooterMobile />
       </div>
       <div className="md:hidden block">
         <FooterMobile />

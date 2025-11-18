@@ -61,7 +61,7 @@ export function NotificationDropdown({ mobile }: { mobile?: boolean }) {
           }`}
         >
           <Bell className="w-5 h-5 text-white/80" />
-          <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-[10px] leading-none font-semibold rounded-full px-1.5 py-0.5 shadow">
+          <span className="absolute -top-1 -right-1 bg-[#FF9500] text-white text-[10px] leading-none font-semibold rounded-full px-1.5 py-0.5 shadow">
             {allNotifications.length}
           </span>
         </button>

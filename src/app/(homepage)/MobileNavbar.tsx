@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Menu, X, ChevronDown, Send, Github } from 'lucide-react';
+import { Menu, X, ChevronDown, Send, Github, Youtube } from 'lucide-react';
 import { NotificationDropdown } from '@/components/notification-dropdown';
 import { Button } from '@/components/ui/button';
 import { ConnectButton } from '@/components/ui/connect-button';
@@ -18,21 +18,23 @@ export default function MobileNavbar() {
 
   const isActive = (href: string) => pathname === href;
 
+  // "Learn about presale" remove
+  const filteredNavLinks = navLinks.filter(
+    link => link.label.toLowerCase() !== 'learn about presale'
+  );
+
   return (
-    <div className="fixed inset-x-0 top-6 md:top-[30px] z-[100]">
-      <nav
-        className="relative mx-auto flex items-center justify-center text-white w-full max-w-[93%] h-16 px-6 border border-white/10 rounded-[10px] bg-[linear-gradient(90deg,#1C1E32_0%,#0C0B19_100%)] mix-blend-normal shadow-[0_4px_16px_rgba(0,0,0,0.25),_inset_8px_8px_12px_rgba(32,26,55,0.12)] before:content-[''] before:absolute before:inset-0 before:rounded-[10px] before:pointer-events-none before:bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0)_40%)]
-      "
-      >
+    <div className="fixed inset-x-0 top-0 z-[100]">
+      <nav className="relative mx-auto flex items-center justify-center text-white w-full max-w-[1200px] px-6 h-16 border border-white/10 rounded-[10px] bg-[linear-gradient(90deg,#1C1E32_0%,#0C0B19_100%)] mix-blend-normal shadow-[0_4px_16px_rgba(0,0,0,0.25),_inset_8px_8px_12px_rgba(32,26,55,0.12)] before:content-[''] before:absolute before:inset-0 before:rounded-[10px] before:pointer-events-none before:bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0)_40%)]">
         <div className="flex justify-between items-center relative z-[100] w-full">
           <Link href="/" className="cursor-pointer flex items-center gap-2">
             <div className="flex items-center gap-2">
               <Image
                 src="/images/logo.png"
                 alt="logo"
-                width={38}
-                height={30}
-                className="w-[38px] h-[30px] object-contain"
+                width={21.6}
+                height={17.7}
+                className="w-[21.6px] h-[17.7px] object-contain"
               />
               <span className="text-white font-spaceGrotesk text-[18px] font-medium tracking-[0.2px]">
                 Metanews
@@ -64,9 +66,9 @@ export default function MobileNavbar() {
                 <Image
                   src="/images/logo.png"
                   alt="logo"
-                  width={34}
-                  height={28}
-                  className="w-[34px] h-7"
+                  width={21.6}
+                  height={17.7}
+                  className="w-[21.6px] h-[17.7px] object-contain"
                 />
                 <h1 className="text-2xl font-bold font-spaceGrotesk">
                   Metanews
@@ -81,6 +83,18 @@ export default function MobileNavbar() {
             </div>
 
             <div className="flex flex-col gap-2 pt-2 text-white">
+              {/* Home – Blockchain se pehle */}
+              <Link
+                href="/"
+                className={`w-full text-left text-xl font-normal font-spaceGrotesk pb-4 border-b border-white/10 hover:text-gray-300 transition-colors ${
+                  isActive('/') ? 'text-blue-500' : ''
+                }`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Home
+              </Link>
+
+              {/* Blockchain dropdown */}
               <button
                 onClick={() => setIsBlockchainMenuOpen(o => !o)}
                 className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
@@ -102,7 +116,7 @@ export default function MobileNavbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      onClick={() => setIsMobileMenuOpen(false)}
+                      // menu yahan close nahi kar rahe, taa keh "disappear too fast" na ho
                     >
                       {item.name}
                     </a>
@@ -110,6 +124,7 @@ export default function MobileNavbar() {
                 </div>
               )}
 
+              {/* Docs dropdown */}
               <button
                 onClick={() => setIsDocsMenuOpen(o => !o)}
                 className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
@@ -129,7 +144,6 @@ export default function MobileNavbar() {
                       key={item.name}
                       href={item.href}
                       className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {item.name}
                     </Link>
@@ -137,8 +151,9 @@ export default function MobileNavbar() {
                 </div>
               )}
 
+              {/* Baqi links (Presale, Staking, Referral, etc.) */}
               <div className="mt-2 flex flex-col">
-                {navLinks.map(link => (
+                {filteredNavLinks.map(link => (
                   <Link
                     href={link.href}
                     key={link.label}
@@ -152,6 +167,7 @@ export default function MobileNavbar() {
                 ))}
               </div>
 
+              {/* Social icons – notification se pehle (screenshot jaisa) */}
               <div className="flex gap-4 items-center py-6 border-b border-white/10">
                 <a
                   href="https://twitter.com"
@@ -178,6 +194,46 @@ export default function MobileNavbar() {
                   <Send className="w-5 h-5" />
                 </a>
                 <a
+                  href="https://www.youtube.com/@MetaNewsCOM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Youtube"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                >
+                  <Youtube className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://www.instagram.com/metanewsblockchain?igsh=YXEyZHpvbGl4MWwy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20px"
+                    height="20px"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="#B7B8BA"
+                      d="M16 7a1 1 0 1 1 2 0a1 1 0 0 1-2 0"
+                    />
+                    <path
+                      fill="#B7B8BA"
+                      fillRule="evenodd"
+                      d="M12 7.25a4.75 4.75 0 1 0 0 9.5a4.75 4.75 0 0 0 0-9.5M8.75 12a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 0 1-6.5 0"
+                      clipRule="evenodd"
+                    />
+                    <path
+                      fill="#B7B8BA"
+                      fillRule="evenodd"
+                      d="M17.258 2.833a47.7 47.7 0 0 0-10.516 0c-2.012.225-3.637 1.81-3.873 3.832a46 46 0 0 0 0 10.67c.236 2.022 1.86 3.607 3.873 3.832a47.8 47.8 0 0 0 10.516 0c2.012-.225 3.637-1.81 3.873-3.832a46 46 0 0 0 0-10.67c-.236-2.022-1.86-3.607-3.873-3.832m-10.35 1.49a46.2 46.2 0 0 1 10.184 0c1.33.15 2.395 1.199 2.55 2.517a44.4 44.4 0 0 1 0 10.32a2.89 2.89 0 0 1-2.55 2.516a46.2 46.2 0 0 1-10.184 0a2.89 2.89 0 0 1-2.55-2.516a44.4 44.4 0 0 1 0-10.32a2.89 2.89 0 0 1 2.55-2.516"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <a
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -188,6 +244,7 @@ export default function MobileNavbar() {
                 </a>
               </div>
 
+              {/* Notification + Connect button */}
               <div className="mt-6">
                 <div className="flex items-center gap-4">
                   <NotificationDropdown mobile />

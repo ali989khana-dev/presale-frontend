@@ -3,6 +3,7 @@ import Link from 'next/link';
 import TestimonialsCarousel, {
   Testimonial
 } from '@/components/TestimonialsCarousel';
+import { TESTIMONIALS_MOBILE } from '@/constants/testimonials';
 
 const features = [
   {
@@ -35,68 +36,33 @@ const features = [
   }
 ];
 
-const testimonialsData: Testimonial[] = [
-  {
-    id: 1,
-    text: "The best part about MetaNews? The deep verification across all content. I've never had an issue with fake news detection, even with complex AI-generated content. This is exactly what serious news consumers need—accuracy, reliability, and a wide range of verification tools all in one place.",
-    author: {
-      name: 'DefiAva',
-      handle: '@defi_avaxx',
-      followers: '30.3K followers',
-      avatar: '/images/ratings/rating-logo.svg',
-      verified: true,
-      icon: '🦋'
-    }
-  },
-  {
-    id: 2,
-    text: "MetaNews has completely leveled up my news consumption game. It's super intuitive, lets you verify multiple sources simultaneously, and offers lightning-fast fact-checking. A huge win for journalism!",
-    author: {
-      name: 'Honey.Eth',
-      handle: '@HoneyEth_',
-      followers: '121.8K followers',
-      avatar: '/images/ratings/rating-logo.svg',
-      verified: true,
-      icon: null
-    }
-  },
-  {
-    id: 3,
-    text: "That's what I love about MetaNews - the comprehensive verification system. The platform's ability to detect and flag misinformation across different media types is revolutionary. Finally, a solution that puts truth first!",
-    author: {
-      name: 'CryptoNews',
-      handle: '@cryptonews_',
-      followers: '85.2K followers',
-      avatar: '/images/ratings/rating-logo.svg',
-      verified: true,
-      icon: null
-    }
-  },
-  {
-    id: 4,
-    text: 'MetaNews is a game-changer for content verification. The AI-powered detection system catches even the most sophisticated deepfakes and synthetic content. Trust and transparency in news has never been this accessible.',
-    author: {
-      name: 'TruthSeeker',
-      handle: '@truthseeker_',
-      followers: '45.7K followers',
-      avatar: '/images/ratings/rating-logo.svg',
-      verified: true,
-      icon: '🔍'
-    }
-  },
-  {
-    id: 5,
-    text: "As a journalist, I rely on MetaNews daily to verify sources and fact-check information. The platform's AI technology is incredibly accurate and saves me hours of research time. It's become an essential tool in my workflow.",
-    author: {
-      name: 'NewsPro',
-      handle: '@newspro_',
-      followers: '67.4K followers',
-      avatar: '/images/ratings/rating-logo.svg',
-      verified: true,
-      icon: '📰'
-    }
+// Transform testimonials from constants file to match component format
+const testimonialsData: Testimonial[] = TESTIMONIALS_MOBILE.map(
+  (testimonial, index) => {
+    // Parse handle string (e.g., "@aisarcore    52.2K Followers")
+    // Handle can contain underscores and numbers, followers can be in different formats
+    const handleMatch = testimonial.handle.match(
+      /^(@[^\s]+)\s+(\d+\.?\d*[KM]?\s+Followers?)/i
+    );
+    const handle = handleMatch
+      ? handleMatch[1]
+      : testimonial.handle.split(/\s+/)[0];
+    const followers = handleMatch ? handleMatch[2] : '';
+
+    return {
+      id: index + 1,
+      text: testimonial.text,
+      author: {
+        name: testimonial.name,
+        handle: handle,
+        followers: followers,
+        avatar: testimonial.avatar,
+        verified: true,
+        icon: null
+      }
+    };
   }
-];
+);
 
 export default function SixthSection() {
   return (

@@ -1,10 +1,10 @@
 import type { NextConfig } from 'next';
+import path from 'path';
 
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90, 100]
   },
-  // Enable hostname rewrites for development
   async headers() {
     return [
       {
@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
   },
   eslint: {
     ignoreDuringBuilds: true
+  },
+  webpack: config => {
+    config.resolve.alias['@react-native-async-storage/async-storage'] =
+      path.resolve(__dirname, 'src/utils/asyncStorageShim.js');
+    return config;
   }
 };
 

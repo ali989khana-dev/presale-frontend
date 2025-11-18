@@ -47,6 +47,7 @@ export function middleware(request: NextRequest) {
     '/staking',
     '/referral',
     '/whitepaper',
+    '/litepaper',
     '/audit',
     '/animations',
     '/coming-soon',
@@ -73,7 +74,9 @@ export const config = {
      * - favicon.ico (favicon file)
      * - images (public images)
      * - animations (public animations)
+     * - docs (public PDFs)
+     * - whitepaper, litepaper (pages that embed PDFs)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|images|animations).*)'
+    '/((?!api|_next/static|_next/image|favicon.ico|images|animations|docs|whitepaper|litepaper).*)'
   ]
 };

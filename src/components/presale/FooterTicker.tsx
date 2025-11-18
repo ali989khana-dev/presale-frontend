@@ -11,7 +11,7 @@ export default function FooterTicker() {
     '🔗 Zero-Knowledge Privacy',
     '🌍 Global Access, Micro Fees',
     '🤖 AI + Blockchain = Real Content',
-    '💎 Secure Your $META Tokens Today',
+    '💎 Secure Your $MET Tokens Today',
     '📈 Join the Future of Trusted Media'
   ];
 

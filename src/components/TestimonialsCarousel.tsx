@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -66,8 +65,6 @@ export default function TestimonialsCarousel({
     });
   };
 
-  const currentTestimonial = testimonials[currentIndex];
-
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-16">
       <div className="text-center mb-8">
@@ -103,7 +100,7 @@ export default function TestimonialsCarousel({
             style={{ transform: `translateX(-${currentIndex * 33.333}%)` }}
           >
             {testimonials.map(testimonial => (
-              <div key={testimonial.id} className="w-1/3 flex-shrink-0 px-3">
+              <div key={testimonial.id} className="w-1/3 shrink-0 px-3">
                 <Card className="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 h-[320px] flex flex-col">
                   {/* Testimonial Text */}
                   <div className="mb-6 flex-1">
@@ -137,14 +134,14 @@ export default function TestimonialsCarousel({
                             {testimonial.author.name}
                           </h4>
                           {testimonial.author.icon && (
-                            <span className="text-sm flex-shrink-0">
+                            <span className="text-sm shrink-0">
                               {testimonial.author.icon}
                             </span>
                           )}
                           {testimonial.author.verified && (
                             <Badge
                               variant="secondary"
-                              className="bg-yellow-100 text-yellow-800 text-xs px-1.5 py-0.5 h-4 flex-shrink-0"
+                              className="bg-yellow-100 text-yellow-800 text-xs px-1.5 py-0.5 h-4 shrink-0"
                             >
                               ✓
                             </Badge>

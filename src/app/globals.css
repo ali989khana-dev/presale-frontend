@@ -141,6 +141,10 @@
     font-family: 'Alexandria', sans-serif;
   }
 
+  .font-instrumentSans {
+    font-family: 'Instrument Sans', sans-serif;
+  }
+
   .button-gradient {
     @apply backdrop-blur-[22.052120208740234px];
 
@@ -205,15 +209,6 @@
     backdrop-filter: blur(100px);
     -webkit-backdrop-filter: blur(100px);
     /* For Safari support */
-  }
-
-  .navbar-background {
-    background: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.6) 0%,
-      rgba(25, 32, 53, 0.6) 46.63%,
-      rgba(0, 0, 0, 0.6) 100%
-    );
   }
 
   /* Exact border gradient + inner fill */
@@ -1120,7 +1115,13 @@
 }
 
 .presale-background {
-  background: black;
+  background: linear-gradient(
+    180deg,
+    #050916 0%,
+    #0f1b41 13%,
+    #070d20 25%,
+    #010205 100%
+  );
 }
 
 @media (max-width: 768px) {
@@ -1133,4 +1134,20 @@
       #010205 100%
     );
   }
+}
+/* Ensure the thumb can be moved smoothly */
+[data-orientation="horizontal"] .slider-thumb {
+  cursor: pointer; /* Allow dragging */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Update the track to allow proper visual feedback */
+[data-orientation="horizontal"] .slider-track {
+  background: linear-gradient(90deg, #1185fe 0%, #ff7700 100%);
+}
+
+/* Improve thumb size */
+[data-orientation="horizontal"] .slider-thumb {
+  width: 24px; /* Adjust thumb width */
+  height: 24px; /* Adjust thumb height */
 }

@@ -1,131 +1,198 @@
-'use client';
-
 import Image from 'next/image';
 
-export default function SecurityVerifiedAndRatingsMobile() {
+export default function SecurityVerifiedBar() {
   return (
-    <div className="xl:hidden w-full flex flex-col items-center justify-center gap-10 px-3 sm:px-4 py-0 my-0">
-      {/* ==== Top: Security Verified By ==== */}
-      <div
-        className="relative flex items-center justify-center w-full max-w-[520px] h-[67px] rounded-lg px-4"
-        style={{
-          background:
-            'linear-gradient(130deg, #201A37 16%, rgba(0, 0, 0, 0) 98%)'
-        }}
-      >
-        {/* Border overlay */}
+    <div className="w-full flex flex-col items-center justify-center">
+      {/* ===== Desktop + Tablet (md+) ===== */}
+      <div className="hidden md:flex w-full items-center justify-center">
         <div
-          className="pointer-events-none absolute inset-0 rounded-lg"
-          style={{ border: '1px solid #FFFFFF', opacity: 0.04 }}
-        />
+          className="
+            relative flex items-center justify-between
+            /* tablet defaults */
+            w-full max-w-[860px] h-[150px] rounded-[14px] px-6 gap-4
+            /* large tablet / small laptop */
+            lg:max-w-[920px] lg:h-[170px] lg:rounded-[15px] lg:px-7 lg:gap-6
+            /* desktop (unchanged from your original) */
+            xl:max-w-[959px] xl:h-[185px] xl:px-8 xl:gap-8
+            backdrop-blur-[0.5px]
+          "
+          style={{ background:   'linear-gradient(130deg, #201A37 16%, rgba(0, 0, 0, 0) 98%)' }}
+        >
+          {/* soft border */}
+          <div
+            className="pointer-events-none absolute inset-0 rounded-[14px] lg:rounded-[15px]"
+            style={{ border: '1px solid rgba(255,255,255,0.06)' }}
+          />
 
-        {/* Main row — equal spacing */}
-        <div className="flex items-center justify-between w-full gap-x-1">
-          {/* Left text */}
-          <div className="flex flex-col justify-center leading-none select-none shrink-0 text-left">
-            <span className="text-white/80 text-[13px] sm:text-[14px]">
+          {/* Left label */}
+          <div className="flex flex-col text-left gap-1 shrink-0 pl-6">
+            <span className="text-[#BBBBBB] font-spaceGrotesk leading-none text-[16px] lg:text-[20px] xl:text-[20px]">
               Security
             </span>
-            <span className="text-white/70 text-[13px] sm:text-[14px] mt-1">
-              Verified By
+            <span className="text-[#BBBBBB] font-spaceGrotesk leading-none text-[16px] lg:text-[20px] xl:text-[20px]">
+              Verified 
+            </span>
+            <span className="text-[#BBBBBB] font-spaceGrotesk leading-none text-[16px] lg:text-[20px] xl:text-[20px]">
+              By
             </span>
           </div>
 
           {/* Coinsult */}
-          <div className="flex flex-col items-center shrink-0">
+          <div className="flex flex-col items-center gap-2 lg:gap-[10px]">
             <Image
               src="/images/coinsult.svg"
               alt="Coinsult"
-              width={68}
-              height={18}
-              className="h-[16px] w-[68px] sm:h-[18px] sm:w-[70px]"
+              width={120}
+              height={32}
+              className="h-[28px] w-auto lg:h-[32px] xl:w-[130px] xl:h-[36px] object-contain"
             />
-            <div
-              className="mt-2 inline-flex items-center justify-center text-[11px] font-medium text-[#17EF83] rounded-[4px] w-[80px] h-[20px] sm:w-[90px] sm:h-[22px]"
-              style={{ background: 'rgba(12, 215, 86, 0.22)' }}
+            <span
+              className="
+                inline-flex items-center justify-center gap-1.5
+                rounded-[6px] px-2.5 h-[28px] text-[12px] font-medium
+                lg:px-3 lg:h-[32px] lg:text-[13px]
+                xl:h-[34px] xl:text-[14px]
+                text-[#17EF83]
+              "
+              style={{ background: '#3984612B' }}
             >
+              <span className="inline-block size-[6px] lg:size-[7px] xl:size-[8px] rounded-full bg-[#17EF83]" />
               Verified
-            </div>
+            </span>
           </div>
 
           {/* Divider */}
-          <div className="h-10 w-px bg-white/10" />
+          <div className="h-[56px] lg:h-[64px] xl:h-[70px] w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" />
 
-          {/* Certik */}
-          <div className="flex flex-col items-center shrink-0">
+          {/* CertiK */}
+          <div className="flex flex-col items-center gap-2 lg:gap-[10px]">
             <Image
               src="/images/certik.svg"
-              alt="Certik"
-              width={68}
-              height={18}
-              className="h-[16px] w-[68px] sm:h-[18px] sm:w-[70px]"
+              alt="CertiK"
+              width={120}
+              height={32}
+              className="h-[28px] w-auto lg:h-[32px] xl:w-[130px] xl:h-[36px] object-contain"
             />
-            <div
-              className="mt-2 inline-flex items-center justify-center text-[11px] font-medium text-[#FF9500] rounded-[4px] w-[80px] h-[20px] sm:w-[90px] sm:h-[22px]"
-              style={{ background: 'rgba(35,48,86,0.32)' }}
+            <span
+              className="
+                inline-flex items-center justify-center gap-1.5
+                rounded-[6px] px-2.5 h-[28px] text-[12px] font-medium
+                lg:px-3 lg:h-[32px] lg:text-[13px]
+                xl:h-[34px] xl:text-[14px]
+                text-[#FF9500]
+              "
+              style={{ background: '#FF950024' }}
             >
+              <span className="inline-block size-[6px] lg:size-[7px] xl:size-[8px] rounded-full bg-[#FF9500]" />
               Coming Soon
-            </div>
+            </span>
           </div>
 
           {/* Divider */}
-          <div className="h-10 w-px bg-white/10" />
+          <div className="h-[56px] lg:h-[64px] xl:h-[70px] w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" />
 
           {/* SolidProof */}
-          <div className="flex flex-col items-center shrink-0">
+          <div className="flex flex-col items-center gap-2 lg:gap-[10px]">
             <Image
               src="/images/solidproof.svg"
               alt="SolidProof"
-              width={68}
-              height={18}
-              className="h-[16px] w-[68px] sm:h-[18px] sm:w-[70px]"
+              width={120}
+              height={32}
+              className="h-[28px] w-auto lg:h-[32px] xl:w-[130px] xl:h-[36px] object-contain"
             />
-            <div
-              className="mt-2 inline-flex items-center justify-center text-[11px] font-medium text-[#FF9500] rounded-[4px] w-[80px] h-[20px] sm:w-[90px] sm:h-[22px]"
-              style={{ background: '#131D3B' }}
+            <span
+              className="
+                inline-flex items-center justify-center gap-1.5
+                rounded-[6px] px-2.5 h-[28px] text-[12px] font-medium
+                lg:px-3 lg:h-[32px] lg:text-[13px]
+                xl:h-[34px] xl:text-[14px]
+                text-[#FF9500]
+              "
+              style={{ background: '#FF950024' }}
             >
+              <span className="inline-block size-[6px] lg:size-[7px] xl:size-[8px] rounded-full bg-[#FF9500]" />
               Coming Soon
-            </div>
+            </span>
           </div>
         </div>
+      </div>
+{/* ===== Mobile (below md) — EXACT desktop-style layout ===== */}
+<div className="block md:hidden w-full px-4">
+  <div
+    className="relative mx-auto w-full max-w-[400px] sm:max-w-[430px] rounded-[12px] px-4 pt-3 pb-4 flex flex-col items-center"
+    style={{ background: 'rgba(15,12,26,0.12)' }}
+  >
+    {/* soft border */}
+    <div className="pointer-events-none absolute inset-0 rounded-[12px] border border-white/5" />
+
+    {/* heading */}
+    <p className="text-white/70 font-spaceGrotesk text-[14px] leading-[16px] mb-3">
+      Security Verified By
+    </p>
+
+    {/* absolute dividers */}
+    <span className="absolute top-[50px] bottom-[15px] w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" style={{ left: '33.33%' }} />
+    <span className="absolute top-[50px] bottom-[15px] w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" style={{ left: '66.66%' }} />
+
+    {/* 3 columns */}
+    <div className="flex items-start justify-between w-full gap-3">
+      {/* Coinsult */}
+      <div className="flex-1 flex flex-col items-center gap-2">
+        <Image
+          src="/images/coinsult.svg"
+          alt="Coinsult"
+          width={80}
+          height={20}
+          className="h-[22px] w-auto object-contain"
+        />
+        <span
+          className="inline-flex items-center justify-center gap-1.5 rounded-[6px] px-2 h-[22px] text-[10.5px] font-semibold text-[#17EF83]"
+          style={{ background: '#3984612B' }}
+        >
+          <span className="inline-block h-[6px] w-[6px] rounded-full bg-[#17EF83]" />
+          Verified
+        </span>
       </div>
 
-      {/* ==== Bottom: Verified Ratings ==== */}
-      <div className="flex items-center justify-center gap-3">
-        <div className="flex flex-col items-center justify-center bg-[#0F1633] rounded-[8px] w-[130px] h-[76px]">
-          <div className="relative w-[88px] h-[46px]">
-            <Image
-              src={'/images/AvatarsGroup.png'}
-              alt="avatar"
-              width={88}
-              height={46}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <span className="mt-2 sm:mt-3 text-white text-[11px] sm:text-[11px] font-light leading-[160%] text-center font-spaceGrotesk">
-            Verified Ratings
-          </span>
-        </div>
-        {/* Rating Score Card */}
-        <div className="flex flex-col items-center justify-center bg-[#0F1633] rounded-[8px] w-[130px] h-[76px]">
-          <span className="text-white text-[16px] sm:text-[17px] font-semibold">
-            4.87/5
-          </span>
-          <div className="flex items-center mt-2">
-            {[...Array(5)].map((_, i) => (
-              <svg
-                key={i}
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="#FFD233"
-                className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px]"
-              >
-                <path d="M12 .587l3.668 7.568L24 9.75l-6 5.853L19.335 24 12 19.897 4.665 24 6 15.603 0 9.75l8.332-1.595z" />
-              </svg>
-            ))}
-          </div>
-        </div>
+      {/* CertiK */}
+      <div className="flex-1 flex flex-col items-center gap-2">
+        <Image
+          src="/images/certik.svg"
+          alt="CertiK"
+          width={80}
+          height={20}
+          className="h-[22px] w-auto object-contain"
+        />
+        <span
+          className="inline-flex items-center justify-center gap-1.5 rounded-[6px] px-2 h-[22px] text-[10.5px] font-semibold text-[#FF9500]"
+          style={{ background: '#FF950024' }}
+        >
+          <span className="inline-block h-[6px] w-[6px] rounded-full bg-[#FF9500]" />
+          Coming Soon
+        </span>
+      </div>
+
+      {/* SolidProof */}
+      <div className="flex-1 flex flex-col items-center gap-2">
+        <Image
+          src="/images/solidproof.svg"
+          alt="SolidProof"
+          width={85}
+          height={20}
+          className="h-[22px] w-auto object-contain"
+        />
+        <span
+          className="inline-flex items-center justify-center gap-1.5 rounded-[6px] px-2 h-[22px] text-[10.5px] font-semibold text-[#FF9500]"
+          style={{ background: '#FF950024' }}
+        >
+          <span className="inline-block h-[6px] w-[6px] rounded-full bg-[#FF9500]" />
+          Coming Soon
+        </span>
       </div>
     </div>
+  </div>
+</div>
+
+      </div>
   );
 }

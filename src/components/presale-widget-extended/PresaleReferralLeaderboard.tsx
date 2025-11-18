@@ -18,7 +18,7 @@ interface ApiResponse {
   userPosition?: LeaderboardDataItem & { totalEarned: number };
 }
 
-export default function PresaleReferralLeaderboard() {
+export default function PresaleReferralLeaderboardMobile() {
   const { data: walletClient } = useWalletClient();
   const [timeFilter] = useState('all-time');
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -29,14 +29,18 @@ export default function PresaleReferralLeaderboard() {
     queryKey: [
       'presaleLeaderboard',
       timeFilter,
-      walletClient?.account?.address
+      walletClient?.account?.address,
+      'mobile'
     ],
     queryFn: async () => {
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/referral-leaderboard?timeFilter=${timeFilter}&walletAddress=${walletClient?.account?.address}`
       );
       return response.data.data;
-    }
+    },
+    enabled: true,
+    staleTime: 0,
+    gcTime: 0
   });
 
   // Derived values for bottom summary (fallbacks if userPosition missing)
@@ -73,60 +77,78 @@ export default function PresaleReferralLeaderboard() {
   }, [updateScrollState]);
 
   return (
-    <div className="relative flex flex-col w-full max-w-[480px] xl:max-w-[520px] 2xl:max-w-[560px] rounded-[12px] bg-white/10 backdrop-blur-md overflow-hidden">
+    <div className="mt-4 relative flex flex-col w-full max-w-[490px] xl:max-w-[560px] 2xl:max-w-[600px] h-[614px] border-[0.5px]  rounded-[12px] backdrop-blur-md overflow-hidden mb-15"  style={{ background:
+      'linear-gradient(0deg, rgba(15, 12, 26, 0.32), rgba(15, 12, 26, 0.32)), linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(43, 63, 109, 0.38) 100%)',
+    borderColor: '#FFFFFF8C'}}>
       {/* Header */}
-      <div className="px-6 pt-6 pb-4 flex flex-col gap-1">
-        <h3 className="text-[20px] leading-[24px] font-bold font-spaceGrotesk">
-          Join Presale
-        </h3>
-        <p className="text-white/55 font-spaceGrotesk text-[14px] leading-snug">
-          Top 30 referral champions
-        </p>
-      </div>
+      <h3 className="text-[20px] leading-[24px] font-bold font-spaceGrotesk pl-4 pt-4">
+        Join Presale
+      </h3>
+<div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1 md:px-4 md:pt-3 md:pb-3">
+  <p className="text-white md:pt-2 md:text-[#FFFFFF] font-spaceGrotesk text-[15px] leading-snug md:text-[15px] md:leading-[160%] md:text-left md:w-full">
+    Top 30 referral champions
+  </p>
+        {/* Scroll Arrows (Horizontal) */}
+        <div className="flex items-center gap-2">
+  <button
+    onClick={() => scrollByAmount('up')}
+    disabled={!canScrollUp}
+    aria-label="Scroll up"
+    className="w-8 h-8 flex items-center justify-center
+               rounded-[8px]
+               bg-[#252D43F0]
+               border-[0.5px] border-white/[87%]
+               hover:bg-[#252D43F0]/90
+               disabled:cursor-not-allowed
+               disabled:bg-[#252D43F0] disabled:border-white/50"
+  >
+    <ChevronUp className="w-4 h-4 text-white" strokeWidth={2.5} />
+  </button>
 
-      {/* Scroll Arrows (Horizontal) */}
-      <div className="absolute top-4 right-4 flex items-center gap-2">
-        <button
-          onClick={() => scrollByAmount('up')}
-          disabled={!canScrollUp}
-          className={`p-1.5 rounded-md border border-white/10 backdrop-blur-sm transition-colors ${
-            canScrollUp
-              ? 'bg-white/10 hover:bg-white/20 text-white'
-              : 'bg-white/5 text-white/30 cursor-not-allowed'
-          }`}
-          aria-label="Scroll up"
-        >
-          <ChevronUp className="w-4 h-4" />
-        </button>
-        <button
-          onClick={() => scrollByAmount('down')}
-          disabled={!canScrollDown}
-          className={`p-1.5 rounded-md border border-white/10 backdrop-blur-sm transition-colors ${
-            canScrollDown
-              ? 'bg-white/10 hover:bg-white/20 text-white'
-              : 'bg-white/5 text-white/30 cursor-not-allowed'
-          }`}
-          aria-label="Scroll down"
-        >
-          <ChevronDown className="w-4 h-4" />
-        </button>
+  <button
+    onClick={() => scrollByAmount('down')}
+    disabled={!canScrollDown}
+    aria-label="Scroll down"
+    className="w-8 h-8 flex items-center justify-center
+               rounded-[8px]
+               bg-[#252D43F0]
+               border-[0.5px] border-white/[87%]
+               hover:bg-[#252D43F0]/90
+               disabled:cursor-not-allowed
+               disabled:bg-[#252D43F0] disabled:border-white/50"
+  >
+    <ChevronDown className="w-4 h-4 text-white" strokeWidth={2.5} />
+  </button>
+</div>
+
       </div>
 
       {/* Table header */}
-      <div className="px-4 xl:px-5">
-        <div className="grid grid-cols-5 items-center text-[11px] uppercase tracking-wide font-medium text-white/60 font-spaceGrotesk px-3 py-2 rounded-[14px] bg-white/5 ring-1 ring-white/5">
-          <div>Rank</div>
-          <div>Wallet</div>
-          <div className="text-center">Users</div>
-          <div className="text-center">Bought</div>
-          <div className="text-right">Earned</div>
-        </div>
+<div className="px-4 xl:px-5">
+  <div className="grid grid-cols-5 items-center px-3 py-2 rounded-[10px]
+                  bg-[#1D2537] md:bg-[#1D2537]  /* desktop color */
+                  text-white font-spaceGrotesk">
+    {['Rank','Wallet','Users','Bought','Earned'].map((label, i) => (
+      <div
+        key={label}
+        className={[
+          'md:font-simple md:text-[14px] md:leading-[16.5px] md:tracking-[0.28px] md:capitalize',
+          'text-[14px] leading-[24px] font-light uppercase',
+          'text-[#FFFFFF99]',
+          i === 0 ? 'text-left' : i === 4 ? 'text-right' : 'text-center'
+        ].join(' ')}
+      >
+        {label}
       </div>
+    ))}
+  </div>
+</div>
+
 
       {/* Rows */}
       <div
         ref={scrollRef}
-        className="mt-3 px-4 xl:px-5 space-y-2 h-[360px] overflow-y-auto pr-3 custom-scrollbar"
+        className="mt-28 px-4 xl:px-5 space-y-2 h-[360px] overflow-y-auto pr-3 custom-scrollbar"
       >
         {data?.leaderboard?.map(item => (
           <div
@@ -149,24 +171,26 @@ export default function PresaleReferralLeaderboard() {
           </div>
         ))}
         {!data?.leaderboard?.length && (
-          <div className="text-white/40 text-center py-16 text-sm">No data</div>
+          <div className="text-white text-center py-16 text-[16px] font-medium leading-[140%] tracking-[0%]">
+            No data
+          </div>
         )}
       </div>
 
       {/* User position card */}
       {/* Bottom summary (always shows user slot & coin worth) */}
-      <div className="mt-4 mx-4 mb-5 px-[18px] py-4 rounded-[16px] bg-gradient-to-r from-[#FF9500] via-[#1185FE] to-[#FEAD08] animate-gradient-border relative">
-        <div className="absolute inset-[2px] rounded-[14px] bg-[#06111F]" />
+      <div className="-mt-26 mx-4 mb-1 px-[18px] py-4 rounded-[10px] relative border-[0.5px] border-[#FFFFFF8C]">
         <div className="relative flex flex-col gap-2 font-spaceGrotesk">
-          <div className="flex items-center justify-between text-[12px] text-white/55">
+          <div className="flex items-center justify-between text-[14px] text-[#D5D5D5]
+">
             <span>
               #{userRank} {userRank !== '--' ? 'Your Position' : 'Not Ranked'}
             </span>
             <span>Current Earned</span>
           </div>
-          <div className="flex items-center justify-between text-[14px] font-semibold text-white">
+          <div className="flex items-center justify-between text-[20px] font-semibold text-white">
             <span className="truncate max-w-[180px]">{userWallet}</span>
-            <span className="text-[#F0C610]">${userEarned}</span>
+            <span className="text-[#FF9500]">${userEarned}</span>
           </div>
         </div>
       </div>

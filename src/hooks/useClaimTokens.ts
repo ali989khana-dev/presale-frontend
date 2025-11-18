@@ -1,6 +1,7 @@
-import { useWalletClient, usePublicClient } from 'wagmi';
+import { useWalletClient, usePublicClient, useChainId } from 'wagmi';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { contractAddresses } from '@/lib/web3Config';
+import { getContractAddresses } from '@/lib/web3Config';
+import { NETWORK_CONFIG } from '@/lib/networkConfig';
 import TokenClaimJSON from '@/abis/TokenClaim.json';
 import { toast } from 'sonner';
 import { type Account } from 'viem';
@@ -16,11 +17,24 @@ export function useClaimTokens({ onSuccess }: UseClaimTokensProps) {
   const { data: walletClient } = useWalletClient();
   const publicClient = usePublicClient();
   const queryClient = useQueryClient();
+  const chainId = useChainId();
 
   return useMutation({
     mutationFn: async () => {
       if (!walletClient) throw new Error('Please connect your wallet');
       if (!publicClient) throw new Error('No public client');
+      
+      // TokenClaim contract is only deployed on Ethereum chain (Sepolia testnet or Ethereum mainnet)
+      if (chainId !== NETWORK_CONFIG.CHAIN_IDS.ETHEREUM) {
+        throw new Error(`Please switch to Ethereum network (Chain ID: ${NETWORK_CONFIG.CHAIN_IDS.ETHEREUM}) to claim tokens`);
+      }
+
+      const contractAddresses = getContractAddresses(chainId);
+      const tokenClaimAddress = contractAddresses?.TokenClaimAddress as `0x${string}`;
+      
+      if (!tokenClaimAddress || tokenClaimAddress === '0x0000000000000000000000000000000000000000') {
+        throw new Error(`TokenClaim contract not available on this network (Chain ID: ${chainId})`);
+      }
 
       let account: Account | `0x${string}`;
       try {
@@ -84,7 +98,7 @@ export function useClaimTokens({ onSuccess }: UseClaimTokensProps) {
         // Simulate the transaction first
         const simulateResponse = await publicClient.simulateContract({
           account: walletClient.account as Account,
-          address: contractAddresses.tokenClaim,
+          address: tokenClaimAddress,
           abi: TokenClaimABI,
           functionName: 'claimTokens',
           args: [purchaseAmountBigInt, stakingRewardBigInt, deadlineBigInt, signatureHex]
@@ -96,7 +110,7 @@ export function useClaimTokens({ onSuccess }: UseClaimTokensProps) {
         toast.info('Claiming tokens...');
         const claimHash = await walletClient.writeContract({
           account: walletClient.account as Account,
-          address: contractAddresses.tokenClaim,
+          address: tokenClaimAddress,
           abi: TokenClaimABI,
           functionName: 'claimTokens',
           args: [purchaseAmountBigInt, stakingRewardBigInt, deadlineBigInt, signatureHex]

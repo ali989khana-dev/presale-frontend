@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Alexandria } from 'next/font/google';
+import { Space_Grotesk, Alexandria, Instrument_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { clashGrotesk } from './fonts';
 import './globals.css';
@@ -16,6 +16,11 @@ const spaceGrotesk = Space_Grotesk({
 
 const alexandria = Alexandria({
   variable: '--font-alexandria',
+  subsets: ['latin']
+});
+
+const instrumentSans = Instrument_Sans({
+  variable: '--font-instrument-sans',
   subsets: ['latin']
 });
 
@@ -40,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${spaceGrotesk.variable} ${clashGrotesk.variable} ${alexandria.variable} antialiased`}
+        className={`${spaceGrotesk.variable} ${clashGrotesk.variable} ${alexandria.variable} ${instrumentSans.variable} antialiased`}
       >
         <Providers>
           {children}

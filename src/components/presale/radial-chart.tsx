@@ -57,24 +57,11 @@ export function ChartRadialStacked({
           />
         </RadialBarChart>
 
-        {/* Center value + small '!' puck */}
-        <div className="absolute inset-0 flex items-center justify-center -translate-y-1">
-          <span
-            className="text-white font-bold tabular-nums text-sm sm:text-base md:text-lg"
-            style={{
-              fontFamily: 'Space Grotesk, sans-serif',
-              lineHeight: '52px'
-            }}
-          >
+        {/* Center value */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="text-white font-bold tabular-nums text-sm sm:text-base md:text-lg font-space-grotesk">
             {currentStageROI}%
           </span>
-
-          {/* tiny ring with "!" slightly below the text */}
-          <div className="absolute top-[70%] left-1/2 -translate-x-1/2 w-3 h-3 sm:w-4 sm:h-4 rounded-full border border-white/35 flex items-center justify-center">
-            <span className="text-white/45 text-[10px] sm:text-[12px] leading-none">
-              !
-            </span>
-          </div>
         </div>
       </div>
 
