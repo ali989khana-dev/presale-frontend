@@ -86,18 +86,16 @@ const listItems = [
 export default function FourthSectionMobile() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-const handlePrevious = () =>
-  setCurrentIndex(prev => (prev === 0 ? prev : prev - 1));
+  const handlePrevious = () =>
+    setCurrentIndex(prev => (prev === 0 ? prev : prev - 1));
 
-const handleNext = () =>
-  setCurrentIndex(prev =>
-    prev === listItems.length - 1 ? prev : prev + 1
-  );
+  const handleNext = () =>
+    setCurrentIndex(prev => (prev === listItems.length - 1 ? prev : prev + 1));
 
   const currentItem = firstList[currentIndex];
 
   return (
-    <section className="py-[40px] md:py-[120px] px-4 md:px-6 lg:px-8 xl:px-[142px]">
+    <section className="py-[40px] md:pt-[67px] md:pb-[120px] px-4 md:px-6 lg:px-8 xl:px-[142px]">
       <div className="max-w-[1228px] mx-auto">
         {/* Mobile Version */}
         <div className="md:hidden">
@@ -152,7 +150,7 @@ const handleNext = () =>
         {/* Desktop & Tablet Version */}
         <div className="hidden md:block mb-0 lg:mb-25">
           {/* Title */}
-          <div className="mb-3 md:mb-4 lg:mb-8 text-center md:mb-14 lg:mb-23">
+          <div className="mb-3 md:mb-4 lg:mb-8 text-center md:mb-14 lg:mb-20">
             <h2 className="font-spaceGrotesk text-[74px] font-bold leading-[63px] tracking-[0%] text-white">
               Misinformation,
               <br /> Solved with Data
@@ -166,14 +164,12 @@ const handleNext = () =>
               <div className="w-[30%] flex flex-col gap-3 md:gap-4 lg:gap-10">
                 <div className="flex flex-col gap-3 md:gap-4 lg:gap-6">
                   <div className="mb-4 md:mb-6 lg:mb-10 h-[110px] md:h-[120px] lg:h-[130px] flex items-start">
-                <h3
-                   className=" font-spaceGrotesk text-[24px] md:text-[28px] lg:text-[40px] font-medium leading-[48px] tracking-[0%] text-white line-clamp-3 ">
-                   {currentItem?.title || 'AI-Powered Verification'}
-                </h3>
-                </div>
+                    <h3 className=" font-spaceGrotesk text-[24px] md:text-[28px] lg:text-[40px] font-medium leading-[48px] tracking-[0%] text-white line-clamp-3 ">
+                      {currentItem?.title || 'AI-Powered Verification'}
+                    </h3>
+                  </div>
 
-
-                    <ul className="flex flex-col relative pl-0 mt-12 md:mt-10 lg:mt-16">
+                  <ul className="flex flex-col relative pl-0 mt-12 md:mt-10 lg:mt-16">
                     {/* Vertical Line */}
                     <div className="absolute left-[10px] top-[12px] bottom-[5px] w-[2px] bg-[#666666] z-0"></div>
                     {listItems.map((item, index) => (
@@ -207,39 +203,42 @@ const handleNext = () =>
                 {/* Navigation Buttons */}
                 <div className="flex gap-2 mt-4 md:mt-5 lg:mt-6">
                   {/* Previous Button */}
-<button
-  onClick={handlePrevious}
-  className={`
+                  <button
+                    onClick={handlePrevious}
+                    className={`
     w-10 h-10 rounded-[12px] flex items-center justify-center cursor-pointer transition-opacity shadow-sm
     ${currentIndex === 0 ? 'bg-[#36363e]' : 'bg-white'}
   `}
->
-  <Image
-    src="/images/icons/arrow_p.png"
-    alt="Previous"
-    width={12}
-    height={12}
-    className={`object-contain ${currentIndex === 0 ? 'invert' : ''}`}
-  />
-</button>
+                  >
+                    <Image
+                      src="/images/icons/arrow_p.png"
+                      alt="Previous"
+                      width={12}
+                      height={12}
+                      className={`object-contain ${
+                        currentIndex === 0 ? 'invert' : ''
+                      }`}
+                    />
+                  </button>
 
-{/* Next Button */}
-<button
-  onClick={handleNext}
-  className={`
+                  {/* Next Button */}
+                  <button
+                    onClick={handleNext}
+                    className={`
     w-10 h-10 rounded-[12px] flex items-center justify-center cursor-pointer transition-opacity shadow-sm
     ${currentIndex === listItems.length - 1 ? 'bg-[#36363e]' : 'bg-white'}
   `}
->
-  <Image
-    src="/images/icons/arrow_d.png"
-    alt="Next"
-    width={12}
-    height={12}
-    className={`object-contain ${currentIndex === listItems.length - 1 ? 'invert' : ''}`}
-  />
-</button>
-
+                  >
+                    <Image
+                      src="/images/icons/arrow_d.png"
+                      alt="Next"
+                      width={12}
+                      height={12}
+                      className={`object-contain ${
+                        currentIndex === listItems.length - 1 ? 'invert' : ''
+                      }`}
+                    />
+                  </button>
                 </div>
               </div>
 
@@ -251,13 +250,13 @@ const handleNext = () =>
                       {currentItem.description}
                     </p>
                     <div
-        className="
+                      className="
           relative w-full
           h-[400px] md:h-[400px] lg:h-[500px]
           -mr-8 lg:-mr-12 mb-4 md:mb-6 lg:mb-8
           overflow-hidden rounded-tl-[20px] rounded-bl-[20px]
         "
-      >
+                    >
                       <Image
                         src={currentItem.banner}
                         alt={currentItem.title}

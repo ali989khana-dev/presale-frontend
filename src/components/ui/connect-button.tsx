@@ -42,7 +42,7 @@ export function ConnectButton() {
               if (!connected) {
                 return (
                   <button
-                    className="text-[18px] tracking-[0.18px] font-medium font-spaceGrotesk text-white leading-[110%] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer bg-[#212121] py-[15px] px-3 rounded-[8px]"
+                    className="text-[18px] tracking-[0.18px] font-medium font-spaceGrotesk text-white leading-[110%] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer bg-[#212121] py-[15px] px-3 rounded-[8px] h-[46px]"
                     onClick={handleConnectClick}
                   >
                     <span className="button-content flex items-center justify-center gap-2">
@@ -60,14 +60,18 @@ export function ConnectButton() {
 
               if (chain.unsupported) {
                 return (
-                  <Button variant="destructive" onClick={openChainModal}>
+                  <Button
+                    variant="destructive"
+                    onClick={openChainModal}
+                    className="h-[46px]"
+                  >
                     Wrong network
                   </Button>
                 );
               }
 
               return (
-                <div className="flex gap-3">
+                <div className="flex gap-3 h-[46px]">
                   {/* <Button
                     onClick={openChainModal}
                     variant="outline"

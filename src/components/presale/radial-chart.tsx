@@ -4,11 +4,9 @@ import { useId } from 'react';
 import { RadialBarChart, RadialBar, PolarRadiusAxis } from 'recharts';
 
 export function ChartRadialStacked({
-  currentStageROI,
-  launchPrice
+  currentStageROI
 }: {
   currentStageROI: number;
-  launchPrice: number;
 }) {
   const gradientId = useId().replace(/:/g, '');
 
@@ -67,10 +65,6 @@ export function ChartRadialStacked({
           </span>
         </div>
       </div>
-
-      <p className="text-center text-xs sm:text-sm text-gray-400 mb-2 sm:mb-4 mt-2 sm:mt-0">
-        vs Launch Price {launchPrice}
-      </p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { useState, useEffect } from 'react';
+import { handleApiError } from '@/utils/rpcErrorHandler';
+import { useState, useEffect, useRef } from 'react';
 import {
   Network,
   CurrencyToken,
@@ -14,10 +15,15 @@ import {
 } from '../components/presale-widget/constants';
 import { useQuery } from '@tanstack/react-query';
 import { useBuyWithToken } from '@/hooks/useBuyWithToken';
-import { useWalletClient, usePublicClient, useChainId } from 'wagmi';
+import {
+  useWalletClient,
+  usePublicClient,
+  useChainId,
+  useAccount
+} from 'wagmi';
 import { useTokenCalculator } from '@/hooks/useTokenCalculator';
 import { useBuyWithNative } from '@/hooks/useBuyWithNative';
-import { formatUnits, parseEther } from 'viem';
+import { erc20Abi, formatUnits, parseEther } from 'viem';
 import { getContractAddresses } from '@/lib/web3Config';
 import PaymentReceiverJSON from '@/abis/PaymentReceiver.json';
 
@@ -46,6 +52,31 @@ const trackByNetwork: Record<
   SOL: trackBuyWithSOL,
   USDT: trackBuyWithUSDT,
   USDC: trackBuyWithUSDC
+};
+
+const sanitizeNumericInput = (value: string) => {
+  if (value === '') {
+    return '';
+  }
+
+  if (!/^\d*\.?\d*$/.test(value)) {
+    return null;
+  }
+
+  const parts = value.split('.');
+  if (parts.length > 1 && parts[1].length > 8) {
+    return null;
+  }
+
+  if (value.startsWith('.')) {
+    return `0${value}`;
+  }
+
+  if (value.length > 1 && value.startsWith('0') && !value.startsWith('0.')) {
+    return value.slice(1);
+  }
+
+  return value;
 };
 
 export function usePresale() {
@@ -77,7 +108,9 @@ export function usePresale() {
   const [priceCache, setPriceCache] = useState<{
     [key: string]: { price: number; timestamp: number };
   }>({});
+  const pendingMetConversion = useRef(0);
   const { data: walletClient } = useWalletClient();
+  const { address: connectedAccount } = useAccount();
   const publicClient = usePublicClient();
   const chainId = useChainId();
 
@@ -133,7 +166,7 @@ export function usePresale() {
         price = response.data.solana?.usd || 100;
       } else if (['USDT', 'USDC'].includes(currency)) {
         price = 1;
-      } else if (['ETH', 'POL', 'BSC'].includes(currency)) {
+      } else if (['ETH', 'POL', 'BNB'].includes(currency)) {
         // Use Chainlink for contract chains
         try {
           price = await getChainlinkPrice(currency, 1); // Get price for 1 unit
@@ -149,7 +182,7 @@ export function usePresale() {
           const prices = {
             ETH: response.data.ethereum?.usd || 2000,
             POL: response.data['matic-network']?.usd || 0.8,
-            BSC: response.data.binancecoin?.usd || 300
+            BNB: response.data.binancecoin?.usd || 300
           };
           price = prices[currency as keyof typeof prices] || 1;
         }
@@ -174,7 +207,9 @@ export function usePresale() {
       return cached?.price || fallbackPrice;
     }
   };
-  const walletAddress = walletClient?.account?.address;
+  const walletAddress = (walletClient?.account?.address || connectedAccount) as
+    | `0x${string}`
+    | undefined;
 
   // Get referral code from URL on client side
   useEffect(() => {
@@ -183,6 +218,29 @@ export function usePresale() {
       setRefferalCode(params.get('ref'));
     }
   }, []);
+
+  // Sync widget network with connected chain on mount/refresh
+  const hasInitializedNetwork = useRef(false);
+  
+  useEffect(() => {
+    // Sync widget network with connected chain when chainId is available
+    if (chainId) {
+      const matchingNetwork = NETWORKS.find(network => network.chainId === chainId);
+      if (matchingNetwork && matchingNetwork.id !== selectedNetwork.id) {
+        // On initial mount/refresh or when chain changed externally: sync widget to chain
+        setSelectedNetwork(matchingNetwork);
+        if (!hasInitializedNetwork.current) {
+          hasInitializedNetwork.current = true;
+        }
+      } else if (matchingNetwork) {
+        // Widget already matches, just mark as initialized
+        if (!hasInitializedNetwork.current) {
+          hasInitializedNetwork.current = true;
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chainId]); // Only depend on chainId to sync when chain changes, not when selectedNetwork changes manually
 
   useEffect(() => {
     setSelectedCurrency(
@@ -218,7 +276,11 @@ export function usePresale() {
     worthAtLaunch: widgetData?.tokenMetrics.totalTokensSold || '0',
     totalAmountRaised: widgetData?.totalAmountRaised || '0',
     totalCoinSold: widgetData?.tokenMetrics.totalTokensSold || '0',
-    remainingCoins: widgetData?.tokenMetrics.remainingSupply || '0',
+    remainingCoins: Math.max(
+      0,
+      (widgetData?.presaleProgress.activeStageSupply || 0) -
+        (widgetData?.presaleProgress.totalTokensSoldInActiveStage || 0)
+    ).toString(),
     currentPrice: widgetData?.pricing.currentPrice || '0',
     nextStagePrice: widgetData?.pricing.nextStagePrice || '0',
     stage: {
@@ -226,10 +288,12 @@ export function usePresale() {
       total: widgetData?.presaleProgress.totalStages || 0
     },
     progress: widgetData
-      ? (widgetData.tokenMetrics.remainingSupply /
-          (widgetData.tokenMetrics.remainingSupply +
-            widgetData.tokenMetrics.totalTokensSold)) *
-        100
+      ? Math.min(
+          100,
+          ((widgetData.presaleProgress.totalTokensSoldInActiveStage || 0) /
+            (widgetData.presaleProgress.activeStageSupply || 1)) *
+            100
+        )
       : 0,
     currentStageEndDate: widgetData?.currentStageEndDate || '',
     minPurchaseAmount: widgetData?.pricing.minPurchaseAmount || 0,
@@ -238,14 +302,18 @@ export function usePresale() {
 
   const tokenCalculation = useTokenCalculator(
     amount,
-    selectedCurrency.name as 'ETH' | 'POL' | 'BSC' | 'USDT' | 'USDC' | 'SOL',
+    selectedCurrency.name as 'ETH' | 'POL' | 'BNB' | 'USDT' | 'USDC' | 'SOL',
     widgetData?.pricing.currentPrice || 0
   );
 
   // Calculate MET amount from currency amount
   useEffect(() => {
     if (!isEditingMet) {
-      setMetAmount(tokenCalculation.tokenAmount);
+      const normalizedTokenAmount = tokenCalculation.tokenAmount.replace(
+        /,/g,
+        ''
+      );
+      setMetAmount(normalizedTokenAmount);
     }
   }, [tokenCalculation.tokenAmount, isEditingMet]);
 
@@ -277,7 +345,7 @@ export function usePresale() {
       const fallbackPrices = {
         ETH: 2000,
         POL: 0.8,
-        BSC: 300,
+        BNB: 300,
         SOL: 100,
         USDT: 1,
         USDC: 1
@@ -293,45 +361,31 @@ export function usePresale() {
   };
 
   // Handler for MET amount changes
-  const handleMetAmountChange = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const value = e.target.value;
+  const handleMetAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const sanitizedValue = sanitizeNumericInput(e.target.value);
 
-    if (value === '' || /^\d*\.?\d*$/.test(value)) {
-      // Check if there are more than 8 decimal places
-      const parts = value.split('.');
-      if (parts.length > 1 && parts[1].length > 8) {
-        return;
-      }
+    if (sanitizedValue === null) {
+      return;
+    }
 
-      // Prevent inputs like ".1" by adding a leading zero
-      if (value.startsWith('.')) {
-        const newValue = `0${value}`;
-        setMetAmount(newValue);
-        setIsEditingMet(true);
-        const currencyAmount = await calculateCurrencyFromMet(newValue);
-        setAmount(currencyAmount);
-      } else {
-        // Prevent multiple leading zeros
-        if (
-          value.length > 1 &&
-          value.startsWith('0') &&
-          !value.startsWith('0.')
-        ) {
-          const newValue = value.slice(1);
-          setMetAmount(newValue);
-          setIsEditingMet(true);
-          const currencyAmount = await calculateCurrencyFromMet(newValue);
-          setAmount(currencyAmount);
-        } else {
-          setMetAmount(value);
-          setIsEditingMet(true);
-          const currencyAmount = await calculateCurrencyFromMet(value);
+    setMetAmount(sanitizedValue);
+    setIsEditingMet(true);
+
+    if (!sanitizedValue) {
+      setAmount('0');
+      return;
+    }
+
+    const requestId = ++pendingMetConversion.current;
+    calculateCurrencyFromMet(sanitizedValue)
+      .then(currencyAmount => {
+        if (pendingMetConversion.current === requestId) {
           setAmount(currencyAmount);
         }
-      }
-    }
+      })
+      .catch(error => {
+        console.error('Error calculating currency from MET:', error);
+      });
   };
 
   // Reset editing state when currency amount changes
@@ -495,14 +549,15 @@ export function usePresale() {
     });
 
   const handleBuyCoins = async () => {
-    // Check if selected currency is native (ETH, POL, BSC) or token (USDT, USDC)
-    const isNativeCurrency = ['ETH', 'POL', 'BSC', 'SOL'].includes(
+    // Check if selected currency is native (ETH, POL, BNB) or token (USDT, USDC)
+    const isNativeCurrency = ['ETH', 'POL', 'BNB', 'SOL'].includes(
       selectedCurrency.name
     );
 
     // Check minimum amount for native currencies
     const inputAmount = parseFloat(amount);
-    const minAmount = widgetData?.pricing.currentPrice;
+    // const minAmount = widgetData?.pricing.currentPrice;
+    const minAmount = 0.00001;
 
     if (inputAmount < minAmount) {
       toast.error(
@@ -530,7 +585,8 @@ export function usePresale() {
       if (selectedCurrency.name === 'SOL') {
         // Check minimum SOL amount (0.003 SOL)
         const inputAmount = parseFloat(amount);
-        const minSolAmount = widgetData?.pricing.currentPrice;
+        // const minSolAmount = widgetData?.pricing.currentPrice;
+        const minSolAmount = 0.00001;
 
         if (inputAmount < minSolAmount) {
           toast.error(`Minimum amount required: ${minSolAmount} SOL`);
@@ -554,8 +610,10 @@ export function usePresale() {
             setSolanaWalletData(response.data.data);
             setIsSolanaModalOpen(true);
           }
-        } catch (error) {
+        } catch (error: any) {
           console.error('Error generating Solana wallet:', error);
+          // Handle RPC errors
+          handleApiError(error, true);
         }
       } else {
         await buyWithNative({
@@ -569,7 +627,7 @@ export function usePresale() {
         selectedCurrency.name === 'USDC'
       ) {
         const inputAmount = parseFloat(amount);
-        const minTokenAmount = 10;
+        const minTokenAmount = 0.00001;
 
         if (inputAmount < minTokenAmount) {
           toast.error(
@@ -584,83 +642,126 @@ export function usePresale() {
   };
 
   const handleMaxAmount = async () => {
-    if (
-      !widgetData?.tokenMetrics.remainingSupply ||
-      !widgetData?.pricing.currentPrice
-    ) {
-      console.log('No remaining supply or current price available');
+    if (!walletAddress) {
+      toast.error('Connect your wallet to use the max feature.');
       return;
     }
 
-    const remainingSupply = widgetData.tokenMetrics.remainingSupply;
-    const currentPrice = widgetData.pricing.currentPrice;
-
-    // Calculate USD value needed to buy all remaining supply
-    const totalUsdNeeded = remainingSupply * currentPrice;
-
-    // Get current prices from the unified price feed
-    try {
-      const response = await axios.get(
-        'https://api.coingecko.com/api/v3/simple/price?ids=ethereum,matic-network,binancecoin,solana&vs_currencies=usd'
+    if (!publicClient) {
+      toast.error(
+        'Blockchain client unavailable. Please refresh and try again.'
       );
-      const prices = {
-        ETH: response.data.ethereum?.usd || 2000,
-        POL: response.data['matic-network']?.usd || 0.8,
-        BSC: response.data.binancecoin?.usd || 300,
-        SOL: response.data.solana?.usd || 100,
-        USDT: 1,
-        USDC: 1
-      };
+      return;
+    }
 
-      // Calculate the amount of selected currency needed
-      let currencyAmount = 0;
+    if (!widgetData?.pricing.currentPrice) {
+      toast.error('Current stage price unavailable. Please try again later.');
+      return;
+    }
 
-      if (
-        selectedCurrency.name === 'USDT' ||
-        selectedCurrency.name === 'USDC'
-      ) {
-        // For stablecoins, 1:1 with USD
-        currencyAmount = totalUsdNeeded;
+    if (selectedCurrency.name === 'SOL') {
+      toast.info('Max purchase is not available for Solana payments.');
+      return;
+    }
+
+    const currentPrice = Number(widgetData.pricing.currentPrice);
+    if (!currentPrice || currentPrice <= 0) {
+      toast.error('Invalid MET price. Please try again later.');
+      return;
+    }
+
+    const formatForInput = (value: number, decimals = 6) => {
+      if (!isFinite(value) || value <= 0) return '0';
+      const fixed = value.toFixed(decimals);
+      return fixed.replace(/\.?0+$/, '') || '0';
+    };
+
+    const activeChainId = chainId || selectedNetwork.chainId;
+    const isStablecoin =
+      selectedCurrency.name === 'USDT' || selectedCurrency.name === 'USDC';
+    const isNative = ['ETH', 'POL', 'BNB'].includes(selectedCurrency.name);
+
+    try {
+      let balanceAmount = 0;
+      const normalizedAddress = walletAddress as `0x${string}`;
+
+      if (isNative) {
+        const balanceWei = await publicClient.getBalance({
+          address: normalizedAddress
+        });
+        balanceAmount = Number(formatUnits(balanceWei, 18));
+      } else if (isStablecoin) {
+        if (!activeChainId) {
+          toast.error('Unknown network. Please switch to a supported chain.');
+          return;
+        }
+
+        const chainAddresses = getContractAddresses(activeChainId);
+        if (!chainAddresses) {
+          toast.error(
+            `No token addresses configured for chain ${activeChainId}.`
+          );
+          return;
+        }
+
+        const tokenAddress = (
+          selectedCurrency.name === 'USDT'
+            ? chainAddresses.USDTAddress
+            : chainAddresses.USDCAddress
+        ) as `0x${string}` | undefined;
+
+        if (
+          !tokenAddress ||
+          tokenAddress === '0x0000000000000000000000000000000000000000'
+        ) {
+          toast.error(
+            `${selectedCurrency.name} contract address not configured for this network.`
+          );
+          return;
+        }
+
+        const [rawBalance, decimals] = await Promise.all([
+          publicClient.readContract({
+            address: tokenAddress,
+            abi: erc20Abi,
+            functionName: 'balanceOf',
+            args: [normalizedAddress]
+          }) as Promise<bigint>,
+          publicClient.readContract({
+            address: tokenAddress,
+            abi: erc20Abi,
+            functionName: 'decimals'
+          }) as Promise<number>
+        ]);
+
+        balanceAmount = Number(formatUnits(rawBalance, decimals || 18));
       } else {
-        // For crypto currencies, divide USD needed by current price
-        const price = prices[selectedCurrency.name as keyof typeof prices] || 1;
-        currencyAmount = totalUsdNeeded / price;
+        toast.info('Max purchase is only available for connected EVM wallets.');
+        return;
       }
 
-      // Set the amount with proper formatting
-      setAmount(currencyAmount.toFixed(6));
+      if (!balanceAmount || balanceAmount <= 0) {
+        toast.info('Your balance is 0 for the selected currency.');
+        return;
+      }
 
-      // Set the metAmount directly for immediate feedback
-      setMetAmount(
-        remainingSupply.toLocaleString('en-US', {
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 2
-        })
-      );
+      const currencyUsdPrice = isStablecoin
+        ? 1
+        : await getPrice(selectedCurrency.name);
+
+      if (!currencyUsdPrice || currencyUsdPrice <= 0) {
+        toast.error('Unable to fetch currency price. Please try again.');
+        return;
+      }
+
+      const metFromBalance = (balanceAmount * currencyUsdPrice) / currentPrice;
+
+      setAmount(formatForInput(balanceAmount));
+      setMetAmount(formatForInput(metFromBalance, 4));
+      setIsEditingMet(false);
     } catch (error) {
-      console.error('Error fetching prices for max amount calculation:', error);
-      // Fallback to a simple calculation if price fetch fails
-      const fallbackPrices = {
-        ETH: 2000,
-        POL: 0.8,
-        BSC: 300,
-        SOL: 100,
-        USDT: 1,
-        USDC: 1
-      };
-
-      const price =
-        fallbackPrices[selectedCurrency.name as keyof typeof fallbackPrices] ||
-        1;
-      const currencyAmount = totalUsdNeeded / price;
-
-      setAmount(currencyAmount.toFixed(6));
-      setMetAmount(
-        remainingSupply.toLocaleString('en-US', {
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 2
-        })
-      );
+      console.error('Error fetching balance for max amount:', error);
+      toast.error('Failed to calculate max amount. Please try again.');
     }
   };
 

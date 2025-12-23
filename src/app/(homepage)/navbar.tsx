@@ -10,15 +10,16 @@ import { NotificationDropdown } from '@/components/notification-dropdown';
 import { VipTag } from '@/components/vip-tag';
 import { VipRegister } from '@/components/vip-register';
 import { ConnectButton } from '@/components/ui/connect-button';
+import LanguageSelector from '@/components/LanguageSelector';
 import { usePathname } from 'next/navigation';
 import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
 import MobileNavbar from './MobileNavbar';
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [openDropdown, setOpenDropdown] = useState<'blockchain' | 'docs' | null>(
-    null
-  );
+  const [openDropdown, setOpenDropdown] = useState<
+    'blockchain' | 'docs' | null
+  >(null);
   const [isIncrementing, setIsIncrementing] = useState(false);
   const { data: walletClient } = useWalletClient();
   const walletAddress = walletClient?.account?.address;
@@ -85,161 +86,181 @@ export default function Navbar() {
           <nav className="flex items-center w-full h-[90px] text-white bg-[#0C0B19]">
             <div className="flex justify-between items-center relative z-[100] w-full max-w-[1308px] mx-auto">
               {/* Logo */}
-              <Link href="/" className="cursor-pointer">
-                <Image
-                  src="/images/logo-official-community.svg"
-                  alt="logo"
-                  width={200}
-                  height={50}
-                  className="w-fit h-8 object-contain"
-                />
-              </Link>
-
-              {/* Desktop Navigation (center) */}
-              <div className="flex items-center gap-6">
-                {/* Home sab se pehle */}
-                <Link
-                  href="/"
-                  className={`text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 ${
-                    isActive('/')
-                      ? 'text-blue-500'
-                      : 'text-white/60 hover:text-blue-500'
-                  }`}
-                >
-                  Home
+              <div className="flex items-center gap-8">
+                <Link href="/" className="cursor-pointer">
+                  <Image
+                    src="/images/logo-official-community.svg"
+                    alt="logo"
+                    width={200}
+                    height={50}
+                    className="w-fit h-8 object-contain"
+                  />
                 </Link>
 
-                {/* Blockchain dropdown */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => openMenu('blockchain')}
-                  onMouseLeave={scheduleClose}
-                >
-                  <button
-                    type="button"
-                    className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
-                  >
-                    <span>Blockchain</span>
-                    <ChevronDown className="w-4 h-4" />
-                  </button>
-
-                  {openDropdown === 'blockchain' && (
-  <>
-    {/* Invisible hover bridge between button and dropdown */}
-    <div
-      className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[200px]"
-      onMouseEnter={() => openMenu('blockchain')}
-      onMouseLeave={scheduleClose}
-    />
-
-    {/* Actual dropdown */}
-<div
-  className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[680px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
-  onMouseEnter={() => openMenu('blockchain')}
-  onMouseLeave={scheduleClose}
->
-
-      <div className="flex gap-6">
-        <div className="grid grid-cols-2 gap-4 flex-1">
-          {blockchainItems.map(item => (
-            <a
-              key={item.name}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
-            >
-              {item.name}
-            </a>
-          ))}
-        </div>
-        <div className="shrink-0 w-[200px] h-[240px] relative rounded-2xl overflow-hidden">
-          <Image
-            src="/images/blockchain.jpg"
-            alt="Blockchain"
-            fill
-            className="object-cover"
-          />
-        </div>
-      </div>
-    </div>
-  </>
-)}
-
-                </div>
-
-                {/* Docs dropdown */}
-<div
-  className="relative"
-  onMouseEnter={() => openMenu('docs')}
-  onMouseLeave={scheduleClose}
->
-  <button
-    type="button"
-    className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
-  >
-    <span>Docs</span>
-    <ChevronDown className="w-4 h-4" />
-  </button>
-
-  {openDropdown === 'docs' && (
-    <>
-      {/* ---------- INVISIBLE HOVER BRIDGE ---------- */}
-      <div
-        className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[180px]"
-        onMouseEnter={() => openMenu('docs')}
-        onMouseLeave={scheduleClose}
-      />
-
-      {/* -------------- ACTUAL DROPDOWN -------------- */}
-<div
-  className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[480px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
-  onMouseEnter={() => openMenu('docs')}
-  onMouseLeave={scheduleClose}
->
-
-        <div className="flex gap-6">
-          <div className="grid grid-cols-1 gap-4 flex-1">
-            {docsItems.map(item => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="shrink-0 w-[200px] h-[160px] relative rounded-2xl overflow-hidden">
-            <Image
-              src="/images/docs.jpg"
-              alt="Documentation"
-              fill
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </div>
-    </>
-  )}
-</div>
-
-
-                {/* Presale / Staking / Referral ... (without Learn about presale) */}
-                {filteredNavLinks.map(link => (
+                <div className="flex items-center gap-6">
                   <Link
-                    key={link.label}
-                    href={link.href}
-                    className={`text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 ${
-                      isActive(link.href)
+                    href="/"
+                    className={`flex items-center gap-1.5 text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 ${
+                      isActive('/')
                         ? 'text-blue-500'
                         : 'text-white/60 hover:text-blue-500'
                     }`}
                   >
-                    {link.label}
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className={`w-4 h-4 object-contain transition-colors ${
+                        isActive('/')
+                          ? 'text-blue-500'
+                          : 'text-white/60 group-hover:text-blue-500 hover:text-blue-500'
+                      }`}
+                    >
+                      <path
+                        d="M7.08848 4.76243L6.08847 5.54298C4.57181 6.72681 3.81348 7.31873 3.40674 8.15333C3 8.98792 3 9.95205 3 11.8803V13.9715C3 17.7562 3 19.6485 4.17157 20.8243C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8243C21 19.6485 21 17.7562 21 13.9715V11.8803C21 9.95205 21 8.98792 20.5933 8.15333C20.1865 7.31873 19.4282 6.72681 17.9115 5.54298L16.9115 4.76243C14.5521 2.92081 13.3724 2 12 2C10.6276 2 9.44787 2.92081 7.08848 4.76243Z"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                        className="transition-colors"
+                      />
+                      <path
+                        d="M15 16.5H17V18.5M15 16.5V18.5H17M15 16.5L17 18.5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                        className="transition-colors"
+                      />
+                    </svg>
                   </Link>
-                ))}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => openMenu('blockchain')}
+                    onMouseLeave={scheduleClose}
+                  >
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
+                    >
+                      <span>Blockchain</span>
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+
+                    {openDropdown === 'blockchain' && (
+                      <>
+                        {/* Invisible hover bridge between button and dropdown */}
+                        <div
+                          className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[200px]"
+                          onMouseEnter={() => openMenu('blockchain')}
+                          onMouseLeave={scheduleClose}
+                        />
+
+                        {/* Actual dropdown */}
+                        <div
+                          className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[680px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
+                          onMouseEnter={() => openMenu('blockchain')}
+                          onMouseLeave={scheduleClose}
+                        >
+                          <div className="flex gap-6">
+                            <div className="grid grid-cols-2 gap-4 flex-1">
+                              {blockchainItems.map(item => (
+                                <a
+                                  key={item.name}
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                >
+                                  {item.name}
+                                </a>
+                              ))}
+                            </div>
+                            <div className="shrink-0 w-[200px] h-[240px] relative rounded-2xl overflow-hidden">
+                              <Image
+                                src="/images/blockchain.jpg"
+                                alt="Blockchain"
+                                fill
+                                className="object-cover"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Docs dropdown */}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => openMenu('docs')}
+                    onMouseLeave={scheduleClose}
+                  >
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
+                    >
+                      <span>Docs</span>
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+
+                    {openDropdown === 'docs' && (
+                      <>
+                        {/* ---------- INVISIBLE HOVER BRIDGE ---------- */}
+                        <div
+                          className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[180px]"
+                          onMouseEnter={() => openMenu('docs')}
+                          onMouseLeave={scheduleClose}
+                        />
+
+                        {/* -------------- ACTUAL DROPDOWN -------------- */}
+                        <div
+                          className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[480px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
+                          onMouseEnter={() => openMenu('docs')}
+                          onMouseLeave={scheduleClose}
+                        >
+                          <div className="flex gap-6">
+                            <div className="grid grid-cols-1 gap-4 flex-1">
+                              {docsItems.map(item => (
+                                <Link
+                                  key={item.name}
+                                  href={item.href}
+                                  className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                >
+                                  {item.name}
+                                </Link>
+                              ))}
+                            </div>
+
+                            <div className="shrink-0 w-[200px] h-[160px] relative rounded-2xl overflow-hidden">
+                              <Image
+                                src="/images/docs.jpg"
+                                alt="Documentation"
+                                fill
+                                className="object-cover"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Presale / Staking / Referral ... (without Learn about presale) */}
+                  {filteredNavLinks.map(link => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className={`text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 ${
+                        isActive(link.href)
+                          ? 'text-blue-500'
+                          : 'text-white/60 hover:text-blue-500'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               {/* Right side: socials → notification → connect → VIP */}
@@ -321,8 +342,10 @@ export default function Navbar() {
                   </a>
                 </div>
 
-                {/* Notification + Connect + VIP tag */}
+                {/* Notification + Language Selector + Connect + VIP tag */}
                 <NotificationDropdown />
+                <LanguageSelector />
+
                 <div className="connect-override">
                   <ConnectButton />
                 </div>

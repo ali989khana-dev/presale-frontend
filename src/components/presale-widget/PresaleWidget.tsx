@@ -63,10 +63,7 @@ export default function PresaleWidget({
   });
 
   return (
-    <div
-      className="relative flex flex-col gap-[6px] w-full h-full min-w-0"
-      style={renderTopBar ? { width: '380px' } : { width: '100%' }}
-    >
+    <div className="relative flex flex-col gap-[6px] w-full h-full min-w-0">
       {renderTopBar ? (
         <PresaleHeader
           myTotalMETBalance={presaleStats.myTotalMETBalance?.toString()}
@@ -175,7 +172,7 @@ export default function PresaleWidget({
 
                 <div className="flex items-center justify-between text-[12px] leading-[16px]">
                   <p className=" text-[12px] leading-[16px] font-medium font-spaceGrotesk text-white">
-                    1 $MET: ${presaleStats.currentPrice}
+                    LAUNCH PRICE: ${presaleStats.currentPrice}
                   </p>
                   <div className="flex items-center gap-1">
                     <span className="text-white">NEXT STAGE:</span>

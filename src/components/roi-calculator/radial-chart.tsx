@@ -80,10 +80,6 @@ export function ChartRadialStacked({
           </div>
         </div>
       </div>
-
-      <p className="text-center text-xs sm:text-sm text-gray-400 mb-2 sm:mb-4 mt-2 sm:mt-0">
-        vs Launch Price {launchPrice}
-      </p>
     </div>
   );
 }

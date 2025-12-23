@@ -10,7 +10,8 @@ import {
 
 export default function FooterMobile() {
   return (
-    <footer className="mt-[20px] bg-[#010205]  pb-[25px] md:pt-20 md:mt-25 lg:pt-0 px-4 md:px-6 lg:px-8 xl:px-[142px] max-w-[1440px] mx-auto">
+    <footer className="w-full mt-[20px] bg-[#010205] pb-[25px] md:pt-20 md:mt-25 lg:pt-0">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 xl:px-[142px] ">
       {/* Heading (responsive, prevents overflow on tablets/phones) */}
       <div className="w-full flex justify-center px-2 md:px-6 xl:px-0 overflow-hidden md:overflow-visible lg:overflow-visible md:pb-4 lg:pb-8">
         {/* Heading */}
@@ -25,7 +26,7 @@ export default function FooterMobile() {
       /* small laptop / iPad Pro */
       lg:text-[56px] lg:leading-[1.08] lg:whitespace-nowrap
       /* desktop */
-      xl:text-[74px] xl:leading-[1.05] xl:whitespace-nowrap
+      xl:text-[74px] md:mt-5 xl:leading-[1.05] xl:whitespace-nowrap
       max-w-[95vw] md:max-w-[92vw] lg:max-w-[92vw] xl:max-w-[1130px]
       text-balance
     "
@@ -495,6 +496,7 @@ export default function FooterMobile() {
             © 2025 Metanews. All rights reserved.
           </p>
         </div>
+      </div>
       </div>
     </footer>
   );

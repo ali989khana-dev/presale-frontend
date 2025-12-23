@@ -19,13 +19,19 @@ const formatToken = (value: number | string | null | undefined, decimals = 2) =>
 export default function StakingPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { data: stats, isLoading } = useStakingStats();
-  const stakedBalanceDisplay = formatToken(stats?.stakedBalance ?? stats?.staked);
+  const stakedBalanceDisplay = formatToken(
+    stats?.stakedBalance ?? stats?.staked
+  );
   const stakeableBalanceDisplay = formatToken(stats?.remainingStakeable);
   const poolShareDisplay = `${toNumber(stats?.yourShareOfThePool).toFixed(2)}%`;
   const totalStakedDisplay = formatToken(stats?.totalStakedInPool);
-  const totalRewardsDisplay = `+${toNumber(stats?.totalRewardEarned).toFixed(2)} MET`;
+  const totalRewardsDisplay = `+${toNumber(stats?.totalRewardEarned).toFixed(
+    2
+  )} MET`;
   const estimatedApyDisplay = stats?.estimatedAPY || '0%';
-  const rewardPerBlockDisplay = `${toNumber(stats?.rewardPerBlock, 0).toFixed(3)} MET per ETH Block`;
+  const rewardPerBlockDisplay = `${toNumber(stats?.rewardPerBlock, 0).toFixed(
+    3
+  )} MET per ETH Block`;
   const monthlyRewardDisplay = stats?.monthlyAPY ?? formatToken(0);
   const dailyRewardDisplay = stats?.dailyAPY ?? formatToken(0);
 
@@ -102,14 +108,18 @@ export default function StakingPage() {
               <p className="text-[16px] font-space-grotesk font-medium leading-[24px] text-[#FFFFFF99] opacity-80">
                 Staked Balance
               </p>
-              <p className="text-[24px] text-[#FF9500] font-bold">{stakedBalanceDisplay}</p>
+              <p className="text-[24px] text-[#FF9500] font-bold">
+                {stakedBalanceDisplay}
+              </p>
             </div>
 
             <div className=" mt-6">
               <p className="text-[16px] font-space-grotesk font-medium leading-[24px] text-[#FFFFFF99] opacity-80">
                 Available for Staking
               </p>
-              <p className="text-[24px] text-[#FF9500] font-bold">{stakeableBalanceDisplay}</p>
+              <p className="text-[24px] text-[#FF9500] font-bold">
+                {stakeableBalanceDisplay}
+              </p>
             </div>
 
             <button
@@ -145,7 +155,18 @@ export default function StakingPage() {
               <p className="text-[24px] font-bold">{totalStakedDisplay}</p>
             </div>
 
-            <button className="mt-8 w-full bg-[#363D55] hover:bg-[#4b536d] text-white py-3 text-[18px] rounded-md font-medium">
+            <button
+              onClick={() => {
+                const element = document.getElementById('my-stakes');
+                if (element) {
+                  element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                  });
+                }
+              }}
+              className="mt-8 w-full bg-[#363D55] hover:bg-[#4b536d] text-white py-3 text-[18px] rounded-md font-medium"
+            >
               Manage Stakes
             </button>
           </div>

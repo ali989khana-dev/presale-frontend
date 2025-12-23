@@ -19,14 +19,7 @@ export function PresaleHeader({
   // Requirement: always show bonus as inactive
   const forcedBonusStatus = false;
   return (
-    <div
-      className="flex items-center"
-      style={
-        renderBonusStatus
-          ? { width: '100%', height: 55, gap: 4, opacity: 1 }
-          : { width: 380, height: 55, gap: 4, opacity: 1 }
-      }
-    >
+    <div className="flex items-center w-full h-[55px] gap-4 opacity-100">
       <div className="bg-[#0F0C1A]/[65%] border-[0.5px] border-white flex items-center justify-center gap-[55px] rounded-[16px] w-full p-[10px] md:border-[0.5px] md:border-white/60 md:bg-gradient-to-r from-black/0 to-[#2B3F6D] md:backdrop-blur-[14.9px] md:bg-[#0F0C1AA1]">
         <div
           className="relative flex flex-col items-center justify-center font-medium chipRing w-full"

@@ -1,7 +1,16 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useEffect, useState } from 'react';
 import { usePresale } from '@/hooks/usePresale';
+import { useQuery } from '@tanstack/react-query';
+import {
+  useAccount,
+  usePublicClient,
+  useChainId
+} from 'wagmi';
+import { getContractAddresses } from '@/lib/web3Config';
+import PaymentReceiverABI from '@/abis/PaymentReceiver.json';
+import axios from 'axios';
 
 function fmtNumber(n?: string | number) {
   const num = Number(n || 0);
@@ -16,16 +25,99 @@ function fmtUSD(n?: string | number) {
 
 export default function PresaleTopBar() {
   const { presaleStats } = usePresale();
+  const { address: userAddress } = useAccount();
+  const publicClient = usePublicClient();
+  const chainId = useChainId();
+  const [hasExtraBones, setHasExtraBones] = useState(false);
+
+  // Get the appropriate contract addresses for the current network
+  const networkContracts = getContractAddresses(chainId);
+  const paymentReceiverAddress = networkContracts?.PaymentReceiverAddress;
+
+  // Query to check if user has extra bones activated (same as Referral.tsx)
+  const { data: extraBonesStatus } = useQuery({
+    queryKey: ['extraBones', userAddress, chainId],
+    queryFn: async () => {
+      if (!userAddress || !publicClient) {
+        return false;
+      }
+
+      if (
+        !paymentReceiverAddress ||
+        paymentReceiverAddress === '0x0000000000000000000000000000000000000000'
+      ) {
+        return false;
+      }
+
+      try {
+        let hasExtraBones = false;
+
+        // Method 1: Try hasExtraBones function
+        try {
+          hasExtraBones = (await publicClient?.readContract({
+            address: paymentReceiverAddress as `0x${string}`,
+            abi: PaymentReceiverABI.abi,
+            functionName: 'hasExtraBones',
+            args: [userAddress]
+          })) as boolean;
+        } catch (error1) {
+          console.error('Error calling hasExtraBones function:', error1);
+
+          // Method 2: Try userExtraBones mapping
+          try {
+            hasExtraBones = (await publicClient?.readContract({
+              address: paymentReceiverAddress as `0x${string}`,
+              abi: PaymentReceiverABI.abi,
+              functionName: 'userExtraBones',
+              args: [userAddress]
+            })) as boolean;
+          } catch (error2) {
+            console.error('Error calling userExtraBones mapping:', error2);
+            hasExtraBones = false;
+          }
+        }
+
+        return hasExtraBones;
+      } catch (error) {
+        console.error('Error checking extra bones status:', error);
+        return false;
+      }
+    },
+    enabled:
+      !!userAddress &&
+      !!publicClient &&
+      !!paymentReceiverAddress &&
+      paymentReceiverAddress !== '0x0000000000000000000000000000000000000000',
+    refetchInterval: 5000, // Refetch every 5 seconds
+    staleTime: 0 // Always consider data stale
+  });
+
+  // Update hasExtraBones state when query result changes
+  useEffect(() => {
+    setHasExtraBones(extraBonesStatus || false);
+  }, [extraBonesStatus]);
+
+  // Fetch referral stats
+  const { data: referralStats } = useQuery({
+    queryKey: ['referralStats', userAddress],
+    queryFn: async () => {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/user-referral-stats/${userAddress}`
+      );
+      return response.data.data;
+    },
+    enabled: !!userAddress
+  });
 
   const values = useMemo(
     () => ({
       balance: fmtNumber(presaleStats?.myTotalMETBalance),
       launchWorth: fmtUSD(presaleStats?.myCoinWorthAtLaunch),
-      referrals: fmtNumber((presaleStats as any)?.referrals ?? 0),
-      referralEarnings: fmtUSD((presaleStats as any)?.referralEarnings ?? 0),
-      bonusActive: Boolean((presaleStats as any)?.bonusActive)
+      referrals: fmtNumber(referralStats?.totalReferrals ?? 0),
+      referralEarnings: fmtUSD(referralStats?.totalEarnings ?? 0),
+      bonusActive: hasExtraBones // Use contract-based status instead of API
     }),
-    [presaleStats]
+    [presaleStats, hasExtraBones, referralStats]
   );
 
   return (

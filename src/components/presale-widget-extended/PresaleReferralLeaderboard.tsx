@@ -1,9 +1,10 @@
 'use client';
-import { useQuery } from '@tanstack/react-query';
-import { useWalletClient } from 'wagmi';
+
 import axios from 'axios';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useWalletClient } from 'wagmi';
+import { useQuery } from '@tanstack/react-query';
 import { ChevronUp, ChevronDown } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface LeaderboardDataItem {
   rank: number;
@@ -153,7 +154,7 @@ export default function PresaleReferralLeaderboardMobile() {
       {/* Rows */}
       <div
         ref={scrollRef}
-        className="mt-28 px-4 xl:px-5 space-y-2 h-[360px] overflow-y-auto pr-3 custom-scrollbar"
+        className="mt-2 px-4 xl:px-5 space-y-2 h-[360px] overflow-y-auto pr-3 custom-scrollbar"
       >
         {data?.leaderboard?.map(item => (
           <div
@@ -168,10 +169,10 @@ export default function PresaleReferralLeaderboardMobile() {
               {item.usersReferred}
             </div>
             <div className="text-center font-medium text-white/80">
-              {item.totalBought}
+              {item.totalBought.toFixed(2)}
             </div>
             <div className="text-right font-semibold text-[#F0C610]">
-              ${item.totalEarned}
+              ${item.totalEarned.toFixed(2)}
             </div>
           </div>
         ))}
@@ -184,12 +185,9 @@ export default function PresaleReferralLeaderboardMobile() {
 
       {/* User position card */}
       {/* Bottom summary (always shows user slot & coin worth) */}
-      <div className="-mt-26 mx-4 mb-1 px-[18px] py-4 rounded-[10px] relative border-[0.5px] border-[#FFFFFF8C]">
+      <div className="-mt-0 mx-4 mb-1 px-[18px] py-4 rounded-[10px] relative border-[0.5px] border-[#FFFFFF8C]">
         <div className="relative flex flex-col gap-2 font-spaceGrotesk">
-          <div
-            className="flex items-center justify-between text-[14px] text-[#D5D5D5]
-"
-          >
+          <div className="flex items-center justify-between text-[14px] text-[#D5D5D5]">
             <span>
               #{userRank} {userRank !== '--' ? 'Your Position' : 'Not Ranked'}
             </span>
@@ -197,7 +195,7 @@ export default function PresaleReferralLeaderboardMobile() {
           </div>
           <div className="flex items-center justify-between text-[20px] font-semibold text-white">
             <span className="truncate max-w-[180px]">{userWallet}</span>
-            <span className="text-[#FF9500]">${userEarned}</span>
+            <span className="text-[#FF9500]">${userEarned.toFixed(2)}</span>
           </div>
         </div>
       </div>

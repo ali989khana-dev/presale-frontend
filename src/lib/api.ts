@@ -106,7 +106,13 @@ export async function fetchCurrentStageInfo() {
   const response = await fetch(`${API_URL}/api/stages/current/info`);
 
   if (!response.ok) {
-    throw new Error('Failed to get current stage information');
+    const errorData = await response.json().catch(() => ({}));
+    const error = new Error(
+      errorData.message || 'Failed to get current stage information'
+    );
+    (error as any).error = errorData.error;
+    Object.assign(error, errorData);
+    throw error;
   }
 
   const data = await response.json();
@@ -140,7 +146,13 @@ export async function fetchCurrentStageStatus() {
   const response = await fetch(`${API_URL}/api/stages/status`);
 
   if (!response.ok) {
-    throw new Error('Failed to get current stage status');
+    const errorData = await response.json().catch(() => ({}));
+    const error = new Error(
+      errorData.message || 'Failed to get current stage status'
+    );
+    (error as any).error = errorData.error;
+    Object.assign(error, errorData);
+    throw error;
   }
 
   const data = await response.json();

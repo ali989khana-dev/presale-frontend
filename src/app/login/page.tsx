@@ -17,15 +17,17 @@ export default function LoginPage() {
 
   // Handle redirection in useEffect to avoid rendering issues
   useEffect(() => {
-    // Short timeout to ensure auth state is properly loaded
-    const timer = setTimeout(() => {
-      if (isAuthenticated) {
-        router.push('/dashboard');
-      }
-      setIsLoading(false);
-    }, 100);
+    // Wait for auth state to resolve, then redirect or drop loading
+    if (isAuthenticated === undefined) {
+      return;
+    }
 
-    return () => clearTimeout(timer);
+    if (isAuthenticated) {
+      router.replace('/dashboard');
+      return;
+    }
+
+    setIsLoading(false);
   }, [isAuthenticated, router]);
 
   // Show loading state while checking authentication

@@ -28,7 +28,7 @@ export default function ReferralLeaderboard() {
   });
 
   return (
-    <div className="w-full h-full rounded-[12px] relative overflow-hidden px-[13px]">
+    <div id="leaderboard" className="w-full h-full rounded-[12px] relative overflow-hidden px-[13px]">
       <div className="flex flex-col gap-8 w-full relative z-[10]">
         {/* Leaderboard Title */}
         <div className="flex flex-col items-center w-full gap-2 md:gap-3">

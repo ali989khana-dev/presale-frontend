@@ -7,6 +7,7 @@ import {
   useChainId
 } from 'wagmi';
 import { useQuery } from '@tanstack/react-query';
+import axios from 'axios';
 import { getContractAddresses } from '@/lib/web3Config';
 import PaymentReceiverABI from '@/abis/PaymentReceiver.json';
 import { toast } from 'sonner';
@@ -22,6 +23,12 @@ import { wrapButtonWithStaging } from '@/utils/staging';
 interface ReferralProps {
   propsWalletAddress: string;
   renderTopBar: boolean;
+}
+
+interface ReferralCodeData {
+  referralCode: string;
+  wasCreated: boolean;
+  walletAddress: string;
 }
 
 export default function Referral({
@@ -135,8 +142,50 @@ export default function Referral({
     staleTime: 0
   });
 
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || window.location.origin;
-  const referralLink = `${baseUrl}?ref=${walletAddress}`;
+  // Function to create/fetch referral code
+  const createReferralCode = async (
+    walletAddress: string
+  ): Promise<ReferralCodeData> => {
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/wallet-customers/create-referral-code`,
+        { walletAddress }
+      );
+
+      if (response.data.success) {
+        return {
+          referralCode: response.data.data.referralCode,
+          wasCreated: response.data.data.created,
+          walletAddress: response.data.data.walletAddress
+        };
+      } else {
+        throw new Error(response.data.message);
+      }
+    } catch (error) {
+      console.error('Error creating referral code:', error);
+      throw error;
+    }
+  };
+
+  // Query to fetch referral code - using same query key as ReferralStats for cache sharing
+  const {
+    data: referralCodeData,
+    isLoading: isReferralCodeLoading,
+    error: referralCodeError
+  } = useQuery<ReferralCodeData>({
+    queryKey: ['referralCode', walletClient?.account?.address || userAddress],
+    queryFn: () => createReferralCode(walletClient?.account?.address || userAddress!),
+    enabled: !!(walletClient?.account?.address || userAddress),
+    retry: 2,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    refetchOnMount: true,
+    refetchOnWindowFocus: false
+  });
+
+  const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
+  const referralLink = referralCodeData?.referralCode
+    ? `${baseUrl}?ref=${referralCodeData.referralCode}`
+    : null;
 
   // Update hasExtraBones state when query result changes
   useEffect(() => {
@@ -155,17 +204,38 @@ export default function Referral({
   }, [userAddress, refetchExtraBones]);
 
   const handleShare = async () => {
-    trackReferral(walletAddress, 'referral_link_shared');
-    trackPresaleAction('referral_share_attempt', 0, '5%_bonus');
-    trackBonusShareClick(walletAddress);
+    if (!userAddress) {
+      toast.error('Please connect your wallet first');
+      return;
+    }
 
+    if (!referralLink || !referralCodeData?.referralCode) {
+      if (isReferralCodeLoading) {
+        toast.info('Please wait, referral link is loading...');
+      } else {
+        toast.error('Referral link not ready yet. Please try again.');
+      }
+      return;
+    }
+
+    trackReferral(referralCodeData.referralCode, 'referral_link_shared');
+    trackPresaleAction('referral_share_attempt', 0, '5%_bonus');
+    trackBonusShareClick(referralCodeData.referralCode);
+
+    // Safari fix: Open window synchronously before async operations
+    const twitterWindow = window.open('', '_blank');
+    if (!twitterWindow) {
+      toast.error('Please allow popups to share on Twitter');
+      return;
+    }
+    
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/api/twitter/tweet`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ walletAddress })
+          body: JSON.stringify({ walletAddress: referralCodeData.referralCode })
         }
       );
 
@@ -176,13 +246,16 @@ export default function Referral({
       const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
         shareText
       )}`;
-      window.open(twitterUrl, '_blank');
+
+      twitterWindow.location.href = twitterUrl;
+      
     } catch (error) {
       const fallbackText = `Join the presale and get 5% bonus! Use my referral link: ${referralLink}`;
       const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
         fallbackText
       )}`;
-      window.open(twitterUrl, '_blank');
+      
+      twitterWindow.location.href = twitterUrl;
     }
   };
 
@@ -258,9 +331,10 @@ export default function Referral({
     setIsValidating(true);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/twitter/tweet/${tweetId}?walletAddress=${userAddress}`
+        `${process.env.NEXT_PUBLIC_API_URL}/api/twitter/tweet/${tweetId}?walletAddress=${referralCodeData?.referralCode}`
       );
       const data = await response.json();
+      
 
       if (data.verified) {
         toast.success('Tweet verified successfully!');
@@ -280,12 +354,8 @@ export default function Referral({
   }, []);
 
   return (
-    <div
-      className="bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] rounded-[16px] border-[0.5px] border-white/60 px-4 py-[10px] md:border-[0.5px] md:border-white/60 md:bg-gradient-to-r from-black/0 to-[#2B3F6D] md:backdrop-blur-[14.9px] md:bg-[#0F0C1AA1]"
-      style={renderTopBar ? { width: '380px' } : { width: '100%' }}
-    >
+    <div id="bonus" className="bg-gradient-to-r from-black/[38%] to-[#2B3F6D]/[38%] fill-[#0F0C1A]/[32%] rounded-[16px] border-[0.5px] border-white/60 px-4 py-[10px] md:border-[0.5px] md:border-white/60 md:bg-gradient-to-r from-black/0 to-[#2B3F6D] md:backdrop-blur-[14.9px] md:bg-[#0F0C1AA1] w-full">
       <div className="referralCard__content">
-        {/* Top Row */}
         <div className="flex items-center justify-between">
           <p className="text-[12px] font-medium font-spaceGrotesk leading-[16px] text-white flex items-center gap-1">
             Get 5% bonus sharing this link 🔥

@@ -158,8 +158,27 @@ export function useUnStakeTokens() {
         await queryClient.invalidateQueries({ queryKey: ['myStakes'] });
       }
     },
-    onError: error => {
-      toast.error(error.message);
+    onError: (error: any) => {
+      console.error('Error unstaking tokens:', error);
+
+      // Check if user rejected the transaction
+      const errorMessage = error?.message || error?.cause?.message || '';
+      const isUserRejection =
+        errorMessage.includes('User rejected') ||
+        errorMessage.includes('User denied') ||
+        errorMessage.includes('UserRejectedRequestError') ||
+        error?.name === 'UserRejectedRequestError';
+
+      if (isUserRejection) {
+        toast.error('Transaction cancelled');
+        return;
+      }
+
+      // For other errors, show a clean message without stack trace
+      const cleanMessage = errorMessage.split('\n')[0].split('at ')[0].trim();
+      toast.error(
+        cleanMessage || 'Failed to unstake tokens. Please try again.'
+      );
     }
   });
 

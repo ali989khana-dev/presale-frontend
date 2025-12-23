@@ -210,7 +210,7 @@ export default function TokenCapPage() {
 
   // getRemainingBonusTokens() - Kitne bonus tokens bache hain
   const getRemainingBonusTokens = () => {
-    return formatUnits(stats.remaining, 18);
+    return Number(formatUnits(stats.remaining, 18)).toFixed(2);
   };
 
   // Calculate percentage
@@ -341,7 +341,7 @@ export default function TokenCapPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  {formatUnits(stats.distributed, 18)}
+                  {Number(formatUnits(stats.distributed, 18)).toFixed(2)}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   {getCapPercentage().toFixed(1)}% of total

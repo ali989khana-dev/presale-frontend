@@ -180,7 +180,7 @@ export default function HowToBuy() {
         </div>
 
         {/* Tabs */}
-        <div className="flex justify-center gap-2 sm:gap-3 mb-10 md:mb-14 flex-nowrap">
+        <div className="flex justify-center gap-2 sm:gap-3 mb-10 md:mb-14 flex-wrap md:flex-nowrap w-full">
           {tabs.map(t => (
             <button
               key={t.id}

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { ConnectButton } from '@/components/ui/connect-button';
 import { usePathname } from 'next/navigation';
 import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
+import LanguageSelector from '@/components/LanguageSelector';
 
 export default function MobileNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -25,7 +26,7 @@ export default function MobileNavbar() {
 
   return (
     <div className="fixed inset-x-0 top-0 z-[100]">
-      <nav className="relative mx-auto flex items-center justify-center text-white w-full max-w-[1200px] px-6 h-16 border border-white/10 rounded-[10px] bg-[linear-gradient(90deg,#1C1E32_0%,#0C0B19_100%)] mix-blend-normal shadow-[0_4px_16px_rgba(0,0,0,0.25),_inset_8px_8px_12px_rgba(32,26,55,0.12)] before:content-[''] before:absolute before:inset-0 before:rounded-[10px] before:pointer-events-none before:bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0)_40%)]">
+      <nav className="relative mx-auto flex items-center justify-center text-white w-full max-w-[1200px] px-6 h-16 border border-white/10 rounded-b-[10px] bg-[linear-gradient(90deg,#1C1E32_0%,#0C0B19_100%)] mix-blend-normal shadow-[0_4px_16px_rgba(0,0,0,0.25),_inset_8px_8px_12px_rgba(32,26,55,0.12)] before:content-[''] before:absolute before:inset-0 before:rounded-b-[10px] before:pointer-events-none before:bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0)_40%)]">
         <div className="flex justify-between items-center relative z-[100] w-full">
           <Link href="/" className="cursor-pointer flex items-center gap-2">
             <div className="flex items-center gap-2">
@@ -83,15 +84,44 @@ export default function MobileNavbar() {
             </div>
 
             <div className="flex flex-col gap-2 pt-2 text-white">
-              {/* Home – Blockchain se pehle */}
               <Link
                 href="/"
-                className={`w-full text-left text-xl font-normal font-spaceGrotesk pb-4 border-b border-white/10 hover:text-gray-300 transition-colors ${
-                  isActive('/') ? 'text-blue-500' : ''
+                className={`flex items-center gap-1.5 text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 pb-4 ${
+                  isActive('/')
+                    ? 'text-blue-500'
+                    : 'text-white hover:text-blue-500'
                 }`}
-                onClick={() => setIsMobileMenuOpen(false)}
               >
-                Home
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={`w-4 h-4 object-contain transition-colors ${
+                    isActive('/')
+                      ? 'text-blue-500'
+                      : 'text-white group-hover:text-blue-500 hover:text-blue-500'
+                  }`}
+                >
+                  <path
+                    d="M7.08848 4.76243L6.08847 5.54298C4.57181 6.72681 3.81348 7.31873 3.40674 8.15333C3 8.98792 3 9.95205 3 11.8803V13.9715C3 17.7562 3 19.6485 4.17157 20.8243C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8243C21 19.6485 21 17.7562 21 13.9715V11.8803C21 9.95205 21 8.98792 20.5933 8.15333C20.1865 7.31873 19.4282 6.72681 17.9115 5.54298L16.9115 4.76243C14.5521 2.92081 13.3724 2 12 2C10.6276 2 9.44787 2.92081 7.08848 4.76243Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    className="transition-colors"
+                  />
+                  <path
+                    d="M15 16.5H17V18.5M15 16.5V18.5H17M15 16.5L17 18.5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    className="transition-colors"
+                  />
+                </svg>{' '}
+                <span className="text-xl font-normal font-spaceGrotesk">
+                  Home
+                </span>
               </Link>
 
               {/* Blockchain dropdown */}
@@ -248,6 +278,7 @@ export default function MobileNavbar() {
               <div className="mt-6">
                 <div className="flex items-center gap-4">
                   <NotificationDropdown mobile />
+                  <LanguageSelector />
                   <ConnectButton />
                 </div>
               </div>

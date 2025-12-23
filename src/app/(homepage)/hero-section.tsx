@@ -49,6 +49,7 @@ const HeroSection = () => {
 
     return () => clearInterval(interval);
   }, [refetch]);
+
   return (
     <section className="bg-black w-full">
       <div className="relative flex flex-col justify-between min-h-screen w-full overflow-hidden">

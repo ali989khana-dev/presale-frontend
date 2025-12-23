@@ -1,8 +1,14 @@
 'use client';
 
-import { http } from 'viem';
-import { getDefaultConfig } from '@rainbow-me/rainbowkit';
+import { http } from 'wagmi';
+import { connectorsForWallets, getDefaultConfig } from '@rainbow-me/rainbowkit';
 import { darkTheme } from '@rainbow-me/rainbowkit';
+import {
+  metaMaskWallet,
+  trustWallet,
+  walletConnectWallet
+} from '@rainbow-me/rainbowkit/wallets';
+import { getDefaultWallets } from '@rainbow-me/rainbowkit';
 import {
   sepolia,
   bscTestnet,
@@ -19,18 +25,39 @@ const chains = NETWORK_CONFIG.IS_MAINNET
   ? ([mainnet, bsc, polygon] as const)
   : ([sepolia, bscTestnet, polygonAmoy] as const);
 
-// Build transports object
-const transports: Record<number, ReturnType<typeof http>> = {};
-chains.forEach(chain => {
-  transports[chain.id] = http();
-});
+const connectors = connectorsForWallets(
+  [
+    {
+      groupName: 'Recommended',
+      wallets: [metaMaskWallet, walletConnectWallet]
+    },
+    {
+      groupName: 'Others',
+      wallets: [trustWallet]
+    }
+  ],
+  {
+    appName: 'Metanews',
+    projectId: 'ceb92b6223660ee0b7ac098795003c57' as string
+  }
+);
+
+export const { wallets } = getDefaultWallets();
 
 export const config = getDefaultConfig({
   appName: 'Metanews',
-  projectId: 'YOUR_PROJECT_ID', // Get this from https://cloud.walletconnect.com
-  chains: [...chains],
-  transports,
-  ssr: false
+  projectId: 'ceb92b6223660ee0b7ac098795003c57' as string,
+  chains: chains,
+  ssr: true,
+  // Add transports for reliability
+  transports: {
+    [mainnet.id]: http(),
+    [bsc.id]: http(),
+    [polygon.id]: http(),
+    [sepolia.id]: http(),
+    [bscTestnet.id]: http(),
+    [polygonAmoy.id]: http()
+  }
 });
 
 export const rainbowKitTheme = darkTheme({
@@ -178,5 +205,5 @@ export function getContractAddresses(
 }
 
 export const LayerZeroEndpointId = {
-  Ethereum: NETWORK_CONFIG.IS_MAINNET ? 30110 : 40161 // Mainnet or Sepolia
+  Ethereum: NETWORK_CONFIG.IS_MAINNET ? 30101 : 40161 // Mainnet (30101) or Sepolia (40161)
 };

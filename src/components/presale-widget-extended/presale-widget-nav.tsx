@@ -41,7 +41,7 @@ export default function PresaleWidgetNav() {
     { label: 'Staking', href: '/staking', icon: <Coins className="w-4 h-4" /> },
     {
       label: 'ROI Calculator',
-      href: '/roi-calculator',
+      href: '/presale#roi-calculator',
       icon: <Calculator className="w-4 h-4" />
     },
     {
@@ -51,17 +51,17 @@ export default function PresaleWidgetNav() {
     },
     {
       label: 'Leaderboard',
-      href: '/presale#leaderboard',
+      href: '/referral#leaderboard',
       icon: <Trophy className="w-4 h-4" />
     },
     {
       label: '+5% Bonus',
-      href: '/bonus',
+      href: '/presale#bonus',
       icon: <Percent className="w-4 h-4" />
     },
     {
       label: 'Transactions',
-      href: '/transactions',
+      href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/txs',
       icon: <ReceiptText className="w-4 h-4" />
     }
   ];

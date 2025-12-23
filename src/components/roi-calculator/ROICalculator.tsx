@@ -222,7 +222,7 @@ export default function ROICalculator() {
     return ((LaunchPrice / presalePrice - 1) * 100).toFixed(0);
   }
 
-  // Calculate ROI from selected stage to next stage
+  // Calculate ROI from selected stage to next immediate stage
   function calculateNextStageROI(selectedPrice: number, nextPrice: number) {
     if (!selectedPrice || !nextPrice) return '0';
     return ((nextPrice / selectedPrice - 1) * 100).toFixed(0);
@@ -239,6 +239,32 @@ export default function ROICalculator() {
     return (investment * (LaunchPrice / selectedStage.pricePerToken)).toFixed(
       2
     );
+  };
+
+  // Calculate value at launch: investment + ROI
+  const valueAtLaunch = (investment: number | null) => {
+    if (
+      !selectedStage?.pricePerToken ||
+      !LaunchPrice ||
+      !investment ||
+      investment <= 0
+    )
+      return '0.00';
+    const roi = Number(calculateROI(selectedStage.pricePerToken));
+    return (investment * (1 + roi / 100)).toFixed(2);
+  };
+
+  // Calculate profit: value at launch - investment
+  const calculateProfit = (investment: number | null) => {
+    if (
+      !selectedStage?.pricePerToken ||
+      !LaunchPrice ||
+      !investment ||
+      investment <= 0
+    )
+      return '0.00';
+    const value = Number(valueAtLaunch(investment));
+    return (value - investment).toFixed(2);
   };
 
   return (
@@ -297,10 +323,9 @@ export default function ROICalculator() {
                   <p className="text-[14px] md:text-[16px] font-semibold leading-[22px] text-white/70 text-right">
                     Next Stage ROI{' '}
                     <span className="text-[#FF9500]">
-                      +
-                      {nextStagePriceForSelected
+                      {selectedStage?.pricePerToken && nextStagePriceForSelected
                         ? calculateNextStageROI(
-                            selectedStage?.pricePerToken,
+                            selectedStage.pricePerToken,
                             nextStagePriceForSelected
                           )
                         : '0'}
@@ -320,6 +345,16 @@ export default function ROICalculator() {
 
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between text-white/70 text-[13px] md:text-[15px] font-medium">
+                  <span>Value at Launch</span>
+                  <span className="text-white text-[14px] md:text-[16px] font-semibold text-right">
+                    {tokenInputAmount && tokenInputAmount > 0
+                      ? `${tokenInputAmount} ${tab} + ${calculateROI(
+                          selectedStage?.pricePerToken
+                        )}% = ${valueAtLaunch(tokenInputAmount)} ${tab}`
+                      : `0 ${tab}`}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-white/70 text-[13px] md:text-[15px] font-medium">
                   <span>vs Launch Price</span>
                   <span className="text-white text-[14px] md:text-[16px] font-semibold">
                     {LaunchPrice}
@@ -332,7 +367,7 @@ export default function ROICalculator() {
                     style={{
                       MozAppearance: 'textfield'
                     }}
-                    placeholder="X ETH"
+                    placeholder={`X ${tab}`}
                     onChange={e => {
                       const value = e.target.value;
                       if (value === '') {
@@ -349,19 +384,17 @@ export default function ROICalculator() {
                   <span className="text-gray-400 text-[18px] font-semibold">
                     →
                   </span>
-                  <button
-                    type="button"
-                    className="text-white text-[12px] md:text-[14px] font-semibold rounded-[10px] inline-flex items-center justify-center w-full sm:w-[140px] h-[44px] min-w-0"
+                  <div
+                    className="text-white text-[12px] md:text-[14px] font-semibold rounded-[10px] inline-flex items-center justify-center w-full sm:w-[140px] h-[44px] min-w-0 px-3"
                     style={{
-                      padding: '12px 8px',
                       background:
                         'linear-gradient(90deg, #003773 0%, #007BFF 37.02%, #4DA3FF 75.48%)'
                     }}
                   >
-                    <span className="truncate">
-                      + {gainEths(ethAmount)} ETH
+                    <span className="truncate text-center">
+                      Profit = {calculateProfit(tokenInputAmount)} {tab}
                     </span>
-                  </button>
+                  </div>
                 </div>
               </div>
             </div>

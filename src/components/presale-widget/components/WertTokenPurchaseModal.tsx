@@ -28,7 +28,7 @@ export function WertTokenPurchaseModal({
   const queryClient = useQueryClient();
   const options: StaticOptions = {
     partner_id: process.env.NEXT_PUBLIC_WERT_PARTNER_ID || '',
-    origin: 'https://sandbox.wert.io',
+    origin: 'https://widget.wert.io',
     click_id: uuidv4()
   };
 

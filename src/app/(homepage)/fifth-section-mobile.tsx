@@ -19,7 +19,7 @@ const features = [
 
 export default function FifthSectionMobile() {
   return (
-    <section className="bg-[#DEDEDE] pt-[52px] pb-[72px] px-4 md:px-6 lg:px-8 xl:px-[142px]">
+    <section className="bg-[#DEDEDE] pt-[52px] md:pt-[145px] pb-[72px] px-4 md:px-6 lg:px-8 xl:px-[142px]">
       {/* ================= Top Heading + Paragraph ================= */}
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-8 lg:gap-12 xl:gap-16 mb-8 md:mb-10 lg:mb-12">

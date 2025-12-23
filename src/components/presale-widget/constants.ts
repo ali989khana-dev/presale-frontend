@@ -67,7 +67,7 @@ export const CURRENCY_TOKENS_POL: CurrencyToken[] = [
 export const CURRENCY_TOKENS_BSC: CurrencyToken[] = [
   {
     id: 0,
-    name: 'BSC',
+    name: 'BNB',
     icon: '/images/icons/bsc.png'
   },
   {

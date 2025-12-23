@@ -112,7 +112,7 @@ const StakingTable = () => {
                 </div>
 
                 {/* Tx Hashes */}
-                <div className="flex flex-col gap-1 md:block">
+                <div className="flex flex-col gap-1">
                   <span className="text-[11px] text-white/60 md:hidden">
                     Tx Hash
                   </span>

@@ -19,7 +19,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider theme={rainbowKitTheme}>
+        <RainbowKitProvider theme={rainbowKitTheme} modalSize="compact">
           {children}
           <Toaster position="top-right" richColors theme="dark" />
         </RainbowKitProvider>

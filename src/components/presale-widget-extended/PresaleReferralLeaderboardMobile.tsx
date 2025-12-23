@@ -85,7 +85,10 @@ export default function PresaleReferralLeaderboardMobile() {
   return (
     <>
       {/* ---------------- MOBILE CARD (unchanged) ---------------- */}
-      <div className="md:hidden relative flex flex-col w-full max-w-[480px] xl:max-w-[520px] 2xl:max-w-[560px] rounded-[12px] backdrop-blur-md overflow-hidden mt-[63px]">
+      <div
+        className="md:hidden relative flex flex-col w-full max-w-[480px] xl:max-w-[520px] 2xl:max-w-[560px] rounded-[12px] backdrop-blur-md overflow-hidden mt-[63px]"
+        data-presale-anchor="presale"
+      >
         {/* Header */}
         <h3 className="text-[30px] leading-[106%] -tracking-[0.3%] text-center font-bold font-spaceGrotesk">
           Join Presale
@@ -100,7 +103,7 @@ export default function PresaleReferralLeaderboardMobile() {
               onClick={() => scrollByAmount('up')}
               disabled={!canScrollUp}
               aria-label="Scroll up"
-              className="w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%] hover:bg-[#252D43F0]/90 disabled:cursor-not-allowed disabled:bg-[#252D43F0] disabled:border-white/50"
+              className="w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/87 hover:bg-[#252D43F0]/90 disabled:cursor-not-allowed disabled:bg-[#252D43F0] disabled:border-white/50"
             >
               <ChevronUp className="w-4 h-4 text-white" strokeWidth={2.5} />
             </button>
@@ -109,7 +112,7 @@ export default function PresaleReferralLeaderboardMobile() {
               onClick={() => scrollByAmount('down')}
               disabled={!canScrollDown}
               aria-label="Scroll down"
-              className="w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%] hover:bg-[#252D43F0]/90 disabled:cursor-not-allowed disabled:bg-[#252D43F0] disabled:border-white/50"
+              className="w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/87 hover:bg-[#252D43F0]/90 disabled:cursor-not-allowed disabled:bg-[#252D43F0] disabled:border-white/50"
             >
               <ChevronDown className="w-4 h-4 text-white" strokeWidth={2.5} />
             </button>
@@ -118,7 +121,7 @@ export default function PresaleReferralLeaderboardMobile() {
 
         {/* Table header */}
         <div className="px-4 xl:px-5">
-          <div className="grid grid-cols-5 items-center text-[14px] font-light uppercase leading-[24px] text-white font-spaceGrotesk px-3 py-2 rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/[87%]">
+          <div className="grid grid-cols-5 items-center text-[14px] font-light uppercase leading-[24px] text-white font-spaceGrotesk px-3 py-2 rounded-[8px] bg-[#252D43F0] border-[0.5px] border-white/87">
             <div>Rank</div>
             <div>Wallet</div>
             <div className="text-center">Users</div>
@@ -145,10 +148,10 @@ export default function PresaleReferralLeaderboardMobile() {
                 {item.usersReferred}
               </div>
               <div className="text-center font-medium text-white/80">
-                {item.totalBought}
+                {item.totalBought.toFixed(2)}
               </div>
               <div className="text-right font-semibold text-[#F0C610]">
-                ${item.totalEarned}
+                ${item.totalEarned.toFixed(2)}
               </div>
             </div>
           ))}
@@ -171,14 +174,14 @@ export default function PresaleReferralLeaderboardMobile() {
             </div>
             <div className="flex items-center justify-between text-[20px] font-semibold text-white">
               <span className="truncate max-w-[180px]">{userWallet}</span>
-              <span className="text-[#FF9500]">${userEarned}</span>
+              <span className="text-[#FF9500]">${userEarned.toFixed(2)}</span>
             </div>
           </div>
         </div>
       </div>
 
-            {/* ---------------- DESKTOP / TABLET VIEW ---------------- */}
-      <div className="hidden md:block w-full">
+      {/* ---------------- DESKTOP / TABLET VIEW ---------------- */}
+      <div className="hidden md:block w-full" data-presale-anchor="presale">
         {/* outer width: provider + cards */}
         <div className="mx-auto max-w-[1300px] px-6 md:px-8 lg:px-10 -pb-2">
           {/* Heading + subtitle */}

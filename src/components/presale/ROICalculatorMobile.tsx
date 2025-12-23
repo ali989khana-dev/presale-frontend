@@ -42,17 +42,17 @@ function StagePanel({
   nextStageRoiPct,
   launchPrice,
   currentStageRoiPct,
-  amount,
-  onAmountChange,
-  tokenLabel
+  tokenLabel,
+  valueAtLaunch,
+  profit
 }: {
   stageId: number;
   nextStageRoiPct: string | number;
   launchPrice: number;
   currentStageRoiPct: number;
-  amount: number | null;
-  onAmountChange: (v: number | null) => void;
   tokenLabel: string;
+  valueAtLaunch: string;
+  profit: string;
 }) {
   return (
     <div
@@ -72,19 +72,24 @@ function StagePanel({
         </p>
         <p className="text-[15px] font-extralight text-white/70">
           Next Stage ROI{' '}
-          <span className="text-[#FF9500]">+{nextStageRoiPct}%</span>
+          <span className="text-[#FF9500]">{nextStageRoiPct}%</span>
         </p>
       </div>
 
       <div className="scale-[1.2] origin-top px-2 w-full max-w-[380px] mx-auto">
-        <ChartRadialStacked
-          currentStageROI={Number(currentStageRoiPct)}
-          launchPrice={Number(launchPrice)}
-        />
+        <ChartRadialStacked currentStageROI={Number(currentStageRoiPct)} />
       </div>
 
-      <div className="flex flex-col gap-0 w-full max-w-[285px] mx-auto mt-6">
-        <div className="mx-auto w-[210px] flex items-center justify-between mt-0 mb-1">
+      <div className="flex flex-col gap-2 w-full max-w-[285px] mx-auto mt-6">
+        <div className="mx-auto w-full flex items-center justify-between mt-0 mb-1">
+          <span className="font-spaceGrotesk font-medium text-[15px] leading-[160%] text-white/70">
+            Value at Launch
+          </span>
+          <span className="font-spaceGrotesk font-medium text-[13px] text-right text-white">
+            {valueAtLaunch}
+          </span>
+        </div>
+        <div className="mx-auto w-full flex items-center justify-between mt-0 mb-1">
           <span className="font-spaceGrotesk font-medium text-[15px] leading-[160%] text-white/70">
             vs Launch Price
           </span>
@@ -93,40 +98,25 @@ function StagePanel({
           </span>
         </div>
 
-        <div className="mt-0 mx-auto w-[220px] h-[84px] flex items-start justify-between gap-[8px]">
-          <input
+        <div className="mt-2 mx-auto w-full flex items-start justify-between gap-[8px]">
+          <div
             className="focus-visible:outline-none 
               [&::-webkit-inner-spin-button]:appearance-none
               [&::-webkit-outer-spin-button]:appearance-none
               font-spaceGrotesk font-normal text-[18px] leading-[20px] tracking-[-0.08px]
               text-white text-center rounded-[8px] placeholder-white/60 mt-4"
             style={{
-              width: '60px',
-              height: '43px',
               padding: '10px 16px',
               background: `
                 linear-gradient(90.22deg, rgba(0,0,0,0) 7.07%, rgba(43,63,109,0.36) 99.9%),
                 linear-gradient(0deg, rgba(255,255,255,0.09), rgba(255,255,255,0.09))
-              `,
-              WebkitAppearance: 'none',
-              MozAppearance: 'textfield'
+              `
             }}
-            type="number"
-            placeholder="1"
-            onChange={e => {
-              const v = e.target.value;
-              if (v === '') onAmountChange(null);
-              else {
-                const n = Number(v);
-                onAmountChange(isNaN(n) ? null : n);
-              }
-            }}
-            value={amount ?? ''}
-          />
-
-          <button
-            type="button"
-            className="mt-4 font-spaceGrotesk font-normal text-[18px] leading-[20px] tracking-[-0.08px] text-white inline-flex items-center justify-center rounded-[8px]"
+          >
+            Profit
+          </div>
+          <div
+            className="mt-4 font-spaceGrotesk font-normal text-[16px] leading-[20px] tracking-[-0.08px] text-white inline-flex items-center justify-center rounded-[8px]"
             style={{
               width: '150px',
               height: '43px',
@@ -134,8 +124,8 @@ function StagePanel({
               background: '#FF9500'
             }}
           >
-            + {(amount ?? 0).toFixed(2)} {tokenLabel}
-          </button>
+            {profit} {tokenLabel === 'BSC' ? 'BNB' : tokenLabel}
+          </div>
         </div>
       </div>
     </div>
@@ -189,10 +179,36 @@ export default function ROICalculatorMobile() {
     [stages, selectedIndex]
   );
 
-  const nextStageForSelected =
-    selectedIndex >= 0 && selectedIndex + 1 < stages.length
-      ? stages[selectedIndex + 1]
-      : null;
+  const stageLabelIndices = useMemo(() => {
+    if (!stages.length) return [];
+
+    if (stages.length <= 5) {
+      return stages.map((_: unknown, idx: number) => idx);
+    }
+
+    const indices = new Set<number>();
+    const lastIdx = stages.length - 1;
+
+    stages.forEach((stage: any, idx: number) => {
+      const stageNumber = (stage?.stageId ?? idx) + 1;
+      if (stageNumber === 1 || stageNumber % 10 === 0) {
+        indices.add(idx);
+      }
+    });
+
+    indices.add(0);
+    indices.add(lastIdx);
+
+    return Array.from(indices).sort((a, b) => a - b);
+  }, [stages]);
+
+  // Find next stage by stageId (not array index) to ensure correct stage order
+  const nextStageForSelected = selectedStage
+    ? stages.find(
+        (stage: any) =>
+          stage.stageId === (selectedStage.stageId ?? selectedIndex) + 1
+      ) || null
+    : null;
 
   const nextStagePriceForSelected = nextStageForSelected?.pricePerToken;
   const LaunchPrice = stages?.[stages.length - 1]?.pricePerToken || 0;
@@ -202,25 +218,42 @@ export default function ROICalculatorMobile() {
     return ((LaunchPrice / presalePrice - 1) * 100).toFixed(0);
   }
 
+  // Calculate ROI from selected stage to next immediate stage
   function calculateNextStageROI(selectedPrice: number, nextPrice: number) {
     if (!selectedPrice || !nextPrice) return '0';
-    return ((nextPrice / selectedPrice - 1) * 100).toFixed(0);
+    return ((LaunchPrice / nextPrice - 1) * 100).toFixed(0);
   }
+
+  // Calculate value at launch: investment + ROI
+  const valueAtLaunch = (investment: number | null, tokenLabel: string) => {
+    if (
+      !selectedStage?.pricePerToken ||
+      !LaunchPrice ||
+      !investment ||
+      investment <= 0
+    )
+      return '0.00';
+    const roi = Number(calculateROI(selectedStage.pricePerToken));
+    return (investment * (1 + roi / 100)).toFixed(2);
+  };
+
+  // Calculate profit: value at launch - investment
+  const calculateProfit = (investment: number | null, tokenLabel: string) => {
+    if (
+      !selectedStage?.pricePerToken ||
+      !LaunchPrice ||
+      !investment ||
+      investment <= 0
+    )
+      return '0.00';
+    const value = Number(valueAtLaunch(investment, tokenLabel));
+    return (value - investment).toFixed(2);
+  };
 
   // mobile
   const [tab, setTab] = useState<Chain>('ETH');
   const [payAmount, setPayAmount] = useState<number | null>(1.0);
   const [tokenAmount, setTokenAmount] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (tab === 'ETH' && chainId !== NETWORK_CONFIG.CHAIN_IDS.ETHEREUM) {
-      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.ETHEREUM });
-    } else if (tab === 'POL' && chainId !== NETWORK_CONFIG.CHAIN_IDS.POLYGON) {
-      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.POLYGON });
-    } else if (tab === 'BSC' && chainId !== NETWORK_CONFIG.CHAIN_IDS.BSC) {
-      switchChain({ chainId: NETWORK_CONFIG.CHAIN_IDS.BSC });
-    }
-  }, [tab, chainId, switchChain]);
 
   const calculateTokenAmountMobile = async (inputAmount: number) => {
     if (!inputAmount || !selectedStage?.pricePerToken) return 0;
@@ -404,7 +437,7 @@ export default function ROICalculatorMobile() {
   return (
     <>
       {/* ========== MOBILE (and small tablets) ========== */}
-      <section className="block lg:hidden font-spaceGrotesk overflow-hidden">
+      <section id="roi-calculator" className="block lg:hidden font-spaceGrotesk overflow-hidden">
         <div className="relative z-10 mx-auto flex w-full max-w-[1300px] flex-col items-center px-4 py-10">
           <header className="mb-6 w-full text-center">
             <h1 className="mx-auto mb-4 max-w-[900px] font-spaceGrotesk font-bold leading-[1.05] tracking-[-0.02em] text-white text-[clamp(28px,7vw,40px)] sm:text-[clamp(34px,6vw,48px)]">
@@ -439,13 +472,17 @@ export default function ROICalculatorMobile() {
               />
 
               {/* Labels BELOW the track */}
-              {stages.length > 0 && (
+              {stageLabelIndices.length > 0 && (
                 <div className="mt-3 flex w-full items-center justify-between gap-2 text-[13px] text-white/70">
-                  {stages.map((stage: any) => (
-                    <span key={stage.stageId} className="whitespace-nowrap">
-                      Stage {stage.stageId + 1}
-                    </span>
-                  ))}
+                  {stageLabelIndices.map((idx: number) => {
+                    const stage = stages[idx];
+                    const key = stage?.stageId ?? idx;
+                    return (
+                      <span key={key} className="whitespace-nowrap">
+                        Stage {(stage?.stageId ?? idx) + 1}
+                      </span>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -455,9 +492,9 @@ export default function ROICalculatorMobile() {
             <StagePanel
               stageId={displayStageId}
               nextStageRoiPct={
-                nextStagePriceForSelected
+                selectedStage?.pricePerToken && nextStagePriceForSelected
                   ? calculateNextStageROI(
-                      selectedStage?.pricePerToken,
+                      selectedStage.pricePerToken,
                       nextStagePriceForSelected
                     )
                   : '0'
@@ -466,16 +503,22 @@ export default function ROICalculatorMobile() {
               currentStageRoiPct={Number(
                 calculateROI(selectedStage?.pricePerToken)
               )}
-              amount={payAmount}
-              onAmountChange={setPayAmount}
               tokenLabel={tab}
+              valueAtLaunch={
+                payAmount && payAmount > 0
+                  ? `${valueAtLaunch(payAmount, tab === 'BSC' ? 'BNB' : tab)} ${
+                      tab === 'BSC' ? 'BNB' : tab
+                    }`
+                  : `0 ${tab}`
+              }
+              profit={calculateProfit(payAmount, tab)}
             />
           </div>
         </div>
       </section>
 
       {/* ========== DESKTOP/TABLET (>= lg) ========== */}
-      <section className="hidden lg:block font-spaceGrotesk overflow-hidden">
+      <section id="roi-calculator" className="hidden lg:block font-spaceGrotesk overflow-hidden">
         <div className="relative z-10 mx-auto flex w-full max-w-[1160px] flex-col items-center px-4 py-16 md:py-[80px]">
           <header className="mb-10 md:mb-16 w-full text-center">
             <h1 className="mx-auto mb-4 max-w-[900px] font-spaceGrotesk font-bold leading-none tracking-[-0.02em] text-white text-[clamp(30px,4.8vw,56px)]">
@@ -508,13 +551,17 @@ export default function ROICalculatorMobile() {
                 }}
                 className="cursor-pointer"
               />
-              {stages.length > 0 && (
+              {stageLabelIndices.length > 0 && (
                 <div className="mt-3 flex w-full items-center justify-between gap-2 text-[13px] text-white/70">
-                  {stages.map((stage: any) => (
-                    <span key={stage.stageId} className="whitespace-nowrap">
-                      Stage {stage.stageId + 1}
-                    </span>
-                  ))}
+                  {stageLabelIndices.map((idx: number) => {
+                    const stage = stages[idx];
+                    const key = stage?.stageId ?? idx;
+                    return (
+                      <span key={key} className="whitespace-nowrap">
+                        Stage {(stage?.stageId ?? idx) + 1}
+                      </span>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -526,9 +573,9 @@ export default function ROICalculatorMobile() {
               <StagePanel
                 stageId={displayStageId}
                 nextStageRoiPct={
-                  nextStagePriceForSelected
+                  selectedStage?.pricePerToken && nextStagePriceForSelected
                     ? calculateNextStageROI(
-                        selectedStage?.pricePerToken,
+                        selectedStage.pricePerToken,
                         nextStagePriceForSelected
                       )
                     : '0'
@@ -537,9 +584,19 @@ export default function ROICalculatorMobile() {
                 currentStageRoiPct={Number(
                   calculateROI(selectedStage?.pricePerToken)
                 )}
-                amount={desktopLeftAmount}
-                onAmountChange={setDesktopLeftAmount}
                 tokenLabel={desktopTab}
+                valueAtLaunch={
+                  tokenInputAmount && tokenInputAmount > 0
+                    ? `${valueAtLaunch(
+                        tokenInputAmount,
+                        desktopTab === 'BSC' ? 'BNB' : desktopTab
+                      )} ${desktopTab === 'BSC' ? 'BNB' : desktopTab}`
+                    : `0 ${desktopTab}`
+                }
+                profit={calculateProfit(
+                  tokenInputAmount,
+                  desktopTab === 'BSC' ? 'BNB' : desktopTab
+                )}
               />
             </div>
 
@@ -572,7 +629,9 @@ export default function ROICalculatorMobile() {
                         width={16}
                         height={16}
                       />
-                      <span className="align-middle">{t}</span>
+                      <span className="align-middle">
+                        {t === 'BSC' ? 'BNB' : t}
+                      </span>
                     </button>
                   );
                 })}

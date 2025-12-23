@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { authService, LoginCredentials, AuthUser } from '@/lib/auth';
 
 export const useAuth = () => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     // Check authentication status on mount
@@ -59,8 +61,8 @@ export const useAuth = () => {
     authService.logout();
     setUser(null);
     setIsAuthenticated(false);
-    // Redirect to login page
-    window.location.href = '/login';
+    // Redirect to login page without page reload
+    router.replace('/login');
   };
 
   return {

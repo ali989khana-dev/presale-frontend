@@ -1,13 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogOverlay } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import GradientButton from './gradient-button';
 import Image from 'next/image';
 import { toast } from 'sonner';
 import { useStakeTokens } from '@/hooks/useStakeToken';
-import { useAccount, useSwitchChain } from 'wagmi';
+import { useAccount, useSwitchChain, useChainId } from 'wagmi';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { wrapButtonWithStaging } from '@/utils/staging';
 import { IStakingStats } from '@/hooks/useStakingStats';
@@ -16,6 +16,7 @@ import { useConnectModal } from '@rainbow-me/rainbowkit';
 import { trackWalletConnection, trackStakeButtonClick } from '@/lib/analytics';
 import { NETWORKS } from './presale-widget/constants';
 import { Loader2 } from 'lucide-react';
+import { parseUnits } from 'viem';
 
 interface StakingModalProps {
   isOpen: boolean;
@@ -30,6 +31,47 @@ type ModalState =
   | 'insufficient-balance'
   | 'error';
 
+const TOKEN_DECIMALS = 18;
+
+const normalizeNumberString = (value: string | number | undefined | null) => {
+  if (value === undefined || value === null) return '0';
+  const normalized = String(value).replace(/,/g, '').trim();
+  return normalized === '' ? '0' : normalized;
+};
+
+const truncateDecimals = (
+  value: string | number | undefined | null,
+  decimals: number
+) => {
+  const normalized = normalizeNumberString(value);
+  if (!normalized.includes('.')) return normalized;
+  if (decimals <= 0) return normalized.split('.')[0];
+  const [intPart, decimalPart = ''] = normalized.split('.');
+  const truncated = decimalPart.slice(0, decimals);
+  return truncated.length ? `${intPart}.${truncated}` : intPart;
+};
+
+const formatAmountDown = (
+  value: string | number | undefined | null,
+  decimals = 2
+) => {
+  const truncated = truncateDecimals(value, decimals);
+  if (!truncated.includes('.')) {
+    return decimals > 0 ? `${truncated}.${'0'.repeat(decimals)}` : truncated;
+  }
+  const [intPart, decimalPart = ''] = truncated.split('.');
+  return `${intPart}.${decimalPart.padEnd(decimals, '0')}`;
+};
+
+const toTokenUnits = (value: string | number | undefined | null) => {
+  const normalized = normalizeNumberString(value);
+  try {
+    return parseUnits(normalized, TOKEN_DECIMALS);
+  } catch {
+    return BigInt(0);
+  }
+};
+
 export function StakingModal({
   isOpen,
   onClose,
@@ -37,28 +79,70 @@ export function StakingModal({
 }: StakingModalProps) {
   const [durationMonths, setDurationMonths] = useState<3 | 6>(3);
   const [modalState, setModalState] = useState<ModalState>('initial');
-  const [stakeAmount, setStakeAmount] = useState('10.00');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [stakeAmount, setStakeAmount] = useState('0');
   const [selectedNetwork, setSelectedNetwork] = useState(NETWORKS[0]); // Default to ETH
   const { isConnected } = useAccount();
   const { stake } = useStakeTokens();
   const { openConnectModal } = useConnectModal();
   const { switchChain } = useSwitchChain();
+  const chainId = useChainId();
+
+  // Sync widget network with connected chain on mount/refresh
+  const hasInitializedNetwork = useRef(false);
+  
+  useEffect(() => {
+    // Sync widget network with connected chain when chainId is available
+    if (chainId) {
+      const matchingNetwork = NETWORKS.find(network => network.chainId === chainId);
+      if (matchingNetwork && matchingNetwork.id !== selectedNetwork.id) {
+        // On initial mount/refresh or when chain changed externally: sync widget to chain
+        setSelectedNetwork(matchingNetwork);
+        if (!hasInitializedNetwork.current) {
+          hasInitializedNetwork.current = true;
+        }
+      } else if (matchingNetwork) {
+        // Widget already matches, just mark as initialized
+        if (!hasInitializedNetwork.current) {
+          hasInitializedNetwork.current = true;
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chainId]); // Only depend on chainId to sync when chain changes, not when selectedNetwork changes manually
+
+  const sanitizedStakeAmount = normalizeNumberString(stakeAmount);
+  const remainingStakeable = normalizeNumberString(
+    stakingStats?.remainingStakeable
+  );
+  const availableDisplay = useMemo(
+    () => formatAmountDown(remainingStakeable),
+    [remainingStakeable]
+  );
+  const maxStakeableValue = useMemo(
+    () => truncateDecimals(remainingStakeable, 6),
+    [remainingStakeable]
+  );
 
   const handleStake = async () => {
     setModalState('loading');
 
     if (isConnected) {
       try {
-        if (Number(stakeAmount) > Number(stakingStats?.remainingStakeable)) {
+        const stakeAmountWei = toTokenUnits(sanitizedStakeAmount);
+        const remainingStakeableWei = toTokenUnits(remainingStakeable);
+
+        if (stakeAmountWei > remainingStakeableWei) {
           setModalState('insufficient-balance');
+          toast.error('Insufficient balance. Please adjust the amount.');
           return;
         }
 
         // Track stake button click
-        trackStakeButtonClick(Number(stakeAmount), durationMonths);
+        trackStakeButtonClick(Number(sanitizedStakeAmount), durationMonths);
 
         const result = await stake({
-          amount: Number(stakeAmount),
+          amount: sanitizedStakeAmount,
           durationMonths: durationMonths
         });
 
@@ -67,22 +151,33 @@ export function StakingModal({
         } else {
           setModalState('error');
         }
-      } catch (error) {
-        console.error(error);
+      } catch (error:any) {
+        console.log(error);
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        if (errorMessage.includes('(gas * gas fee + value)')) {
+          setErrorMessage('Insufficient gas fee');
+        }else if (errorMessage.includes('Amount must be greater than 0')) {
+          setErrorMessage('Amount must be greater than 0');
+        }else if(errorMessage.includes('ContractFunctionExecutionError: User rejected the request.')) {
+          setErrorMessage('User rejected the request.');
+        }
+        else {
+          setErrorMessage(error.message);
+        }
         setModalState('error');
       }
     } else {
       trackWalletConnection('rainbow_kit');
       openConnectModal?.();
       setModalState('initial');
-      setStakeAmount('10.00');
+      setStakeAmount('0');
       onClose();
     }
   };
 
   const handleClose = () => {
     setModalState('initial');
-    setStakeAmount('10.00');
+    setStakeAmount('0');
     onClose();
   };
 
@@ -95,20 +190,34 @@ export function StakingModal({
   };
 
   const handleMaxClick = () => {
-    setStakeAmount(Number(stakingStats?.remainingStakeable).toFixed(2));
+    setStakeAmount(maxStakeableValue);
   };
 
   // Clean APY: remove everything except digits and decimal point
-  const apy = parseFloat(
+  const estimatedAPY = parseFloat(
     String(stakingStats?.estimatedAPY).replace(/[^\d.-]/g, '')
   );
 
+  // Use dummy APY if data is not available
+  // 3 months = 600%, 6 months = 900%
+  const dummyAPY = parseFloat(sanitizedStakeAmount) > 0 ? durationMonths === 3 ? 600 : 900 : 0;
+  const apy = isNaN(estimatedAPY) || estimatedAPY === 0 ? dummyAPY : estimatedAPY;
+
   // Clean stake amount
-  const amount = parseFloat(stakeAmount) || 0;
+  const amount = parseFloat(sanitizedStakeAmount) || 0;
+  
+  // Use dummy amount (100 MET) for calculation when amount is 0 or data is empty
+  const isDataEmpty = isNaN(estimatedAPY) || estimatedAPY === 0;
+  const amountForCalculation = amount === 0 && isDataEmpty ? 0 : amount;
+
+  // Calculate monthly rate based on duration
+  // 3 months: 600% / 3 = 200% per month
+  // 6 months: 900% / 6 = 150% per month
+  const monthlyRate = apy / durationMonths;
 
   // Calculate rewards
-  const yearlyRewards = amount * (apy / 100);
-  const monthlyRewards = yearlyRewards / 12;
+  const monthlyRewards = amountForCalculation * (monthlyRate / 100);
+  const yearlyRewards = monthlyRewards * 12;
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
@@ -184,7 +293,7 @@ export function StakingModal({
                       Available to Stake
                     </span>
                     <span className="text-orange-400 font-medium text-sm sm:text-base lg:text-lg font-sans">
-                      {Number(stakingStats?.remainingStakeable).toFixed(2)} MET
+                      {availableDisplay} MET
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
@@ -421,7 +530,7 @@ export function StakingModal({
 
                 <div className="space-y-2">
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-white font-sans">
-                    Something went wrong
+                    {errorMessage}
                   </h2>
                   <p className="text-white text-sm sm:text-base lg:text-lg font-sans">
                     Please try again

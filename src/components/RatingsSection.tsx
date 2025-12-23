@@ -18,40 +18,6 @@ const RatingsSection = () => {
           />
         </div>
 
-        {/* Previous avatar code - commented out */}
-        {/* <div className="flex -space-x-2 justify-center">
-          {Array.from({ length: 5 }, (_, index) => {
-            const backgroundColors = [
-              'bg-white', // White for first avatar
-              'bg-blue-200', // Light blue for second avatar
-              'bg-orange-200', // Light orange for third avatar
-              'bg-yellow-100', // Light yellow for fourth avatar
-              'bg-pink-200', // Light pink for fifth avatar
-            ];
-            
-            return (
-              <div key={index} className={`w-12 h-12 rounded-full border-2 border-white overflow-hidden ${backgroundColors[index]} shadow-md flex items-center justify-center`}>
-                <Image
-                  src="/images/ratings/rating-logo.svg"
-                  alt="User"
-                  width={32}
-                  height={32}
-                  className="object-cover"
-                  onError={(e) => {
-                    // Fallback to initials if image fails to load
-                    e.currentTarget.style.display = 'none';
-                    e.currentTarget.nextElementSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="hidden w-full h-full items-center justify-center text-gray-500 text-xs font-medium">
-                  U{index + 1}
-                </div>
-              </div>
-            );
-          })}
-        </div> */}
-
-        {/* Rating Display */}
         <div className="flex items-center gap-3">
           <span className="font-spaceGrotesk text-[20px] font-semibold text-[#111111]">
             4.87/5

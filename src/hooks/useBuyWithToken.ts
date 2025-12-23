@@ -1,5 +1,5 @@
 import { useWalletClient, usePublicClient, useChainId } from 'wagmi';
-import { parseUnits } from 'viem';
+import { parseUnits, formatUnits } from 'viem';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getContractAddresses } from '@/lib/web3Config';
 import MockERC20JSON from '@/abis/MetERC20.json';
@@ -11,14 +11,15 @@ import {
   fetchCurrentStageInfo,
   fetchWalletAddressByReferralCode
 } from '@/lib/api';
+import { handleApiError } from '@/utils/rpcErrorHandler';
 
 const PaymentReceiverABI = PaymentReceiverJSON.abi;
 const MockERC20ABI = MockERC20JSON.abi;
 
 const zeroAddress = '0x0000000000000000000000000000000000000000';
 
-const USDT_DECIMALS = 6; // USDT uses 6 decimals
-const USDC_DECIMALS = 6; // USDC uses 6 decimals
+const USDT_DEFAULT_DECIMALS = 6;
+const USDC_DEFAULT_DECIMALS = 6;
 
 interface UseBuyWithTokenProps {
   tokenType: 'usdt' | 'usdc';
@@ -43,6 +44,8 @@ export function useBuyWithToken({
       ? networkContracts?.USDTAddress
       : networkContracts?.USDCAddress;
 
+  const tokenSymbol = tokenType.toUpperCase();
+
   return useMutation({
     mutationFn: async ({ amount }: { amount: string }) => {
       if (!amount || isNaN(Number(amount)) || Number(amount) <= 0) {
@@ -65,7 +68,7 @@ export function useBuyWithToken({
 
       if (!tokenAddress || tokenAddress === zeroAddress) {
         throw new Error(
-          `${tokenType.toUpperCase()} contract not deployed on this network (Chain ID: ${chainId})`
+          `${tokenSymbol} contract not deployed on this network (Chain ID: ${chainId})`
         );
       }
 
@@ -83,11 +86,50 @@ export function useBuyWithToken({
         throw new Error('Failed to get wallet account');
       }
 
-      const decimals = tokenType === 'usdt' ? USDT_DECIMALS : USDC_DECIMALS;
+      // Default to known decimals but allow overriding from chain
+      let decimals =
+        tokenType === 'usdt' ? USDT_DEFAULT_DECIMALS : USDC_DEFAULT_DECIMALS;
+
+      try {
+        const onChainDecimals = await publicClient.readContract({
+          address: tokenAddress as `0x${string}`,
+          abi: MockERC20ABI,
+          functionName: 'decimals'
+        });
+
+        const normalizedDecimals =
+          typeof onChainDecimals === 'number'
+            ? onChainDecimals
+            : Number(onChainDecimals);
+
+        if (!Number.isNaN(normalizedDecimals) && normalizedDecimals > 0) {
+          decimals = normalizedDecimals;
+        }
+      } catch (decimalsError) {
+        console.warn(
+          `Failed to read on-chain decimals for ${tokenSymbol}, falling back to defaults.`,
+          decimalsError
+        );
+      }
 
       try {
         // Parse amount with proper decimals
         const parsedAmount = parseUnits(amount, decimals);
+
+        // Check if user has enough token balance
+        const userBalance = (await publicClient.readContract({
+          address: tokenAddress as `0x${string}`,
+          abi: MockERC20ABI,
+          functionName: 'balanceOf',
+          args: [account]
+        })) as bigint;
+
+        if (userBalance < parsedAmount) {
+          const balanceFormatted = formatUnits(userBalance, decimals);
+          throw new Error(
+            `Insufficient ${tokenSymbol} balance. Required: ${amount} ${tokenSymbol}, Available: ${balanceFormatted} ${tokenSymbol}`
+          );
+        }
 
         // Get referrer from URL
         const params = new URLSearchParams(window.location.search);
@@ -109,23 +151,38 @@ export function useBuyWithToken({
           referrer = zeroAddress;
         }
 
-        // Step 1: Token Approval
-        toast.info('Waiting for token approval...');
-        const approveHash = await walletClient.writeContract({
+        // Step 1: Check existing allowance and approve if needed
+        const currentAllowance = (await publicClient.readContract({
           address: tokenAddress as `0x${string}`,
           abi: MockERC20ABI,
-          functionName: 'approve',
-          args: [paymentReceiverAddress, parsedAmount],
-          account
-        });
+          functionName: 'allowance',
+          args: [account, paymentReceiverAddress]
+        })) as bigint;
 
-        const approvalReceipt = await publicClient.waitForTransactionReceipt({
-          hash: approveHash
-        });
-        if (!approvalReceipt.status) {
-          throw new Error('Token approval failed');
+        let approveHash: `0x${string}` | undefined;
+
+        // Only request approval if current allowance is less than required amount
+        if (currentAllowance < parsedAmount) {
+          toast.info(`Waiting for ${tokenSymbol} approval...`);
+          approveHash = await walletClient.writeContract({
+            address: tokenAddress as `0x${string}`,
+            abi: MockERC20ABI,
+            functionName: 'approve',
+            args: [paymentReceiverAddress, parsedAmount],
+            account
+          });
+
+          const approvalReceipt = await publicClient.waitForTransactionReceipt({
+            hash: approveHash
+          });
+          if (!approvalReceipt.status) {
+            throw new Error(`${tokenSymbol} approval failed`);
+          }
+          toast.success(`${tokenSymbol} approval confirmed!`);
+        } else {
+          // Sufficient allowance already exists, skip approval
+          console.log(`${tokenSymbol} approval already sufficient: ${currentAllowance.toString()} >= ${parsedAmount.toString()}`);
         }
-        toast.success('Token approval confirmed!');
 
         // Step 2: Get current stage info from backend API
         const stageInfo = await fetchCurrentStageInfo();
@@ -179,12 +236,27 @@ export function useBuyWithToken({
             simulateError.cause?.reason ||
             simulateError.message.split('execution reverted: ')[1] ||
             'Unknown error';
+          
+          // Check if error is about insufficient balance
+          if (revertReason?.includes('transfer amount exceeds balance') || revertReason?.includes('BEP20')) {
+            const userBalance = (await publicClient.readContract({
+              address: tokenAddress as `0x${string}`,
+              abi: MockERC20ABI,
+              functionName: 'balanceOf',
+              args: [account]
+            })) as bigint;
+            const balanceFormatted = formatUnits(userBalance, decimals);
+            throw new Error(
+              `Insufficient ${tokenSymbol} balance. Required: ${amount} ${tokenSymbol}, Available: ${balanceFormatted} ${tokenSymbol}`
+            );
+          }
+          
           toast.error(`Transaction would fail: ${revertReason}`);
           throw new Error(`Transaction would fail: ${revertReason}`);
         }
 
         // Step 6: Purchase with token using stage info from backend
-        toast.info('Processing your purchase...');
+        toast.info(`Processing your ${tokenSymbol} purchase...`);
         const buyHash = await walletClient.writeContract({
           address: paymentReceiverAddress as `0x${string}`,
           abi: PaymentReceiverABI,
@@ -205,6 +277,7 @@ export function useBuyWithToken({
         const purchaseReceipt = await publicClient.waitForTransactionReceipt({
           hash: buyHash
         });
+
         if (!purchaseReceipt.status) {
           throw new Error('Purchase transaction failed');
         }
@@ -217,7 +290,7 @@ export function useBuyWithToken({
         });
 
         const result = {
-          approveTx: approveHash,
+          approveTx: approveHash || null,
           buyTx: buyHash,
           receipt: purchaseReceipt
         };
@@ -256,7 +329,10 @@ export function useBuyWithToken({
     },
     onError: (error: Error) => {
       console.error('Purchase error:', error);
-      toast.error(error.message || 'Transaction failed');
+      // Handle RPC errors with meaningful messages
+      if (!handleApiError(error, true)) {
+        toast.error(error.message || 'Transaction failed');
+      }
     },
     onSuccess: () => {
       // Additional success handling if needed

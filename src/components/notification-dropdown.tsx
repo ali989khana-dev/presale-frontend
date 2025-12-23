@@ -23,18 +23,34 @@ export function NotificationDropdown({ mobile }: { mobile?: boolean }) {
     referralReward: number;
   } | null>(null);
 
-  // Fetch referral rewards for notifications
-  const { data: referralRewards } = useQuery({
-    queryKey: ['referralRewards', walletAddress],
+  // Fetch wallet customer details to get referral code
+  const { data: walletCustomerDetails } = useQuery({
+    queryKey: ['walletCustomerDetails', walletAddress],
     queryFn: async () => {
       if (!walletAddress) return null;
 
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/wallet/referral-reward/${walletAddress}`
+        `${process.env.NEXT_PUBLIC_API_URL}/api/wallet-customers/details/${walletAddress}`
       );
       return response.data;
     },
     enabled: !!walletAddress
+  });
+
+  const referralCode = walletCustomerDetails?.data?.wallet?.referralCode;
+
+  // Fetch referral rewards for notifications using referral code
+  const { data: referralRewards } = useQuery({
+    queryKey: ['referralRewards', referralCode],
+    queryFn: async () => {
+      if (!referralCode) return null;
+
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/wallet/referral-reward/${referralCode}`
+      );
+      return response.data;
+    },
+    enabled: !!referralCode
   });
 
   // Generate notifications from rewards

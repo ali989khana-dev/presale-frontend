@@ -18,8 +18,9 @@ import PresaleWidgetMobile from '@/components/presale-widget/PresaleWidgetMobile
 import { TESTIMONIALS_MOBILE } from '@/constants/testimonials';
 
 // Desktop widget (optional swap on md+)
-import PresaleWidget from '@/components/presale-widget/PresaleWidget';
+// import PresaleWidget from '@/components/presale-widget/PresaleWidget';
 import VerifiedRatingsBar from '@/components/VerifiedRatingsBar';
+
 const platformsList = [
   { name: 'CoinDesk', icon: '/images/platforms/coindesk.png' },
   { name: 'UToday', icon: '/images/platforms/utoday.png' },
@@ -54,7 +55,7 @@ const HeroSectionMobile = () => {
     } catch (err: any) {
       const message =
         err?.response?.data?.message || 'Failed to record participation.';
-        console.log(message);
+      console.log(message);
     } finally {
       setIsIncrementing(false);
     }
@@ -299,8 +300,46 @@ const HeroSectionMobile = () => {
                   </div>
                 </div>
 
-                <SecurityVerifiedBarMobile />
+                <div className="w-full px-4 mt-10 text-center">
+                  <h3 className="text-white font-spaceGrotesk font-bold text-[34px] leading-[1.08] tracking-[-0.5px]">
+                    Rebuilding Credibility in
+                    <br />a Noisy World
+                  </h3>
+                </div>
+                <div className="w-full md:px-4 mt-6">
+                  <div className="relative flex flex-col gap-4 rounded-[18px] bg-transparent px-5 py-5 border border-white/5">
+                    <div className="flex items-center justify-between gap-3 md:gap-4">
+                      <div className="flex flex-col text-left text-white shrink-0">
+                        <span className="text-[18px] leading-[1.1] font-medium text-white/80">
+                          Verified
+                        </span>
+                        <span className="text-[18px] leading-[1.1] font-medium text-white/80">
+                          Ratings
+                        </span>
+                      </div>
+                      <div className="flex-1 flex items-center justify-center min-w-[150px]">
+                        <Image
+                          src="/images/AvatarsGroup.png"
+                          alt="Verified community avatars"
+                          width={280}
+                          height={80}
+                          className="w-[112px] sm:w-[220px] h-auto object-contain"
+                        />
+                      </div>
+                      <div className="flex flex-col items-end text-right">
+                        <Image
+                          src="/images/4.87stars.png"
+                          alt="4.87 star rating"
+                          width={130}
+                          height={26}
+                          className="w-[130px] h-full object-contain"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <TestimonialCardMobile />
+                <SecurityVerifiedBarMobile />
               </div>
             </div>
 
@@ -316,7 +355,7 @@ const HeroSectionMobile = () => {
             </div>
 
             {/* card */}
-            <div className="col-span-1 flex items-start justify-center text-white pointer-events-auto mt-8">
+            <div className="col-span-1 flex items-start justify-center text-white pointer-events-auto mt-8 px-4">
               <PresaleWidgetMobile renderTopBar={true} />
             </div>
           </div>
@@ -433,18 +472,10 @@ const HeroSectionMobile = () => {
                 <span className="text-[#FEAD08]">Trust Anymore?</span>
               </h1>
 
-              <p className=" md:pl-4  font-spaceGrotesk text-center font-bold md:text-left tracking-[0] max-w-[500px] mt-[15px] text-[20.2px] leading-[28px] inline-block align-middle rounded-md px-2 py-3 text-[#F0F0F5] pointer-events-auto">
+              <p className=" md:pl-4  font-spaceGrotesk text-center font-bold md:text-left tracking-[0] max-w-[580px] mt-[15px] text-[20.2px] leading-[28px] inline-block align-middle rounded-md px-2 py-3 text-[#F0F0F5] pointer-events-auto">
                 The internet is drowning in fake videos, headlines, and AI
-                influencers.
-                <Image
-                  src="/images/trademark.svg"
-                  alt="Metanews"
-                  width={130}
-                  height={30}
-                  className="inline-block px-2 pb-1"
-                />
-                is where real people prove they’re real—on-chain, with AI and
-                blockchain as your proof of trust.
+                influencers. Metanews is where real people prove they are real,
+                verified on chain with AI and blockchain as your proof of trust.
               </p>
 
               <div className="md:pl-4  flex flex-col xl:flex-col items-start gap-4 mt-8">
@@ -597,7 +628,14 @@ const HeroSectionMobile = () => {
                 <br />a Noisy World
               </h3>
 
-              <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-3 gap-y-6 w-full max-w-[959px] mx-auto">
+              {/* Badges strip */}
+              <div className="hidden md:block">
+                <div className="mt-12 lg:mt-[54px] mb-6 md:mb-8 flex flex-col items-center gap-4">
+                  <VerifiedRatingsBar />
+                </div>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-x-3 gap-y-6 w-full max-w-[925px] mx-auto">
                 {[pick(pairStart), pick(pairStart + 1)].map((t, i) => (
                   <div
                     key={i}
@@ -639,7 +677,7 @@ const HeroSectionMobile = () => {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center justify-center gap-3">
+              <div className="mt-12 flex items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={prevPair}
@@ -733,9 +771,7 @@ const HeroSectionMobile = () => {
               {/* Badges strip */}
               {/* Desktop badges strip */}
               <div className="hidden md:block">
-                <div className="mt-12 md:mt-16 lg:mt-20 mb-6 md:mb-8 flex flex-col items-center gap-4">
-                  {/* upar verified ratings */}
-                  <VerifiedRatingsBar />
+                <div className="mt-12 mb-6 md:mb-8 flex flex-col items-center gap-4">
                   {/* neeche security verified */}
                   <SecurityVerifiedBarMobile />
                 </div>

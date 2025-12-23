@@ -96,9 +96,9 @@ export default function BuyWithCard(props: IBuyWithCardProps) {
             Max
           </button>
         </div>
-        <h5 className="text-[12px] font-normal font-spaceGrotesk text-[#ffffff99]">
+        {/* <h5 className="text-[12px] font-normal font-spaceGrotesk text-[#ffffff99]">
           Min. Amount to Purchase: {presaleStats.currentPrice} USD
-        </h5>
+        </h5> */}
       </div>
 
       <div className="grid grid-cols-2 gap-3 mt-4">

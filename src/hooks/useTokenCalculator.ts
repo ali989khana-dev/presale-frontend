@@ -17,10 +17,10 @@ interface TokenCalculation {
   error: string | null;
 }
 
-type Currency = 'ETH' | 'POL' | 'BSC' | 'USDT' | 'USDC' | 'SOL';
+type Currency = 'ETH' | 'POL' | 'BSC' | 'BNB' | 'USDT' | 'USDC' | 'SOL';
 
-// Contract-supported chains
-const CONTRACT_CHAINS = ['ETH', 'POL', 'BSC'] as const;
+// Contract-supported chains (BNB is the native token name for BSC network)
+const CONTRACT_CHAINS = ['ETH', 'POL', 'BSC', 'BNB'] as const;
 
 // Fallback price fetcher for SOL only (since it's not on contract chains)
 const priceCache = new Map<string, { data: number; timestamp: number }>();
@@ -119,7 +119,8 @@ export function useTokenCalculator(
           }
           usdValue = inputAmount * solPrice;
         } else if (CONTRACT_CHAINS.includes(currency as any)) {
-          // ETH, POL, BSC - use contract with Chainlink integration
+          // ETH, POL, BSC/BNB - use contract with Chainlink integration
+          // Note: BNB is the native token name for BSC network
           if (!publicClient) {
             throw new Error('Wallet not connected');
           }

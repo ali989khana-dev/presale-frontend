@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getContractAddresses } from '@/lib/web3Config';
 import PaymentReceiverJSON from '@/abis/PaymentReceiver.json';
 import { toast } from 'sonner';
+import { handleApiError } from '@/utils/rpcErrorHandler';
 import { type Account } from 'viem';
 import {
   fetchNativePurchaseSignature,
@@ -13,6 +14,17 @@ import {
 
 const PaymentReceiverABI = PaymentReceiverJSON.abi;
 const zeroAddress = '0x0000000000000000000000000000000000000000';
+const chainNativeSymbols: Record<number, string> = {
+  1: 'ETH',
+  5: 'ETH',
+  56: 'BNB',
+  97: 'tBNB',
+  137: 'POL',
+  8453: 'ETH'
+};
+
+const getNativeSymbol = (id: number): string =>
+  chainNativeSymbols[id] ?? 'NATIVE';
 
 interface UseBuyWithNativeProps {
   onSuccess?: (transactionHash?: string) => void;
@@ -88,11 +100,15 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
 
         // Check if user has enough balance
         const userBalance = await publicClient.getBalance({ address: account });
+        const nativeSymbol = getNativeSymbol(chainId);
+
         if (userBalance < parsedAmount) {
           throw new Error(
             `Insufficient balance. Required: ${Number(
               amount
-            )} ETH, Available: ${Number(userBalance) / 1e18} ETH`
+            )} ${nativeSymbol}, Available: ${
+              Number(userBalance) / 1e18
+            } ${nativeSymbol}`
           );
         }
 
@@ -223,7 +239,10 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
     },
     onError: (error: Error) => {
       console.error('Purchase error:', error);
-      toast.error(error.message || 'Transaction failed');
+      // Handle RPC errors with meaningful messages
+      if (!handleApiError(error, true)) {
+        toast.error(error.message || 'Transaction failed');
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({

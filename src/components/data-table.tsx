@@ -21,15 +21,10 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import {
-  // IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
   IconChevronsLeft,
   IconChevronsRight
-  // IconDotsVertical,
-  // IconGripVertical,
-  // IconLayoutColumns,
-  // IconPlus
 } from '@tabler/icons-react';
 import {
   ColumnDef,
@@ -52,14 +47,6 @@ import { Button } from '@/components/ui/button';
 import axios from 'axios';
 import { authService } from '@/lib/auth';
 import { toast } from 'sonner';
-// import { Checkbox } from "@/components/ui/checkbox";
-// import {
-//   DropdownMenu,
-//   DropdownMenuCheckboxItem,
-//   DropdownMenuContent,
-//   DropdownMenuItem,
-//   DropdownMenuTrigger
-// } from '@/components/ui/dropdown-menu';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -90,10 +77,10 @@ export const schema = z.object({
 });
 
 // Component for Active cell with Start button
-function ActiveCell({ 
-  row, 
-  onDataRefresh 
-}: { 
+function ActiveCell({
+  row,
+  onDataRefresh
+}: {
   row: Row<z.infer<typeof schema>>;
   onDataRefresh?: () => void;
 }) {
@@ -137,7 +124,12 @@ function ActiveCell({
     <div className="flex items-center gap-2">
       <span>{row.original.isActive ? 'Active' : 'Inactive'}</span>
       {!row.original.isActive && (
-        <Button size="sm" variant="outline" onClick={handleStart} disabled={loading}>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={handleStart}
+          disabled={loading}
+        >
           {loading ? 'Starting...' : 'Start'}
         </Button>
       )}
@@ -200,7 +192,10 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
   {
     accessorKey: 'number',
     header: 'Phase',
-    enableHiding: false
+    enableHiding: false,
+    cell: ({ row }) => {
+      return row.original.number + 1;
+    }
   },
   {
     accessorKey: 'tokenPrice',
