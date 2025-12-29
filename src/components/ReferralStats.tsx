@@ -13,6 +13,7 @@ import {
   trackPresaleAction,
   trackMyReferralLinkClick
 } from '@/lib/analytics';
+import { wrapButtonWithPublicLocked } from '@/utils/public-locked';
 
 interface ReferralCodeData {
   referralCode: string;
@@ -204,7 +205,10 @@ export default function ReferralStats() {
             <div className="space-y-2">
               <button
                 className="px-3 py-[10px] inline-flex justify-between items-center gap-2 cursor-pointer active:scale-95 transition-all duration-300 rounded-[8px] w-full border border-white/30"
-                onClick={handleCopyReferralLink}
+                onClick={wrapButtonWithPublicLocked(
+                  handleCopyReferralLink,
+                  'Copy Referral Link'
+                )}
               >
                 <div className="overflow-hidden max-w-[260px]">
                   <span className="text-white text-[12px] font-medium leading-[16px] font-spaceGrotesk truncate block">

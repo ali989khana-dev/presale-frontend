@@ -10,6 +10,7 @@ import { useStakeTokens } from '@/hooks/useStakeToken';
 import { useAccount, useSwitchChain, useChainId } from 'wagmi';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { wrapButtonWithStaging } from '@/utils/staging';
+import { wrapButtonWithPublicLocked } from '@/utils/public-locked';
 import { IStakingStats } from '@/hooks/useStakingStats';
 import { cn } from '@/lib/utils';
 import { useConnectModal } from '@rainbow-me/rainbowkit';
@@ -439,7 +440,11 @@ export function StakingModal({
                   </div>
                 ) : (
                   <GradientButton
-                    onClick={wrapButtonWithStaging(handleStake, 'Staking')}
+                    onClick={wrapButtonWithPublicLocked(
+                      handleStake,
+                      'Staking',
+                      stakeAmount
+                    )}
                     className="mt-2"
                   >
                     Confirm Stake
