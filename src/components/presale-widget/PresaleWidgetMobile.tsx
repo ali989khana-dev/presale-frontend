@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import TgeOccured from './TgeOccured';
+// import TgeOccured from './TgeOccured';
 import BuyWithCard from './BuyWithCard';
 import Referral from './components/Referral';
 import { Loader2 } from 'lucide-react';
