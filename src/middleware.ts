@@ -41,6 +41,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(dashboardUrl));
   }
 
+  // Block access to these routes
+  const blockedPaths = ['/presale', '/staking', '/referral'];
+  if (blockedPaths.includes(url.pathname)) {
+    return NextResponse.redirect(new URL('/', url));
+  }
+
   const allowedPaths = [
     '/',
     '/presale',

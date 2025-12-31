@@ -356,7 +356,7 @@ const HeroSectionMobile = () => {
 
             {/* card */}
             <div className="col-span-1 flex items-start justify-center text-white pointer-events-auto mt-8 px-4">
-              <PresaleWidgetMobile renderTopBar={true} />
+              {/* <PresaleWidgetMobile renderTopBar={true} /> */}
             </div>
           </div>
 
@@ -518,7 +518,7 @@ const HeroSectionMobile = () => {
 
             {/* Right column: presale card */}
             <div className="relative z-20 flex justify-end md:pr-5">
-              <PresaleWidgetMobile renderTopBar={true} />
+              {/* <PresaleWidgetMobile renderTopBar={true} /> */}
             </div>
           </div>
 
