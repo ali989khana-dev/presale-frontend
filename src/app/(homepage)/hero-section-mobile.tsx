@@ -206,7 +206,7 @@ const HeroSectionMobile = () => {
                 blockchain trust.
               </p>
 
-              <div className="flex flex-col items-center gap-4">
+              {/* <div className="flex flex-col items-center gap-4">
                 <Link
                   href="/presale"
                   className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[16px] md:text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer w-[304px]"
@@ -218,7 +218,7 @@ const HeroSectionMobile = () => {
                 >
                   Learn About the Presale
                 </Link>
-              </div>
+              </div> */}
 
               {/* seq */}
               <div className="w-full mt-[9px] space-y-10">
@@ -479,7 +479,7 @@ const HeroSectionMobile = () => {
               </p>
 
               <div className="md:pl-4  flex flex-col xl:flex-col items-start gap-4 mt-8">
-                <Link
+                {/* <Link
                   href="/presale"
                   className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
                   style={{
@@ -489,7 +489,7 @@ const HeroSectionMobile = () => {
                   }}
                 >
                   Learn About the Presale
-                </Link>
+                </Link> */}
 
                 <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
                   {/* Fixed-size box for number / loading / error */}

@@ -182,7 +182,7 @@ export default function MobileNavbar() {
               )}
 
               {/* Baqi links (Presale, Staking, Referral, etc.) */}
-              <div className="mt-2 flex flex-col">
+              {/* <div className="mt-2 flex flex-col">
                 {filteredNavLinks.map(link => (
                   <Link
                     href={link.href}
@@ -195,7 +195,7 @@ export default function MobileNavbar() {
                     {link.label}
                   </Link>
                 ))}
-              </div>
+              </div> */}
 
               {/* Social icons – notification se pehle (screenshot jaisa) */}
               <div className="flex gap-4 items-center py-6 border-b border-white/10">

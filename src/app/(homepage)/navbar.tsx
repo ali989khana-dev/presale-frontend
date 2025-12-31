@@ -247,7 +247,7 @@ export default function Navbar() {
                   </div>
 
                   {/* Presale / Staking / Referral ... (without Learn about presale) */}
-                  {filteredNavLinks.map(link => (
+                  {/* {filteredNavLinks.map(link => (
                     <Link
                       key={link.label}
                       href={link.href}
@@ -259,7 +259,7 @@ export default function Navbar() {
                     >
                       {link.label}
                     </Link>
-                  ))}
+                  ))} */}
                 </div>
               </div>
 
