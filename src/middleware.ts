@@ -13,10 +13,20 @@ export function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
+    // Check authentication token
+    const token = request.cookies.get('dashboard_auth_token')?.value;
+
+    // For root route on admin domain, redirect to dashboard if authenticated, login if not
+    if (url.pathname === '/') {
+      if (token) {
+        return NextResponse.redirect(new URL('/dashboard', request.url));
+      } else {
+        return NextResponse.redirect(new URL('/login', request.url));
+      }
+    }
+
     // For dashboard routes on admin domain, check authentication
     if (url.pathname.startsWith('/dashboard')) {
-      const token = request.cookies.get('dashboard_auth_token')?.value;
-
       if (!token) {
         return NextResponse.redirect(new URL('/login', request.url));
       }
