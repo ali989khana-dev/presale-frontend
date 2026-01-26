@@ -9,7 +9,8 @@ export const blockchainItems = [
   { name: 'Tokens', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/tokens' },
   { name: 'Token Transfers', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/token-transfers' },
   { name: 'Gas Tracker', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/gas-tracker' },
-  { name: 'GraphQL', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/graphiql' }
+  { name: 'GraphQL', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/graphiql' }, 
+  { name: 'Contract Verifier', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/contract-verification' },
 ];
 
 // Developers section
@@ -25,7 +26,7 @@ export const developersItems = [
 
 // Tools section
 export const toolsItems = [
-  { name: 'Verification Tool', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/contract-verification' },
+  { name: 'Verification Tool', href: '/coming-soon' },
   { name: 'Decentralized Media', href: '/coming-soon' },
   { name: 'Explorer', href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz' },
   { name: 'Validator Dashboard', href: '/coming-soon' },
