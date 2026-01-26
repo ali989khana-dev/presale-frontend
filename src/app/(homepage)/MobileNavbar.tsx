@@ -8,13 +8,16 @@ import { NotificationDropdown } from '@/components/notification-dropdown';
 import { Button } from '@/components/ui/button';
 import { ConnectButton } from '@/components/ui/connect-button';
 import { usePathname } from 'next/navigation';
-import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
+import { blockchainItems, developersItems, toolsItems, ecosystemItems, resourcesItems, navLinks } from '@/components/nav/config';
 import LanguageSelector from '@/components/LanguageSelector';
 
 export default function MobileNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isBlockchainMenuOpen, setIsBlockchainMenuOpen] = useState(false);
-  const [isDocsMenuOpen, setIsDocsMenuOpen] = useState(false);
+  const [isDevelopersMenuOpen, setIsDevelopersMenuOpen] = useState(false);
+  const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
+  const [isEcosystemMenuOpen, setIsEcosystemMenuOpen] = useState(false);
+  const [isResourcesMenuOpen, setIsResourcesMenuOpen] = useState(false);
   const pathname = usePathname();
 
   const isActive = (href: string) => pathname === href;
@@ -154,22 +157,127 @@ export default function MobileNavbar() {
                 </div>
               )}
 
-              {/* Docs dropdown */}
+              {/* Developers dropdown */}
               <button
-                onClick={() => setIsDocsMenuOpen(o => !o)}
+                onClick={() => setIsDevelopersMenuOpen(o => !o)}
                 className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
-                aria-expanded={isDocsMenuOpen}
+                aria-expanded={isDevelopersMenuOpen}
               >
-                <span>Docs</span>
+                <span>Developers</span>
                 <ChevronDown
                   className={`w-5 h-5 transition-transform ${
-                    isDocsMenuOpen ? 'rotate-180' : ''
+                    isDevelopersMenuOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
-              {isDocsMenuOpen && (
+              {isDevelopersMenuOpen && (
                 <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
-                  {docsItems.map(item => (
+                  {developersItems.map(item => (
+                    item.href.startsWith('http') ? (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              )}
+
+              {/* Tools dropdown */}
+              <button
+                onClick={() => setIsToolsMenuOpen(o => !o)}
+                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
+                aria-expanded={isToolsMenuOpen}
+              >
+                <span>Tools</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${
+                    isToolsMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {isToolsMenuOpen && (
+                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
+                  {toolsItems.map(item => (
+                    item.href.startsWith('http') ? (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              )}
+
+              {/* Ecosystem dropdown */}
+              <button
+                onClick={() => setIsEcosystemMenuOpen(o => !o)}
+                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
+                aria-expanded={isEcosystemMenuOpen}
+              >
+                <span>Ecosystem</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${
+                    isEcosystemMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {isEcosystemMenuOpen && (
+                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
+                  {ecosystemItems.map(item => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Resources dropdown */}
+              <button
+                onClick={() => setIsResourcesMenuOpen(o => !o)}
+                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
+                aria-expanded={isResourcesMenuOpen}
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${
+                    isResourcesMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {isResourcesMenuOpen && (
+                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
+                  {resourcesItems.map(item => (
                     <Link
                       key={item.name}
                       href={item.href}

@@ -12,13 +12,13 @@ import { VipRegister } from '@/components/vip-register';
 import { ConnectButton } from '@/components/ui/connect-button';
 import LanguageSelector from '@/components/LanguageSelector';
 import { usePathname } from 'next/navigation';
-import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
+import { blockchainItems, developersItems, toolsItems, ecosystemItems, resourcesItems, navLinks } from '@/components/nav/config';
 import MobileNavbar from './MobileNavbar';
 
 export default function Navbar() {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<
-    'blockchain' | 'docs' | null
+    'blockchain' | 'developers' | 'tools' | 'ecosystem' | 'resources' | null
   >(null);
   const [isIncrementing, setIsIncrementing] = useState(false);
   const { data: walletClient } = useWalletClient();
@@ -34,7 +34,7 @@ export default function Navbar() {
     link => link.label.toLowerCase() !== 'learn about presale'
   );
 
-  const openMenu = (menu: 'blockchain' | 'docs') => {
+  const openMenu = (menu: 'blockchain' | 'developers' | 'tools' | 'ecosystem' | 'resources') => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
@@ -97,7 +97,7 @@ export default function Navbar() {
                   />
                 </Link>
 
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-[14px]">
                   <Link
                     href="/"
                     className={`flex items-center gap-1.5 text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 ${
@@ -190,38 +190,163 @@ export default function Navbar() {
                     )}
                   </div>
 
-                  {/* Docs dropdown */}
+                  {/* Developers dropdown */}
                   <div
                     className="relative"
-                    onMouseEnter={() => openMenu('docs')}
+                    onMouseEnter={() => openMenu('developers')}
                     onMouseLeave={scheduleClose}
                   >
                     <button
                       type="button"
                       className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
                     >
-                      <span>Docs</span>
+                      <span>Developers</span>
                       <ChevronDown className="w-4 h-4" />
                     </button>
 
-                    {openDropdown === 'docs' && (
+                    {openDropdown === 'developers' && (
                       <>
-                        {/* ---------- INVISIBLE HOVER BRIDGE ---------- */}
                         <div
                           className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[180px]"
-                          onMouseEnter={() => openMenu('docs')}
+                          onMouseEnter={() => openMenu('developers')}
                           onMouseLeave={scheduleClose}
                         />
-
-                        {/* -------------- ACTUAL DROPDOWN -------------- */}
                         <div
                           className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[480px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
-                          onMouseEnter={() => openMenu('docs')}
+                          onMouseEnter={() => openMenu('developers')}
                           onMouseLeave={scheduleClose}
                         >
                           <div className="flex gap-6">
                             <div className="grid grid-cols-1 gap-4 flex-1">
-                              {docsItems.map(item => (
+                              {developersItems.map(item => (
+                                item.href.startsWith('http') ? (
+                                  <a
+                                    key={item.name}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                  >
+                                    {item.name}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                  >
+                                    {item.name}
+                                  </Link>
+                                )
+                              ))}
+                            </div>
+                            <div className="shrink-0 w-[200px] h-[160px] relative rounded-2xl overflow-hidden">
+                              <Image
+                                src="/images/docs.jpg"
+                                alt="Developers"
+                                fill
+                                className="object-cover"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Tools dropdown */}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => openMenu('tools')}
+                    onMouseLeave={scheduleClose}
+                  >
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
+                    >
+                      <span>Tools</span>
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+
+                    {openDropdown === 'tools' && (
+                      <>
+                        <div
+                          className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[180px]"
+                          onMouseEnter={() => openMenu('tools')}
+                          onMouseLeave={scheduleClose}
+                        />
+                        <div
+                          className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[480px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
+                          onMouseEnter={() => openMenu('tools')}
+                          onMouseLeave={scheduleClose}
+                        >
+                          <div className="flex gap-6">
+                            <div className="grid grid-cols-1 gap-4 flex-1">
+                              {toolsItems.map(item => (
+                                item.href.startsWith('http') ? (
+                                  <a
+                                    key={item.name}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                  >
+                                    {item.name}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                  >
+                                    {item.name}
+                                  </Link>
+                                )
+                              ))}
+                            </div>
+                            <div className="shrink-0 w-[200px] h-[160px] relative rounded-2xl overflow-hidden">
+                              <Image
+                                src="/images/docs.jpg"
+                                alt="Tools"
+                                fill
+                                className="object-cover"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Ecosystem dropdown */}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => openMenu('ecosystem')}
+                    onMouseLeave={scheduleClose}
+                  >
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
+                    >
+                      <span>Ecosystem</span>
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+
+                    {openDropdown === 'ecosystem' && (
+                      <>
+                        <div
+                          className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[180px]"
+                          onMouseEnter={() => openMenu('ecosystem')}
+                          onMouseLeave={scheduleClose}
+                        />
+                        <div
+                          className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[480px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
+                          onMouseEnter={() => openMenu('ecosystem')}
+                          onMouseLeave={scheduleClose}
+                        >
+                          <div className="flex gap-6">
+                            <div className="grid grid-cols-1 gap-4 flex-1">
+                              {ecosystemItems.map(item => (
                                 <Link
                                   key={item.name}
                                   href={item.href}
@@ -231,11 +356,62 @@ export default function Navbar() {
                                 </Link>
                               ))}
                             </div>
-
                             <div className="shrink-0 w-[200px] h-[160px] relative rounded-2xl overflow-hidden">
                               <Image
                                 src="/images/docs.jpg"
-                                alt="Documentation"
+                                alt="Ecosystem"
+                                fill
+                                className="object-cover"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Resources dropdown */}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => openMenu('resources')}
+                    onMouseLeave={scheduleClose}
+                  >
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 tracking-[0.16px] cursor-pointer text-white/60 hover:text-blue-500 transition-colors text-[16px] font-medium font-spaceGrotesk leading-[110%]"
+                    >
+                      <span>Resources</span>
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+
+                    {openDropdown === 'resources' && (
+                      <>
+                        <div
+                          className="absolute left-1/2 top-full -translate-x-1/2 h-6 w-[180px]"
+                          onMouseEnter={() => openMenu('resources')}
+                          onMouseLeave={scheduleClose}
+                        />
+                        <div
+                          className="absolute left-1/2 top-full mt-8 -translate-x-1/2 p-6 rounded-3xl w-[480px] bg-[#111319]/90 backdrop-blur border border-white/10 shadow-xl"
+                          onMouseEnter={() => openMenu('resources')}
+                          onMouseLeave={scheduleClose}
+                        >
+                          <div className="flex gap-6">
+                            <div className="grid grid-cols-1 gap-4 flex-1">
+                              {resourcesItems.map(item => (
+                                <Link
+                                  key={item.name}
+                                  href={item.href}
+                                  className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                >
+                                  {item.name}
+                                </Link>
+                              ))}
+                            </div>
+                            <div className="shrink-0 w-[200px] h-[160px] relative rounded-2xl overflow-hidden">
+                              <Image
+                                src="/images/docs.jpg"
+                                alt="Resources"
                                 fill
                                 className="object-cover"
                               />
