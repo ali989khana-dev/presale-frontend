@@ -5,18 +5,18 @@ import Image from 'next/image';
 import { useState, useRef } from 'react';
 import axios from 'axios';
 import { useWalletClient } from 'wagmi';
-import { ChevronDown, Send, Github, Youtube } from 'lucide-react';
+import { ChevronDown, Send,  Youtube } from 'lucide-react';
 import { NotificationDropdown } from '@/components/notification-dropdown';
 import { VipTag } from '@/components/vip-tag';
 import { VipRegister } from '@/components/vip-register';
 import { ConnectButton } from '@/components/ui/connect-button';
 import LanguageSelector from '@/components/LanguageSelector';
-import { usePathname } from 'next/navigation';
-import { blockchainItems, developersItems, toolsItems, ecosystemItems, resourcesItems, navLinks } from '@/components/nav/config';
+// import { usePathname } from 'next/navigation';
+import { blockchainItems, developersItems, toolsItems, ecosystemItems, resourcesItems } from '@/components/nav/config';
 import MobileNavbar from './MobileNavbar';
 
 export default function Navbar() {
-  const pathname = usePathname();
+  // const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<
     'blockchain' | 'developers' | 'tools' | 'ecosystem' | 'resources' | null
   >(null);
@@ -27,12 +27,12 @@ export default function Navbar() {
   // dropdown band karne ke liye delay timer
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const isActive = (href: string) => pathname === href;
+  // const isActive = (href: string) => pathname === href;
 
   // "Learn about presale" ko desktop navLinks se bhi hata do
-  const filteredNavLinks = navLinks.filter(
-    link => link.label.toLowerCase() !== 'learn about presale'
-  );
+  // const filteredNavLinks = navLinks.filter(
+  //   link => link.label.toLowerCase() !== 'learn about presale'
+  // );
 
   const openMenu = (menu: 'blockchain' | 'developers' | 'tools' | 'ecosystem' | 'resources') => {
     if (closeTimeoutRef.current) {
@@ -91,14 +91,14 @@ export default function Navbar() {
                   <Image
                     src="/images/logo-official-community.svg"
                     alt="logo"
-                    width={200}
-                    height={50}
-                    className="w-fit h-8 object-contain"
+                    width={160}
+                    height={32}
+                    className="w-fit h-[32px] object-contain"
                   />
                 </Link>
 
-                <div className="flex items-center gap-[14px]">
-                  <Link
+                <div className="flex items-center gap-6">
+                  {/* <Link
                     href="/"
                     className={`flex items-center gap-1.5 text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 ${
                       isActive('/')
@@ -133,7 +133,7 @@ export default function Navbar() {
                         className="transition-colors"
                       />
                     </svg>
-                  </Link>
+                  </Link> */}
                   <div
                     className="relative"
                     onMouseEnter={() => openMenu('blockchain')}
@@ -507,7 +507,7 @@ export default function Navbar() {
                       />
                     </svg>
                   </a>
-                  <a
+                  {/* <a
                     href="https://github.com/MetaNews-Presale"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -515,7 +515,7 @@ export default function Navbar() {
                     className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <Github className="w-4 h-4" />
-                  </a>
+                  </a> */}
                 </div>
 
                 {/* Notification + Language Selector + Connect + VIP tag */}

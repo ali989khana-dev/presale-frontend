@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Menu, X, ChevronDown, Send, Github, Youtube } from 'lucide-react';
+import { Menu, X, ChevronDown, Send,  Youtube } from 'lucide-react';
 import { NotificationDropdown } from '@/components/notification-dropdown';
 import { Button } from '@/components/ui/button';
 import { ConnectButton } from '@/components/ui/connect-button';
-import { usePathname } from 'next/navigation';
+// import { usePathname } from 'next/navigation';
 import { blockchainItems, developersItems, toolsItems, ecosystemItems, resourcesItems, navLinks } from '@/components/nav/config';
 import LanguageSelector from '@/components/LanguageSelector';
 
@@ -18,9 +18,9 @@ export default function MobileNavbar() {
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const [isEcosystemMenuOpen, setIsEcosystemMenuOpen] = useState(false);
   const [isResourcesMenuOpen, setIsResourcesMenuOpen] = useState(false);
-  const pathname = usePathname();
+  // const pathname = usePathname();
 
-  const isActive = (href: string) => pathname === href;
+  // const isActive = (href: string) => pathname === href;
 
   // "Learn about presale" remove
   const filteredNavLinks = navLinks.filter(
@@ -66,7 +66,7 @@ export default function MobileNavbar() {
         <div className="fixed inset-0 w-full h-full bg-black/95 backdrop-blur-sm z-[150]">
           <div className="relative w-full h-full p-6 overflow-y-auto">
             <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-4">
+              <Link href="/" className="flex items-center gap-4">
                 <Image
                   src="/images/logo.png"
                   alt="logo"
@@ -77,7 +77,7 @@ export default function MobileNavbar() {
                 <h1 className="text-2xl font-bold font-spaceGrotesk">
                   Metanews
                 </h1>
-              </div>
+              </Link>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-white hover:text-gray-300 transition-colors"
@@ -87,7 +87,7 @@ export default function MobileNavbar() {
             </div>
 
             <div className="flex flex-col gap-2 pt-2 text-white">
-              <Link
+              {/* <Link
                 href="/"
                 className={`flex items-center gap-1.5 text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 pb-4 ${
                   isActive('/')
@@ -125,7 +125,7 @@ export default function MobileNavbar() {
                 <span className="text-xl font-normal font-spaceGrotesk">
                   Home
                 </span>
-              </Link>
+              </Link> */}
 
               {/* Blockchain dropdown */}
               <button
@@ -371,7 +371,7 @@ export default function MobileNavbar() {
                     />
                   </svg>
                 </a>
-                <a
+                {/* <a
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -379,7 +379,7 @@ export default function MobileNavbar() {
                   className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
                 >
                   <Github className="w-5 h-5" />
-                </a>
+                </a> */}
               </div>
 
               {/* Notification + Connect button */}
