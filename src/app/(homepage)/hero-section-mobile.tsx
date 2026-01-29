@@ -92,7 +92,7 @@ const HeroSectionMobile = () => {
       const el = document.getElementById(elId);
       if (YT && YT.Player && el && !refObj.current) {
         refObj.current = new YT.Player(elId, {
-          videoId: 'pOLG5XRGzz0',
+          videoId: 'pG6OmM1skgA',
           playerVars: {
             autoplay: 0,
             mute: 1,
