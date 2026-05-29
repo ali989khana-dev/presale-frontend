@@ -69,7 +69,7 @@ const HeroSection = () => {
 
             <p className="font-spaceGrotesk font-normal text-center xl:text-left tracking-[0] max-w-[500px] mt-[15px] text-[18px] sm:text-[20px] leading-[26px] sm:leading-[28px] inline-block align-middle rounded-md px-2 py-3 text-[#F0F0F5] pointer-events-auto">
               The internet is drowning in fake videos, headlines, and AI
-              influencers.
+              influencersss.
               <Image
                 src="/images/trademark.svg"
                 alt="Metanews"
