@@ -225,7 +225,7 @@ const HeroSectionMobile = () => {
                 {/* stats */}
                 <div className="w-full flex items-center justify-center px-4">
                   <div className="flex items-center gap-3">
-                    <div
+                    {/* <div
                       className="rounded-[8px] w-[116px] h-[42px] flex items-center justify-center border text-white font-spaceGrotesk text-[17px] font-bold shadow-sm"
                       style={{
                         background:
@@ -246,7 +246,7 @@ const HeroSectionMobile = () => {
                     </div>
                     <div className="font-spaceGrotesk text-white/80 text-[14px]">
                       verified participants
-                    </div>
+                    </div> */}
                   </div>
                 </div>
 
@@ -511,7 +511,7 @@ const HeroSectionMobile = () => {
                     )}
                   </div> */}
 
-                  <span className="text-[#F0F0F5]">Community Members</span>
+                  {/* <span className="text-[#F0F0F5]">Community Members</span> */}
                 </div>
               </div>
             </div>
