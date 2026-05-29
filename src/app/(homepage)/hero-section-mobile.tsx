@@ -491,7 +491,7 @@ const HeroSectionMobile = () => {
                   Learn About the Presale
                 </Link> */}
 
-                <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
+                {/* <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
                   {/* Fixed-size box for number / loading / error */}
                   <div className="inline-flex items-center justify-center w-[140px] h-[40px]">
                     {loading ? (
@@ -509,7 +509,7 @@ const HeroSectionMobile = () => {
                           '0'}
                       </span>
                     )}
-                  </div>
+                  </div> */}
 
                   <span className="text-[#F0F0F5]">Community Members</span>
                 </div>
@@ -596,7 +596,7 @@ const HeroSectionMobile = () => {
                       — restoring confidence in a digital world clouded by
                       misinformation. By merging blockchain verification with
                       intelligent analysis, Metanews makes truth traceable,
-                      sources accountable, and trust measurable again....
+                      sources accountable, and trust measurable again.
                     </p>
                   </div>
                 </div>
