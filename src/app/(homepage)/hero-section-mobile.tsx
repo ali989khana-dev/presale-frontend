@@ -596,7 +596,7 @@ const HeroSectionMobile = () => {
                       — restoring confidence in a digital world clouded by
                       misinformation. By merging blockchain verification with
                       intelligent analysis, Metanews makes truth traceable,
-                      sources accountable, and trust measurable again.
+                      sources accountable, and trust measurable again....
                     </p>
                   </div>
                 </div>
