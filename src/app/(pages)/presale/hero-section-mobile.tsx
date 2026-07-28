@@ -252,7 +252,7 @@ const HeroSectionMobile = () => {
               </a>
 
               <div className="flex items-center gap-3 -mt-1 md:mt-0">
-                <div
+                {/* <div
                   className="rounded-[8px] lg:w-[92px] lg:h-[33px] px-4 flex items-center justify-center border text-white font-spaceGrotesk lg:text-[16px]  font-bold shadow-sm"
                   style={{
                     background:
@@ -269,7 +269,7 @@ const HeroSectionMobile = () => {
                       stats?.data?.totalParticipants?.toLocaleString() || '0'
                     }`
                   )}
-                </div>
+                </div> */}
                 <span className="text-[#F0F0F5] text-[11.5px] md:text-[12px] lg:text-[20.2px] leading-[28px] inline-flex items-center h-[33px] font-spaceGrotesk font-bold">
                   Community Members
                 </span>
@@ -361,7 +361,7 @@ const HeroSectionMobile = () => {
 
           <div className="w-full flex items-center justify-center px-5 sm:px-6">
             <div className="flex items-center gap-3 mt-2 mb-[30px]">
-              <div
+              {/* <div
                 className="rounded-[8px] w-[116px] h-[42px] flex items-center justify-center border text-white font-spaceGrotesk text-[17px] font-bold shadow-sm"
                 style={{
                   background:
@@ -376,7 +376,7 @@ const HeroSectionMobile = () => {
                 ) : (
                   `+${stats?.data?.totalParticipants?.toLocaleString() || '0'}`
                 )}
-              </div>
+              </div> */}
               <div className="font-spaceGrotesk text-white/80 text-[14px]">
                 Community Members
               </div>

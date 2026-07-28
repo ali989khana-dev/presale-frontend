@@ -125,7 +125,9 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
           throw new Error('Failed to fetch nonce');
         }
 
-        // Fetch signature from backend with the current nonce
+        // Fetch signature from backend with the current nonce.
+        // MN-P0-001: use authoritative stageId/pricePerToken from the signature response
+        // (backend ignores any client-supplied price).
         const signatureData = await fetchNativePurchaseSignature(
           account,
           stageId,
@@ -135,6 +137,39 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
           chainId
         );
 
+        if (
+          signatureData.stageId === undefined ||
+          signatureData.stageId === null ||
+          signatureData.stageId === ''
+        ) {
+          throw new Error(
+            'Purchase signature response missing authoritative stageId'
+          );
+        }
+        if (
+          signatureData.pricePerToken === undefined ||
+          signatureData.pricePerToken === null ||
+          signatureData.pricePerToken === ''
+        ) {
+          throw new Error(
+            'Purchase signature response missing authoritative pricePerToken'
+          );
+        }
+
+        const signedStageId = BigInt(signatureData.stageId);
+        const signedPricePerToken = BigInt(signatureData.pricePerToken);
+        if (
+          !Number.isFinite(Number(signatureData.stageId)) ||
+          signedStageId < BigInt(0)
+        ) {
+          throw new Error('Purchase signature returned an invalid stageId');
+        }
+        if (signedPricePerToken <= BigInt(0)) {
+          throw new Error(
+            'Purchase signature returned an invalid pricePerToken'
+          );
+        }
+
         // First simulate the transaction to check for errors
         try {
           await publicClient.simulateContract({
@@ -143,8 +178,8 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
             functionName: 'buyWithNative',
             args: [
               referrer,
-              BigInt(stageId),
-              BigInt(pricePerToken),
+              signedStageId,
+              signedPricePerToken,
               parsedAmount,
               BigInt(signatureData.deadline),
               BigInt(nonce.toString()),
@@ -171,8 +206,8 @@ export function useBuyWithNative({ onSuccess }: UseBuyWithNativeProps) {
           functionName: 'buyWithNative',
           args: [
             referrer,
-            BigInt(stageId),
-            BigInt(pricePerToken),
+            signedStageId,
+            signedPricePerToken,
             parsedAmount,
             BigInt(signatureData.deadline),
             BigInt(nonce.toString()),

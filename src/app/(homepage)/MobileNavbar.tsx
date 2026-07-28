@@ -3,24 +3,21 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Menu, X, ChevronDown, Send,  Youtube } from 'lucide-react';
+import { Menu, X, ChevronDown, Send, Github, Youtube } from 'lucide-react';
 import { NotificationDropdown } from '@/components/notification-dropdown';
 import { Button } from '@/components/ui/button';
 import { ConnectButton } from '@/components/ui/connect-button';
-// import { usePathname } from 'next/navigation';
-import { blockchainItems, developersItems, toolsItems, ecosystemItems, resourcesItems, navLinks } from '@/components/nav/config';
+import { usePathname } from 'next/navigation';
+import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
 import LanguageSelector from '@/components/LanguageSelector';
 
 export default function MobileNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isBlockchainMenuOpen, setIsBlockchainMenuOpen] = useState(false);
-  const [isDevelopersMenuOpen, setIsDevelopersMenuOpen] = useState(false);
-  const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
-  const [isEcosystemMenuOpen, setIsEcosystemMenuOpen] = useState(false);
-  const [isResourcesMenuOpen, setIsResourcesMenuOpen] = useState(false);
-  // const pathname = usePathname();
+  const [isDocsMenuOpen, setIsDocsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  // const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => pathname === href;
 
   // "Learn about presale" remove
   const filteredNavLinks = navLinks.filter(
@@ -66,7 +63,7 @@ export default function MobileNavbar() {
         <div className="fixed inset-0 w-full h-full bg-black/95 backdrop-blur-sm z-[150]">
           <div className="relative w-full h-full p-6 overflow-y-auto">
             <div className="flex items-center justify-between mb-8">
-              <Link href="/" className="flex items-center gap-4">
+              <div className="flex items-center gap-4">
                 <Image
                   src="/images/logo.png"
                   alt="logo"
@@ -77,7 +74,7 @@ export default function MobileNavbar() {
                 <h1 className="text-2xl font-bold font-spaceGrotesk">
                   Metanews
                 </h1>
-              </Link>
+              </div>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-white hover:text-gray-300 transition-colors"
@@ -87,7 +84,7 @@ export default function MobileNavbar() {
             </div>
 
             <div className="flex flex-col gap-2 pt-2 text-white">
-              {/* <Link
+              <Link
                 href="/"
                 className={`flex items-center gap-1.5 text-[16px] font-medium leading-[110%] font-spaceGrotesk tracking-[0.16px] capitalize transition-all duration-200 ease-in-out active:scale-95 pb-4 ${
                   isActive('/')
@@ -125,7 +122,7 @@ export default function MobileNavbar() {
                 <span className="text-xl font-normal font-spaceGrotesk">
                   Home
                 </span>
-              </Link> */}
+              </Link>
 
               {/* Blockchain dropdown */}
               <button
@@ -157,127 +154,22 @@ export default function MobileNavbar() {
                 </div>
               )}
 
-              {/* Developers dropdown */}
+              {/* Docs dropdown */}
               <button
-                onClick={() => setIsDevelopersMenuOpen(o => !o)}
+                onClick={() => setIsDocsMenuOpen(o => !o)}
                 className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
-                aria-expanded={isDevelopersMenuOpen}
+                aria-expanded={isDocsMenuOpen}
               >
-                <span>Developers</span>
+                <span>Docs</span>
                 <ChevronDown
                   className={`w-5 h-5 transition-transform ${
-                    isDevelopersMenuOpen ? 'rotate-180' : ''
+                    isDocsMenuOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
-              {isDevelopersMenuOpen && (
+              {isDocsMenuOpen && (
                 <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
-                  {developersItems.map(item => (
-                    item.href.startsWith('http') ? (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      >
-                        {item.name}
-                      </Link>
-                    )
-                  ))}
-                </div>
-              )}
-
-              {/* Tools dropdown */}
-              <button
-                onClick={() => setIsToolsMenuOpen(o => !o)}
-                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
-                aria-expanded={isToolsMenuOpen}
-              >
-                <span>Tools</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
-                    isToolsMenuOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {isToolsMenuOpen && (
-                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
-                  {toolsItems.map(item => (
-                    item.href.startsWith('http') ? (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      >
-                        {item.name}
-                      </Link>
-                    )
-                  ))}
-                </div>
-              )}
-
-              {/* Ecosystem dropdown */}
-              <button
-                onClick={() => setIsEcosystemMenuOpen(o => !o)}
-                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
-                aria-expanded={isEcosystemMenuOpen}
-              >
-                <span>Ecosystem</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
-                    isEcosystemMenuOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {isEcosystemMenuOpen && (
-                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
-                  {ecosystemItems.map(item => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {/* Resources dropdown */}
-              <button
-                onClick={() => setIsResourcesMenuOpen(o => !o)}
-                className="w-full text-left text-xl font-normal font-spaceGrotesk flex items-center justify-between pb-4 border-b border-white/10 hover:text-gray-300 transition-colors"
-                aria-expanded={isResourcesMenuOpen}
-              >
-                <span>Resources</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
-                    isResourcesMenuOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {isResourcesMenuOpen && (
-                <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
-                  {resourcesItems.map(item => (
+                  {docsItems.map(item => (
                     <Link
                       key={item.name}
                       href={item.href}
@@ -290,7 +182,7 @@ export default function MobileNavbar() {
               )}
 
               {/* Baqi links (Presale, Staking, Referral, etc.) */}
-              {/* <div className="mt-2 flex flex-col">
+              <div className="mt-2 flex flex-col">
                 {filteredNavLinks.map(link => (
                   <Link
                     href={link.href}
@@ -303,7 +195,7 @@ export default function MobileNavbar() {
                     {link.label}
                   </Link>
                 ))}
-              </div> */}
+              </div>
 
               {/* Social icons – notification se pehle (screenshot jaisa) */}
               <div className="flex gap-4 items-center py-6 border-b border-white/10">
@@ -371,7 +263,7 @@ export default function MobileNavbar() {
                     />
                   </svg>
                 </a>
-                {/* <a
+                <a
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -379,7 +271,7 @@ export default function MobileNavbar() {
                   className="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
                 >
                   <Github className="w-5 h-5" />
-                </a> */}
+                </a>
               </div>
 
               {/* Notification + Connect button */}

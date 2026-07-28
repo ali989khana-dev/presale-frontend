@@ -201,7 +201,9 @@ export function useBuyWithToken({
           throw new Error('Failed to fetch nonce');
         }
 
-        // Step 4: Fetch signature from backend with the current nonce
+        // Step 4: Fetch signature from backend with the current nonce.
+        // MN-P0-001: use authoritative stageId/pricePerToken from the signature response
+        // (backend ignores any client-supplied price).
         const signatureData = await fetchTokenPurchaseSignature(
           account,
           tokenAddress as string,
@@ -211,6 +213,39 @@ export function useBuyWithToken({
           BigInt(nonce.toString()),
           chainId
         );
+
+        if (
+          signatureData.stageId === undefined ||
+          signatureData.stageId === null ||
+          signatureData.stageId === ''
+        ) {
+          throw new Error(
+            'Purchase signature response missing authoritative stageId'
+          );
+        }
+        if (
+          signatureData.pricePerToken === undefined ||
+          signatureData.pricePerToken === null ||
+          signatureData.pricePerToken === ''
+        ) {
+          throw new Error(
+            'Purchase signature response missing authoritative pricePerToken'
+          );
+        }
+
+        const signedStageId = BigInt(signatureData.stageId);
+        const signedPricePerToken = BigInt(signatureData.pricePerToken);
+        if (
+          !Number.isFinite(Number(signatureData.stageId)) ||
+          signedStageId < BigInt(0)
+        ) {
+          throw new Error('Purchase signature returned an invalid stageId');
+        }
+        if (signedPricePerToken <= BigInt(0)) {
+          throw new Error(
+            'Purchase signature returned an invalid pricePerToken'
+          );
+        }
 
         // Step 5: Simulate the transaction to check for errors
         try {
@@ -222,8 +257,8 @@ export function useBuyWithToken({
               tokenAddress as `0x${string}`,
               parsedAmount,
               referrer,
-              BigInt(stageId),
-              BigInt(pricePerToken),
+              signedStageId,
+              signedPricePerToken,
               BigInt(signatureData.deadline),
               BigInt(nonce.toString()),
               signatureData.signature
@@ -255,7 +290,7 @@ export function useBuyWithToken({
           throw new Error(`Transaction would fail: ${revertReason}`);
         }
 
-        // Step 6: Purchase with token using stage info from backend
+        // Step 6: Purchase with token using authoritative signed stage/price
         toast.info(`Processing your ${tokenSymbol} purchase...`);
         const buyHash = await walletClient.writeContract({
           address: paymentReceiverAddress as `0x${string}`,
@@ -265,8 +300,8 @@ export function useBuyWithToken({
             tokenAddress as `0x${string}`,
             parsedAmount,
             referrer,
-            BigInt(stageId),
-            BigInt(pricePerToken),
+            signedStageId,
+            signedPricePerToken,
             BigInt(signatureData.deadline),
             BigInt(nonce.toString()),
             signatureData.signature

@@ -92,7 +92,7 @@ const HeroSectionMobile = () => {
       const el = document.getElementById(elId);
       if (YT && YT.Player && el && !refObj.current) {
         refObj.current = new YT.Player(elId, {
-          videoId: 'pG6OmM1skgA',
+          videoId: 'pOLG5XRGzz0',
           playerVars: {
             autoplay: 0,
             mute: 1,
@@ -206,7 +206,7 @@ const HeroSectionMobile = () => {
                 blockchain trust.
               </p>
 
-              {/* <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-4">
                 <Link
                   href="/presale"
                   className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[16px] md:text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer w-[304px]"
@@ -218,7 +218,7 @@ const HeroSectionMobile = () => {
                 >
                   Learn About the Presale
                 </Link>
-              </div> */}
+              </div>
 
               {/* seq */}
               <div className="w-full mt-[9px] space-y-10">
@@ -243,10 +243,10 @@ const HeroSectionMobile = () => {
                           '0'
                         }`
                       )}
-                    </div>
+                    </div> */}
                     <div className="font-spaceGrotesk text-white/80 text-[14px]">
                       verified participants
-                    </div> */}
+                    </div>
                   </div>
                 </div>
 
@@ -356,7 +356,7 @@ const HeroSectionMobile = () => {
 
             {/* card */}
             <div className="col-span-1 flex items-start justify-center text-white pointer-events-auto mt-8 px-4">
-              {/* <PresaleWidgetMobile renderTopBar={true} /> */}
+              <PresaleWidgetMobile renderTopBar={true} />
             </div>
           </div>
 
@@ -479,7 +479,7 @@ const HeroSectionMobile = () => {
               </p>
 
               <div className="md:pl-4  flex flex-col xl:flex-col items-start gap-4 mt-8">
-                {/* <Link
+                <Link
                   href="/presale"
                   className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
                   style={{
@@ -489,7 +489,7 @@ const HeroSectionMobile = () => {
                   }}
                 >
                   Learn About the Presale
-                </Link> */}
+                </Link>
 
                 <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
                   {/* Fixed-size box for number / loading / error */}
@@ -511,14 +511,14 @@ const HeroSectionMobile = () => {
                     )}
                   </div> */}
 
-                  {/* <span className="text-[#F0F0F5]">Community Members</span> */}
+                  <span className="text-[#F0F0F5]">Community Members</span>
                 </div>
               </div>
             </div>
 
             {/* Right column: presale card */}
             <div className="relative z-20 flex justify-end md:pr-5">
-              {/* <PresaleWidgetMobile renderTopBar={true} /> */}
+              <PresaleWidgetMobile renderTopBar={true} />
             </div>
           </div>
 

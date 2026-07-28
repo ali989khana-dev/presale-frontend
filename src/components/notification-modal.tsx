@@ -1,14 +1,15 @@
 'use client';
 
-import axios from 'axios';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { useWalletClient } from 'wagmi';
 import {
   Dialog,
   DialogContent,
   DialogOverlay,
   DialogTitle
 } from '@/components/ui/dialog';
+import { claimReferralReward } from '@/lib/referralClaim';
 
 interface NotificationModalProps {
   isOpen: boolean;
@@ -23,12 +24,13 @@ export function NotificationModal({
   orderId,
   referralReward
 }: NotificationModalProps) {
+  const { data: walletClient } = useWalletClient();
   const [walletAddress, setWalletAddress] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
     if (!walletAddress.trim()) {
-      toast.error('Please enter wallet address');
+      toast.error('Please enter Solana wallet address');
       return;
     }
 
@@ -37,26 +39,29 @@ export function NotificationModal({
       return;
     }
 
+    if (!walletClient?.account?.address) {
+      toast.error('Connect your EVM wallet to prove referral ownership');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/wallet/send-referral-reward`,
-        {
-          orderId: orderId,
-          phantomWalletAddress: walletAddress.trim()
+      await claimReferralReward({
+        apiUrl: process.env.NEXT_PUBLIC_API_URL || '',
+        orderId,
+        solanaRecipient: walletAddress.trim(),
+        referrerWalletAddress: walletClient.account.address,
+        signMessage: async message => {
+          return walletClient.signMessage({ message });
         }
-      );
+      });
 
-      if (response.data.success) {
-        toast.success('Reward claimed successfully!');
-        onClose();
-        setWalletAddress('');
-      } else {
-        toast.error(response.data.message || 'Failed to claim reward');
-      }
+      toast.success('Reward claimed successfully!');
+      onClose();
+      setWalletAddress('');
     } catch (error: any) {
       console.error('Error claiming reward:', error);
-      toast.error(error.response?.data?.message || 'Failed to claim reward');
+      toast.error(error?.data?.message || error.message || 'Failed to claim reward');
     } finally {
       setIsSubmitting(false);
     }
@@ -77,8 +82,8 @@ export function NotificationModal({
                   <span className="font-bold text-[#FEAD08]">
                     {referralReward} SOL
                   </span>{' '}
-                  to claim. Please enter your solana wallet address to claim the
-                  reward.
+                  to claim. Sign with your connected EVM wallet, then enter the
+                  Solana address that should receive the payout.
                 </p>
               </div>
               <div className="flex flex-col gap-3 pb-3 mt-4">
@@ -101,9 +106,9 @@ export function NotificationModal({
                 <button
                   onClick={handleSubmit}
                   className="connect-wallet-button text-[18px] font-medium font-clashGrotesk text-white leading-[20px] -tracking-[0.084px] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer flex-1 min-w-0 h-10 rounded-[8px] hover:brightness-[0.85] py-2"
-                  disabled={!walletAddress.trim() || isSubmitting}
+                  disabled={!walletAddress.trim() || isSubmitting || !walletClient?.account?.address}
                 >
-                  {isSubmitting ? 'Claiming...' : 'Claim Reward'}
+                  {isSubmitting ? 'Signing & Claiming...' : 'Sign & Claim Reward'}
                 </button>
               </div>
             </div>

@@ -9,6 +9,7 @@ import { Loader2, Gift, Wallet, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { useState } from 'react';
+import { claimReferralReward } from '@/lib/referralClaim';
 
 interface ReferralReward {
   orderId: number;
@@ -59,27 +60,26 @@ export default function RewardClaimPage() {
       return;
     }
 
+    if (!walletClient?.account?.address) {
+      toast.error('Connect your EVM wallet to prove referral ownership');
+      return;
+    }
+
     setIsClaiming(true);
     try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/wallet/send-referral-reward`,
-        {
-          orderId: orderId,
-          phantomWalletAddress: phantomWalletAddress.trim()
-        }
-      );
+      await claimReferralReward({
+        apiUrl: process.env.NEXT_PUBLIC_API_URL || '',
+        orderId,
+        solanaRecipient: phantomWalletAddress.trim(),
+        referrerWalletAddress: walletClient.account.address,
+        signMessage: async message => walletClient.signMessage({ message })
+      });
 
-      if (response.data.success) {
-        toast.success('Reward claimed successfully!');
-        // Refresh the data
-        await refetch();
-        // Keep phantom wallet address for next claim
-      } else {
-        toast.error(response.data.message || 'Failed to claim reward');
-      }
+      toast.success('Reward claimed successfully!');
+      await refetch();
     } catch (error: any) {
       console.error('Error claiming reward:', error);
-      toast.error(error.response?.data?.message || 'Failed to claim reward');
+      toast.error(error?.data?.message || error.message || 'Failed to claim reward');
     } finally {
       setIsClaiming(false);
     }

@@ -57,11 +57,11 @@ export default function LoginPage() {
         router.push('/dashboard');
       } else {
         toast.error(result.message || 'Login failed');
-        setIsSubmitting(false);
       }
     } catch (error) {
       console.error(error);
       toast.error('An unexpected error occurred');
+    } finally {
       setIsSubmitting(false);
     }
   };
