@@ -1,11 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import PresaleWidget from '@/components/presale-widget/PresaleWidget';
 import InfiniteScroll from '@/components/infinite-scroll';
-import { usePresaleStats } from '@/hooks/usePresaleStats';
-import Link from 'next/link';
-import { useEffect } from 'react';
 
 const platformsList = [
   {
@@ -39,16 +35,7 @@ const platformsList = [
 ];
 
 const HeroSection = () => {
-  const { stats, loading, error, refetch } = usePresaleStats();
 
-  // Refetch API data every 10 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      refetch();
-    }, 10000); // 10 seconds
-
-    return () => clearInterval(interval);
-  }, [refetch]);
 
   return (
     <section className="bg-black w-full">
@@ -81,35 +68,8 @@ const HeroSection = () => {
               blockchain as your proof of trust.
             </p>
 
-            <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 mt-4">
-
-              {/* Presale Stats Box */}
-              <div className="bg-transparent border border-white/30 rounded-2xl p-4 max-w-[280px]">
-                <div className="text-white">
-                  <div className="text-sm font-medium text-white/90 tracking-wide">
-                    Confirmed
-                  </div>
-                  <div className="text-xl font-bold text-white mt-1">
-                    {/* {loading ? (
-                      <span className="animate-pulse">Loading...</span>
-                    ) : error ? (
-                      <span className="text-red-400">Error loading stats</span>
-                    ) : (
-                      `Participants ${
-                        stats?.data?.totalParticipants?.toLocaleString() || '0'
-                      }`
-                    )} */}
-                    +78,347
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Right column: Presale Card */}
-          <div className="col-span-1 flex items-start justify-center xl:justify-end text-white pointer-events-auto">
-            <PresaleWidget renderTopBar={true} />
-          </div>
         </div>
 
         <div className="relative z-10 w-full overflow-hidden  bg-black border-t-[0.5px] border-[#2D2D2D]">

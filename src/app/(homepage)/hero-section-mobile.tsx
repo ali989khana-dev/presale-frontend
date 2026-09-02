@@ -8,17 +8,14 @@ import { toast } from 'sonner';
 import { useWalletClient } from 'wagmi';
 
 import InfiniteScroll from '@/components/infinite-scroll';
-import { usePresaleStats } from '@/hooks/usePresaleStats';
 
 // Mobile-only bits
 import SecurityVerifiedBarMobile from '@/components/SecurityVerifiedBarMobile';
 import TestimonialCardMobile from '@/components/TestimonialCardMobile';
 import VerificationBanner from '@/components/VerificationBanner';
-import PresaleWidgetMobile from '@/components/presale-widget/PresaleWidgetMobile';
 import { TESTIMONIALS_MOBILE } from '@/constants/testimonials';
 
 // Desktop widget (optional swap on md+)
-// import PresaleWidget from '@/components/presale-widget/PresaleWidget';
 import VerifiedRatingsBar from '@/components/VerifiedRatingsBar';
 
 const platformsList = [
@@ -32,7 +29,6 @@ const platformsList = [
 ];
 
 const HeroSectionMobile = () => {
-  const { stats, loading, error, refetch } = usePresaleStats();
   const [pairStart, setPairStart] = useState<number>(0);
   const [isIncrementing, setIsIncrementing] = useState(false);
   const { data: walletClient } = useWalletClient();
@@ -67,11 +63,6 @@ const HeroSectionMobile = () => {
   const desktopPlayerRef = useRef<any>(null);
   const desktopContainerRef = useRef<HTMLDivElement | null>(null);
 
-  // Refetch every 10s
-  useEffect(() => {
-    const interval = setInterval(() => refetch(), 10000);
-    return () => clearInterval(interval);
-  }, [refetch]);
 
   // YouTube Iframe API init (mobile + desktop)
   useEffect(() => {
@@ -208,33 +199,6 @@ const HeroSectionMobile = () => {
 
               {/* seq */}
               <div className="w-full mt-[9px] space-y-10">
-                {/* stats */}
-                <div className="w-full flex items-center justify-center px-4">
-                  <div className="flex items-center gap-3">
-                    {/* <div
-                      className="rounded-[8px] w-[116px] h-[42px] flex items-center justify-center border text-white font-spaceGrotesk text-[17px] font-bold shadow-sm"
-                      style={{
-                        background:
-                          'linear-gradient(90.37deg, rgba(15, 22, 51, 0.6) 6.7%, rgba(8, 51, 82, 0.6) 96.37%)',
-                        borderColor: 'rgba(255,255,255,0.3)'
-                      }}
-                    >
-                      {loading ? (
-                        <span className="animate-pulse">Loading…</span>
-                      ) : error ? (
-                        <span className="text-red-400">Error</span>
-                      ) : (
-                        `+${
-                          stats?.data?.totalParticipants?.toLocaleString() ||
-                          '0'
-                        }`
-                      )}
-                    </div> */}
-                    <div className="font-spaceGrotesk text-white/80 text-[14px]">
-                      verified participants
-                    </div>
-                  </div>
-                </div>
 
                 {/* video */}
                 <div className="pointer-events-auto">
@@ -330,20 +294,8 @@ const HeroSectionMobile = () => {
             </div>
 
             {/* title */}
-            <div className="mt-[30px] px-5">
-              <h1 className="text-white text-[30px] font-bold leading-[106%] -tracking-[0.3%] text-center px-10 mb-6">
-                Participate
-              </h1>
-              <p className="text-white/65 text-[16px] font-medium leading-[140%] tracking-[0%] text-center">
-                Be among the first to own $MET tokens and shape the future of
-                verified news.
-              </p>
-            </div>
 
             {/* card */}
-            <div className="col-span-1 flex items-start justify-center text-white pointer-events-auto mt-8 px-4">
-              <PresaleWidgetMobile renderTopBar={true} />
-            </div>
           </div>
 
           {/* marquee */}
@@ -467,34 +419,12 @@ const HeroSectionMobile = () => {
               <div className="md:pl-4  flex flex-col xl:flex-col items-start gap-4 mt-8">
 
                 <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
-                  {/* Fixed-size box for number / loading / error */}
-                  {/* <div className="inline-flex items-center justify-center w-[140px] h-[40px]">
-                    {loading ? (
-                      <span className="animate-pulse text-[20px]">
-                        Loading...
-                      </span>
-                    ) : error ? (
-                      <span className="text-red-400 text-[16px] text-center">
-                        Error
-                      </span>
-                    ) : (
-                      <span className="text-[30px] font-bold text-[#F0F0F5]">
-                        +
-                        {stats?.data?.totalParticipants?.toLocaleString() ||
-                          '0'}
-                      </span>
-                    )}
-                  </div> */}
 
                   <span className="text-[#F0F0F5]">Community Members</span>
                 </div>
               </div>
             </div>
 
-            {/* Right column: presale card */}
-            <div className="relative z-20 flex justify-end md:pr-5">
-              <PresaleWidgetMobile renderTopBar={true} />
-            </div>
           </div>
 
           {/* Platforms marquee */}
