@@ -8,6 +8,7 @@ import { NotificationDropdown } from '@/components/notification-dropdown';
 import { Button } from '@/components/ui/button';
 import { ConnectButton } from '@/components/ui/connect-button';
 import { usePathname } from 'next/navigation';
+import { useAccount } from 'wagmi';
 import { blockchainItems, docsItems, navLinks } from '@/components/nav/config';
 import LanguageSelector from '@/components/LanguageSelector';
 
@@ -16,6 +17,7 @@ export default function MobileNavbar() {
   const [isBlockchainMenuOpen, setIsBlockchainMenuOpen] = useState(false);
   const [isDocsMenuOpen, setIsDocsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { address: walletAddress } = useAccount();
 
   const isActive = (href: string) => pathname === href;
 
@@ -139,18 +141,28 @@ export default function MobileNavbar() {
               </button>
               {isBlockchainMenuOpen && (
                 <div className="pl-2 flex flex-col gap-3 -mt-2 pb-4 border-b border-white/10 animate-in slide-in-from-top">
-                  {blockchainItems.map(item => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
-                      // menu yahan close nahi kar rahe, taa keh "disappear too fast" na ho
-                    >
-                      {item.name}
-                    </a>
-                  ))}
+                  {blockchainItems.map(item => {
+                    const href = item.requiresWallet
+                      ? walletAddress
+                        ? `${item.href}/${walletAddress}`
+                        : '/coming-soon'
+                      : item.href;
+
+                    const isInternal =
+                      item.internal || !href.startsWith('http');
+
+                    return (
+                      <a
+                        key={item.name}
+                        href={href}
+                        target={isInternal ? undefined : '_blank'}
+                        rel={isInternal ? undefined : 'noopener noreferrer'}
+                        className="text-lg font-normal font-spaceGrotesk text-white/80 hover:text-gray-300 transition-colors"
+                      >
+                        {item.name}
+                      </a>
+                    );
+                  })}
                 </div>
               )}
 

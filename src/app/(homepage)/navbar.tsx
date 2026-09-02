@@ -164,17 +164,28 @@ export default function Navbar() {
                         >
                           <div className="flex gap-6">
                             <div className="grid grid-cols-2 gap-4 flex-1">
-                              {blockchainItems.map(item => (
-                                <a
-                                  key={item.name}
-                                  href={item.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
-                                >
-                                  {item.name}
-                                </a>
-                              ))}
+                              {blockchainItems.map(item => {
+                                const href = item.requiresWallet
+                                  ? walletAddress
+                                    ? `${item.href}/${walletAddress}`
+                                    : '/coming-soon'
+                                  : item.href;
+
+                                const isInternal =
+                                  item.internal || !href.startsWith('http');
+
+                                return (
+                                  <a
+                                    key={item.name}
+                                    href={href}
+                                    target={isInternal ? undefined : '_blank'}
+                                    rel={isInternal ? undefined : 'noopener noreferrer'}
+                                    className="text-[15px] font-normal font-spaceGrotesk leading-[120%] tracking-[0.5px] text-white/80 hover:text-blue-400 transition-colors border-l border-white/20 pl-2"
+                                  >
+                                    {item.name}
+                                  </a>
+                                );
+                              })}
                             </div>
                             <div className="shrink-0 w-[200px] h-[240px] relative rounded-2xl overflow-hidden">
                               <Image

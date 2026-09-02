@@ -61,7 +61,7 @@ export default function PresaleWidgetNav() {
     },
     {
       label: 'Transactions',
-      href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/txs',
+      href: 'https://explorer-jerico-fa7n1ilucg.t.conduit.xyz/',
       icon: <ReceiptText className="w-4 h-4" />
     }
   ];

@@ -13,6 +13,7 @@ export interface IStakingStats {
   rewardAdjust: string;
   rewardPerBlock: string;
   staked: string | number;
+  stakedBalance?: number | string;
   tgeStatus: {
     hasPassed: boolean;
     remainingTime: {
@@ -30,8 +31,7 @@ export interface IStakingStats {
   yourStakedAmount: number;
 }
 
-// Default values for when API or blockchain calls fail
-const defaultStakingStats = {
+const defaultStakingStats: IStakingStats = {
   yourShareOfThePool: 0,
   totalStakedInPool: 0,
   totalRewardEarned: 0,
@@ -46,7 +46,12 @@ const defaultStakingStats = {
   rewardAdjust: '0%',
   tgeStatus: {
     hasPassed: false,
-    remainingTime: { days: 0, hours: 0, minutes: 0, seconds: 0 }
+    remainingTime: {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0
+    }
   },
   totalRewardsClaimed: 0,
   walletAddress: '',
@@ -55,41 +60,49 @@ const defaultStakingStats = {
   stakedBalance: 0
 };
 
-// If MET is a specific chain, prefer: usePublicClient({ chainId: contractAddresses.metChainId })
-
 export function useStakingStats() {
   const { address } = useAccount();
 
+  const backendEnabled =
+    process.env.NEXT_PUBLIC_BACKEND_ENABLED === 'true';
+
   return useQuery({
-    queryKey: ['stakingStats', address],
-    enabled: true,
+    queryKey: ['stakingStats', address, backendEnabled],
+
     queryFn: async () => {
-      let apiData = {};
-
-      // Try to fetch API data, but don't fail if it doesn't exist
-      try {
-        const apiUrl = address
-          ? `${process.env.NEXT_PUBLIC_API_URL}/api/staking?walletAddress=${address}`
-          : `${process.env.NEXT_PUBLIC_API_URL}/api/staking`;
-
-        const apiResponse = await axios.get(apiUrl);
-        apiData = apiResponse.data.data || {};
-      } catch (error) {
-        console.warn('Failed to fetch API data:', error);
+      if (!backendEnabled) {
+        return defaultStakingStats;
       }
 
-      return {
-        ...defaultStakingStats,
-        ...apiData
-      };
+      try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+        if (!apiUrl) {
+          return defaultStakingStats;
+        }
+
+        const url = address
+          ? `${apiUrl}/api/staking?walletAddress=${address}`
+          : `${apiUrl}/api/staking`;
+
+        const response = await axios.get(url);
+
+        return {
+          ...defaultStakingStats,
+          ...(response.data?.data || {})
+        };
+      } catch (error) {
+        console.warn('Staking stats unavailable:', error);
+
+        return defaultStakingStats;
+      }
     },
-    // Provide default data while loading or on error
-    initialData: {
-      ...defaultStakingStats
-    },
-    staleTime: 0, // always consider stale
-    refetchInterval: 1000 * 10, // every 10 seconds
-    refetchOnWindowFocus: true,
-    refetchOnReconnect: true
+
+    initialData: defaultStakingStats,
+
+    staleTime: backendEnabled ? 0 : Infinity,
+    refetchInterval: backendEnabled ? 10000 : false,
+    refetchOnWindowFocus: backendEnabled,
+    refetchOnReconnect: backendEnabled
   });
 }
