@@ -219,7 +219,7 @@ const HeroSection = () => {
         {/* New heading and confirm button */}
         <div className="flex flex-col items-center gap-4 mt-10">
           <h2 className="text-white text-2xl md:text-3xl font-bold text-center">
-            Will you join presale?
+            Will you participate?
           </h2>
           <button
             onClick={handleConfirmClick}

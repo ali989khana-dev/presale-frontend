@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 export default function FooterTicker() {
   const items = [
-    '🚀 Token Presale Live — Stage 21 of 44',
+    '🚀 Token Sale Live — Stage 21 of 44',
     '⏳ Next Price: $0.10',
     '✅ Get Verified Now',
     '🛡 98% Truth Score',

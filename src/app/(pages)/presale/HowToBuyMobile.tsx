@@ -47,7 +47,7 @@ const evmSteps: Step[] = [
 
 const solanaSteps: Step[] = [
   {
-    text: 'Select the SOL tab in the presale widget.',
+    text: 'Select the SOL tab in the purchase widget.',
     highlights: [{ text: 'SOL tab', color: 'text-purple-500' }]
   },
   {

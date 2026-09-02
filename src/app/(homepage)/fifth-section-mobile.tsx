@@ -64,14 +64,6 @@ export default function FifthSectionMobile() {
             Just a few lines of code, and you're ready to build a safer, more
             trustworthy web — on Metanews.
           </p>
-          <div className="flex items-center justify-center">
-            <Link
-              href="/presale"
-              className="font-spaceGrotesk text-[16px] font-normal leading-[132%] text-white rounded-[10px] w-full py-3 px-4 text-center bg-[#FF9500] hover:bg-[#FF8500] transition-colors"
-            >
-              Learn About Presale
-            </Link>
-          </div>
         </div>
       </div>
 

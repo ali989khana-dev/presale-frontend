@@ -42,3 +42,6 @@ config.bat
 .env.local
 *.bak
 *.pre-deploy-backup
+
+*.presale-backup
+*.remove-presale-backup*

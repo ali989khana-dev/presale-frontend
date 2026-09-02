@@ -298,7 +298,7 @@ const HeroSectionMobile = () => {
           {/* CTA block */}
           <div className="mt-12 md:mt-14 lg:mt-24 flex flex-col items-center justify-center gap-4">
             <h2 className="text-white text-[22px] md:text-[26px] lg:text-[28px] font-simple text-center">
-              Will you join presale?
+              Will you participate?
             </h2>
             <button
               onClick={handleConfirmClick}
@@ -424,7 +424,7 @@ const HeroSectionMobile = () => {
 
           <div className="flex flex-col items-center gap-4 mt-10 px-5 sm:px-6">
             <h2 className="text-white text-[16px] font-bold text-center">
-              Will you join presale?
+              Will you participate?
             </h2>
             <button
               onClick={handleConfirmClick}
@@ -442,7 +442,7 @@ const HeroSectionMobile = () => {
               Participate in
             </h1>
             <h1 className="text-white text-[clamp(22px,7vw,28px)] font-bold leading-[1.08] text-center mb-6">
-              the Token Presale
+              the Token Sale
             </h1>
             <p className="text-white/67 text-[15px] font-medium leading-[1.4] text-center">
               Be among the first to own $MET tokens and shape the future of

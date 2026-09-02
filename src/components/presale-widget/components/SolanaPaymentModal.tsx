@@ -447,11 +447,11 @@ export function SolanaPaymentModal({
                         {' '}
                         {metAmount} MET
                       </span>{' '}
-                      during the presale.
+                      during the token sale.
                     </p>
                     <p className="text-white/70">
                       The tokens will be credited to your wallet once the
-                      presale distribution is finalized. You can check your
+                      token distribution is finalized. You can check your
                       order status in your profile page.
                     </p>
                   </div>

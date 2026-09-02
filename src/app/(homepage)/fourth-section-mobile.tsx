@@ -272,16 +272,6 @@ export default function FourthSectionMobile() {
           </div>
         </div>
 
-        {/* Learn About Presale Button */}
-        <div className="flex items-center justify-center my-16 md:hidden">
-          <Link
-            href="/presale"
-            className="font-spaceGrotesk text-[16px] font-normal tracking-[0%] leading-[132%] text-white rounded-[10px] w-[298.35px] py-3 px-4 text-center bg-[#FF9500]"
-          >
-            Learn About Presale
-          </Link>
-        </div>
-
         {/* Our Verification Process - Mobile */}
         <div className="md:hidden">
           <h1 className="font-spaceGrotesk text-[30px] font-bold leading-[106%] tracking-[-0.3px] text-white text-center mb-6">
@@ -424,16 +414,6 @@ export default function FourthSectionMobile() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Learn About Presale Button */}
-        <div className="flex items-center justify-center my-16 md:hidden">
-          <Link
-            href="/presale"
-            className="font-spaceGrotesk text-[16px] font-normal tracking-[0%] leading-[132%] text-white rounded-[10px] w-[298.35px] py-3 px-4 text-center bg-[#FF9500]"
-          >
-            Learn About Presale
-          </Link>
         </div>
 
         {/* Built for Scale + Security — MOBILE */}

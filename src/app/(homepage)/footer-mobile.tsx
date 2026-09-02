@@ -155,7 +155,6 @@ export default function FooterMobile() {
               Quick Links
             </h5>
             {[
-              { label: 'Presale', href: '/presale' },
               { label: 'Staking', href: '/staking' },
               { label: 'Referral', href: '/referral' },
               { label: 'Whitepaper', href: '/whitepaper' },
@@ -329,8 +328,7 @@ export default function FooterMobile() {
               </h5>
               <ul className="flex flex-col gap-3 lg:gap-4 md:pl-0 lg:pl-14">
                 {[
-                  { label: 'Presale', href: '/presale' },
-                  { label: 'Staking', href: '/staking' },
+                      { label: 'Staking', href: '/staking' },
                   { label: 'Whitepaper', href: '/whitepaper' },
                   { label: 'Referral', href: '/referral' }
                 ].map(link => (

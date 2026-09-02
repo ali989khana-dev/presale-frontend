@@ -57,7 +57,7 @@ const tokenDistribution: TokenItem[] = [
     color: '#A13F37',
     bgColor: 'bg-red-500'
   },
-  { label: 'Presale', percentage: 53, color: '#0022FF', bgColor: 'bg-blue-500' }
+  { label: 'Token Sale', percentage: 53, color: '#0022FF', bgColor: 'bg-blue-500' }
 ];
 
 const rowDividerStyle: React.CSSProperties = {

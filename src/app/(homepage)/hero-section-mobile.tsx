@@ -206,20 +206,6 @@ const HeroSectionMobile = () => {
                 blockchain trust.
               </p>
 
-              <div className="flex flex-col items-center gap-4">
-                <Link
-                  href="/presale"
-                  className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[16px] md:text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer w-[304px]"
-                  style={{
-                    border: '1px solid transparent',
-                    borderRadius: 8,
-                    background: '#FF9500'
-                  }}
-                >
-                  Learn About the Presale
-                </Link>
-              </div>
-
               {/* seq */}
               <div className="w-full mt-[9px] space-y-10">
                 {/* stats */}
@@ -346,7 +332,7 @@ const HeroSectionMobile = () => {
             {/* title */}
             <div className="mt-[30px] px-5">
               <h1 className="text-white text-[30px] font-bold leading-[106%] -tracking-[0.3%] text-center px-10 mb-6">
-                Participate in the Token Presale
+                Participate
               </h1>
               <p className="text-white/65 text-[16px] font-medium leading-[140%] tracking-[0%] text-center">
                 Be among the first to own $MET tokens and shape the future of
@@ -479,17 +465,6 @@ const HeroSectionMobile = () => {
               </p>
 
               <div className="md:pl-4  flex flex-col xl:flex-col items-start gap-4 mt-8">
-                <Link
-                  href="/presale"
-                  className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
-                  style={{
-                    border: '1px solid transparent',
-                    borderRadius: 8,
-                    background: '#FF9500'
-                  }}
-                >
-                  Learn About the Presale
-                </Link>
 
                 <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
                   {/* Fixed-size box for number / loading / error */}

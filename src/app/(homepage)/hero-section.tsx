@@ -82,23 +82,12 @@ const HeroSection = () => {
             </p>
 
             <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 mt-4">
-              <Link
-                href="/presale"
-                className="font-spaceGrotesk rounded-[8px] pointer-events-auto h-12 px-4 py-3 flex items-center justify-center text-white text-[18px] font-medium transition-all duration-200 ease-in-out active:scale-95 cursor-pointer"
-                style={{
-                  border: '1px solid transparent',
-                  borderRadius: 8,
-                  background: '#FF9500'
-                }}
-              >
-                Learn About the Presale
-              </Link>
 
               {/* Presale Stats Box */}
               <div className="bg-transparent border border-white/30 rounded-2xl p-4 max-w-[280px]">
                 <div className="text-white">
                   <div className="text-sm font-medium text-white/90 tracking-wide">
-                    Confirmed presale
+                    Confirmed
                   </div>
                   <div className="text-xl font-bold text-white mt-1">
                     {/* {loading ? (

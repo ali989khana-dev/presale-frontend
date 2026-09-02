@@ -88,7 +88,7 @@ export default function PresaleReferralLeaderboardMobile() {
     >
       {/* Header */}
       <h3 className="text-[20px] leading-[24px] font-bold font-spaceGrotesk pl-4 pt-4">
-        Join Presale
+        Buy $MET
       </h3>
       <div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1 md:px-4 md:pt-3 md:pb-3">
         <p className="text-white md:pt-2 md:text-[#FFFFFF] font-spaceGrotesk text-[15px] leading-snug md:text-[15px] md:leading-[160%] md:text-left md:w-full">

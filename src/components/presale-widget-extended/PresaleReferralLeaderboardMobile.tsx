@@ -91,7 +91,7 @@ export default function PresaleReferralLeaderboardMobile() {
       >
         {/* Header */}
         <h3 className="text-[30px] leading-[106%] -tracking-[0.3%] text-center font-bold font-spaceGrotesk">
-          Join Presale
+          Buy $MET
         </h3>
 
         <div className="px-6 pt-6 pb-4 flex items-center justify-between gap-1">
@@ -188,7 +188,7 @@ export default function PresaleReferralLeaderboardMobile() {
           <div className="text-center mb-10 -mt-10">
             <h1 className="text-white font-spaceGrotesk font-extrabold text-[64px] leading-none text-center">
               <span className="block">Participate in the</span>
-              <span className="block -mt-3">Token Presale</span>
+              <span className="block -mt-3">Token Sale</span>
             </h1>
 
             <p className="text-white/70 font-spaceGrotesk text-[17px] mt-2 mb-4">
@@ -211,7 +211,7 @@ export default function PresaleReferralLeaderboardMobile() {
 
               {/* Two equal columns: left = presale widget, right = leaderboard */}
               <div className="flex w-full gap-4 items-stretch min-h-0">
-                {/* LEFT card: Token Presale */}
+                {/* LEFT card: Token Sale */}
                 <div className="flex-1 basis-0 flex min-w-0">
                   <div className="w-full h-full min-h-[640px]">
                     <PresaleWidgetMobile renderTopBar={false} />

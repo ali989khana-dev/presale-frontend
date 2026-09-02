@@ -116,7 +116,7 @@ export default function PresaleWidgetMobile({
         <div className="flex flex-col gap-4 relative z-10">
           <div className="flex items-center justify-between">
             <h3 className="text-[20px] leading-[24px] font-bold font-spaceGrotesk pl-3">
-              Join Presale
+              Buy $MET
             </h3>
             <div className="text-[14px] leading-[20px] font-spaceGrotesk">
               <span className="font-medium text-white/60">Stage</span>

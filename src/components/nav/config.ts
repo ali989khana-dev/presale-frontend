@@ -78,7 +78,6 @@ export const docsItems = [
 ];
 
 export const navLinks = [
-  { label: 'Presale', href: '/presale' },
-  { label: 'Staking', href: '/staking' },
+    { label: 'Staking', href: '/staking' },
   { label: 'Referral', href: '/referral' }
 ];

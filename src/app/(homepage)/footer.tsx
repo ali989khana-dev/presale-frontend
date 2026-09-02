@@ -38,7 +38,6 @@ export default function Footer() {
             <nav aria-label="Footer navigation" className="w-full">
               <ul className="flex flex-wrap justify-center lg:justify-start gap-4 md:gap-6">
                 {[
-                  { label: 'Presale', href: '/presale' },
                   { label: 'Staking', href: '/staking' },
                   { label: 'Referral', href: '/referral' },
                   { label: 'Whitepaper', href: '/whitepaper' },
