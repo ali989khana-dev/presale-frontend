@@ -3,11 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import axios from 'axios';
-import { toast } from 'sonner';
-import { useWalletClient } from 'wagmi';
-
-import { usePresaleStats } from '@/hooks/usePresaleStats';
 import InfiniteScroll from '@/components/infinite-scroll';
 
 // Mobile-only bits
@@ -29,47 +24,14 @@ const platformsList = [
   { name: 'Bitcoin Magazine', icon: '/images/platforms/bitcoinmagazine.png' }
 ];
 
+const communityGoal = (10_000).toLocaleString('en-US');
+
 const HeroSectionMobile = () => {
-  const { stats, refetch } = usePresaleStats();
-  const participants = stats?.data?.totalParticipants;
-  const communityCount =
-    participants == null ? '…' : '+' + participants.toLocaleString('en-US');
-
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BACKEND_ENABLED !== 'true' ||
-        !process.env.NEXT_PUBLIC_API_URL) return;
-
-    const interval = window.setInterval(refetch, 10_000);
-    return () => window.clearInterval(interval);
-  }, [refetch]);
-
   const [pairStart, setPairStart] = useState<number>(0);
-  const [isIncrementing, setIsIncrementing] = useState(false);
-  const { data: walletClient } = useWalletClient();
-  const walletAddress = walletClient?.account?.address;
   const L = TESTIMONIALS_MOBILE.length;
   const pick = (i: number) => TESTIMONIALS_MOBILE[(i + L) % L];
   const nextPair = () => setPairStart(s => (s + 2) % L);
   const prevPair = () => setPairStart(s => (s - 2 + L) % L);
-
-  const handleDesktopSectionClick = async () => {
-    if (isIncrementing) return;
-    if (!walletAddress) return console.log('Please connect your wallet first.');
-    try {
-      setIsIncrementing(true);
-      await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/daily-poll/participants/increment`,
-        { walletAddress },
-        { headers: { 'Content-Type': 'application/json' } }
-      );
-    } catch (err: any) {
-      const message =
-        err?.response?.data?.message || 'Failed to record participation.';
-      console.log(message);
-    } finally {
-      setIsIncrementing(false);
-    }
-  };
 
   // YouTube refs
   const playerRef = useRef<any>(null);
@@ -216,9 +178,9 @@ const HeroSectionMobile = () => {
 
                 <div className="flex items-center justify-center gap-3 font-spaceGrotesk text-white/80 text-[14px]">
                   <span className="font-bold text-white text-[17px]">
-                    {communityCount}
+                    {communityGoal}
                   </span>
-                  verified participants
+                  members · Community goal
                 </div>
 
                 {/* video */}
@@ -362,7 +324,7 @@ const HeroSectionMobile = () => {
       </div>
 
       {/* ===== DESKTOP + TABLET (>= md) ===== */}
-      <div className="hidden md:block" onClick={handleDesktopSectionClick}>
+      <div className="hidden md:block">
         <div className="relative flex flex-col justify-between min-h-screen w-full overflow-hidden">
           {/* Hero background tiles */}
           <div className="absolute inset-x-0 top-20 z-0 ">
@@ -441,8 +403,8 @@ const HeroSectionMobile = () => {
 
                 <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
 
-                  <span className="text-[30px]">{communityCount}</span>
-                  <span>Community Members</span>
+                  <span className="text-[30px]">{communityGoal}</span>
+                  <span>members · Community goal</span>
                 </div>
               </div>
             </div>
