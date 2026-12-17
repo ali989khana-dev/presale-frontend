@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 
 interface PresaleStatsData {
   success: boolean;
@@ -35,7 +35,7 @@ export function usePresaleStats() {
   const [loading, setLoading] = useState(backendEnabled);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchStats = async () => {
+  const fetchStats = useCallback(async () => {
     if (!backendEnabled) {
       setStats(frontendOnlyStats);
       setLoading(false);
@@ -70,11 +70,11 @@ export function usePresaleStats() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [backendEnabled]);
 
   useEffect(() => {
     fetchStats();
-  }, []);
+  }, [fetchStats]);
 
   return {
     stats,

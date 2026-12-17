@@ -7,6 +7,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { useWalletClient } from 'wagmi';
 
+import { usePresaleStats } from '@/hooks/usePresaleStats';
 import InfiniteScroll from '@/components/infinite-scroll';
 
 // Mobile-only bits
@@ -29,6 +30,19 @@ const platformsList = [
 ];
 
 const HeroSectionMobile = () => {
+  const { stats, refetch } = usePresaleStats();
+  const participants = stats?.data?.totalParticipants;
+  const communityCount =
+    participants == null ? '…' : '+' + participants.toLocaleString('en-US');
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BACKEND_ENABLED !== 'true' ||
+        !process.env.NEXT_PUBLIC_API_URL) return;
+
+    const interval = window.setInterval(refetch, 10_000);
+    return () => window.clearInterval(interval);
+  }, [refetch]);
+
   const [pairStart, setPairStart] = useState<number>(0);
   const [isIncrementing, setIsIncrementing] = useState(false);
   const { data: walletClient } = useWalletClient();
@@ -199,6 +213,13 @@ const HeroSectionMobile = () => {
 
               {/* seq */}
               <div className="w-full mt-[9px] space-y-10">
+
+                <div className="flex items-center justify-center gap-3 font-spaceGrotesk text-white/80 text-[14px]">
+                  <span className="font-bold text-white text-[17px]">
+                    {communityCount}
+                  </span>
+                  verified participants
+                </div>
 
                 {/* video */}
                 <div className="pointer-events-auto">
@@ -420,7 +441,8 @@ const HeroSectionMobile = () => {
 
                 <div className="text-[20px] font-bold text-[#F0F0F5] mt-1 flex items-center gap-2 font-spaceGrotesk">
 
-                  <span className="text-[#F0F0F5]">Community Members</span>
+                  <span className="text-[30px]">{communityCount}</span>
+                  <span>Community Members</span>
                 </div>
               </div>
             </div>
