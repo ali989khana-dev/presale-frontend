@@ -893,20 +893,6 @@
   animation-direction: reverse;
 }
 
-.scrolling-images[itemType='real']:hover {
-  border: 3px solid green;
-}
-
-.scrolling-images[itemType='fake']:hover {
-  border: 3px solid red;
-}
-
-.scrolling-images-container {
-  opacity: 50%;
-}
-.scrolling-images-container:hover {
-  opacity: 100%;
-}
 
 @keyframes animate-spin-rectangle {
   0% {
