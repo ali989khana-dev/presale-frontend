@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import InfiniteScroll from '@/components/infinite-scroll';
+import InfiniteScroll, { ExploreStories } from '@/components/infinite-scroll';
 
 // Mobile-only bits
 import SecurityVerifiedBarMobile from '@/components/SecurityVerifiedBarMobile';
@@ -27,6 +27,8 @@ const platformsList = [
 const communityGoal = (10_000).toLocaleString('en-US');
 
 const HeroSectionMobile = () => {
+  const mobileStories = useRef<HTMLDialogElement>(null);
+  const desktopStories = useRef<HTMLDialogElement>(null);
   const [pairStart, setPairStart] = useState<number>(0);
   const L = TESTIMONIALS_MOBILE.length;
   const pick = (i: number) => TESTIMONIALS_MOBILE[(i + L) % L];
@@ -129,9 +131,9 @@ const HeroSectionMobile = () => {
       <div className="block md:hidden">
         <div className="relative flex flex-col justify-between min-h-screen w-full overflow-hidden">
           {/* background */}
-          <div className="absolute inset-x-0 top-0 z-0 pointer-events-none">
+          <div className="absolute inset-x-0 top-0">
             <div className="relative w-full h-[620px] sm:h-[660px] md:h-[720px]">
-              <InfiniteScroll />
+              <InfiniteScroll dialogRef={mobileStories} />
             </div>
           </div>
 
@@ -181,6 +183,10 @@ const HeroSectionMobile = () => {
                     {communityGoal}
                   </span>
                   members · Community goal
+                </div>
+
+                <div className="flex justify-center">
+                  <ExploreStories dialogRef={mobileStories} />
                 </div>
 
                 {/* video */}
@@ -327,9 +333,9 @@ const HeroSectionMobile = () => {
       <div className="hidden md:block">
         <div className="relative flex flex-col justify-between min-h-screen w-full overflow-hidden">
           {/* Hero background tiles */}
-          <div className="absolute inset-x-0 top-20 z-0 ">
+          <div className="absolute inset-x-0 top-20">
             <div className="relative w-full h-[740px] 2xl:h-[740px]">
-              <InfiniteScroll />
+              <InfiniteScroll dialogRef={desktopStories} />
             </div>
           </div>
 
@@ -406,6 +412,7 @@ const HeroSectionMobile = () => {
                   <span className="text-[30px]">{communityGoal}</span>
                   <span>members · Community goal</span>
                 </div>
+                <ExploreStories dialogRef={desktopStories} />
               </div>
             </div>
 

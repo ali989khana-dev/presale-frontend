@@ -1137,3 +1137,25 @@
   width: 24px; /* Adjust thumb width */
   height: 24px; /* Adjust thumb height */
 }
+
+.hero-track:has(.hero-tile:hover) {
+  animation-play-state: paused;
+  z-index: 1;
+}
+
+.hero-tile {
+  transition: transform 240ms ease-out, opacity 200ms, box-shadow 240ms;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-tile:hover {
+    transform: translateY(-3px) scale(1.07);
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-track.animate-scroll {
+    animation: none;
+  }
+}
