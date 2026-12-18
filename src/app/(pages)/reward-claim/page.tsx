@@ -88,7 +88,7 @@ export default function RewardClaimPage() {
   const totalRewards = referralRewards?.data?.reduce((sum: number, reward: ReferralReward) => sum + reward.referralReward, 0) || 0;
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className="min-h-screen pt-24 bg-white text-gray-900">
       <div className="container mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-center mb-8 text-gray-900">Reward Claim</h1>
         

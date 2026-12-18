@@ -16,7 +16,7 @@ export default function FooterMobile() {
       <div className="w-full flex justify-center px-2 md:px-6 xl:px-0 overflow-hidden md:overflow-visible lg:overflow-visible md:pb-4 lg:pb-8">
         {/* Heading */}
         <div className="w-full flex justify-center px-2 md:px-6 xl:px-0 md:pb-4 lg:pb-8">
-          <h1
+          <h2
             className="
       text-white font-bold text-center md:text-left tracking-[-0.3%]
       /* phones */
@@ -32,7 +32,7 @@ export default function FooterMobile() {
     "
           >
             Legal &amp; Compliance Information
-          </h1>
+          </h2>
         </div>
       </div>
       {/* Content Container */}
@@ -73,8 +73,7 @@ export default function FooterMobile() {
             {[
               { label: 'Staking', href: '/staking' },
               { label: 'Referral', href: '/referral' },
-              { label: 'Whitepaper', href: '/whitepaper' },
-              { label: 'Audit', href: '/audit' }
+              { label: 'Whitepaper', href: '/whitepaper' }
             ].map(link => (
               <li key={link.label}>
                 <Link
@@ -97,12 +96,12 @@ export default function FooterMobile() {
                 href="/terms-of-service"
                 className="text-[14px] font-spaceGrotesk text-white hover:underline"
               >
-                Terms of Service
+                Terms and Conditions
               </Link>
             </li>
             <li>
               <Link
-                href="/public-token-sale-offer"
+                href="/privacy-policy"
                 className="text-[14px] font-spaceGrotesk text-white hover:underline"
               >
                 Privacy Policy
@@ -110,7 +109,7 @@ export default function FooterMobile() {
             </li>
             <li>
               <Link
-                href="/public-token-sale-offer"
+                href="/risk-disclosure"
                 className="text-[14px] font-spaceGrotesk text-white hover:underline"
               >
                 Risk Disclosure
@@ -268,7 +267,7 @@ export default function FooterMobile() {
               <ul className="flex flex-col gap-3 lg:gap-4">
                 <li>
                   <Link
-                    href="/public-token-sale-offer"
+                    href="/privacy-policy"
                     className="text-[14px] font-spaceGrotesk text-white hover:underline"
                   >
                     Privacy Policy
@@ -276,7 +275,7 @@ export default function FooterMobile() {
                 </li>
                 <li>
                   <Link
-                    href="/public-token-sale-offer"
+                    href="/risk-disclosure"
                     className="text-[14px] font-spaceGrotesk text-white hover:underline"
                   >
                     Risk Disclosure
@@ -287,7 +286,7 @@ export default function FooterMobile() {
                     href="/terms-of-service"
                     className="text-[14px] font-spaceGrotesk text-white hover:underline"
                   >
-                    Terms of Service
+                    Terms and Conditions
                   </Link>
                 </li>
                 <li>

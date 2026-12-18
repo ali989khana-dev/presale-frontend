@@ -41,6 +41,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(dashboardUrl));
   }
 
+  if (url.pathname === '/terms-and-conditions') {
+    const terms = url.clone();
+    terms.pathname = '/terms-of-service';
+    return NextResponse.redirect(terms);
+  }
+
   const allowedPaths = [
     '/',
     '/presale',
@@ -64,8 +70,9 @@ export function middleware(request: NextRequest) {
     '/news/cybersecurity-framework',
     '/coming-soon',
     '/reward-claim',
-    '/terms-and-conditions',
     '/public-token-sale-offer',
+    '/risk-disclosure',
+    '/privacy-policy',
     '/terms-of-service'
   ];
 

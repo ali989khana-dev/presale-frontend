@@ -1,4 +1,3 @@
-import Navbar from '@/app/(homepage)/navbar';
 import FooterMobile from '@/app/(homepage)/footer-mobile';
 
 const StakingLayout = ({ children }: { children: React.ReactNode }) => {
@@ -15,7 +14,6 @@ const StakingLayout = ({ children }: { children: React.ReactNode }) => {
         overflow-x-hidden
       "
     >
-      <Navbar />
       {children}
       <div className="md:block hidden">
         <FooterMobile />

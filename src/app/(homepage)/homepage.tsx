@@ -156,8 +156,9 @@ const explorerLinks = [
 const docsLinks = [
   ['Whitepaper', '/whitepaper'],
   ['Litepaper', '/litepaper'],
-  ['Audit', '/audit'],
-  ['Terms of Service', '/terms-of-service'],
+  ['Terms and Conditions', '/terms-of-service'],
+  ['Risk Disclosure', '/risk-disclosure'],
+  ['Privacy Policy', '/privacy-policy'],
   ['Legal & Compliance', '/#legal']
 ] as const;
 const menus = {

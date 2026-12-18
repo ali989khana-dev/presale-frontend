@@ -1,4 +1,3 @@
-import Navbar from '@/app/(homepage)/navbar';
 import FooterMobile from '@/app/(homepage)/footer-mobile';
 
 const ReferralLayout = ({ children }: { children: React.ReactNode }) => {
@@ -14,7 +13,6 @@ const ReferralLayout = ({ children }: { children: React.ReactNode }) => {
         overflow-x-hidden
       "
     >
-      <Navbar />
       {children}
       <div className="md:block hidden">
         <FooterMobile />

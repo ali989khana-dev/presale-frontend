@@ -40,8 +40,7 @@ export default function Footer() {
                 {[
                   { label: 'Staking', href: '/staking' },
                   { label: 'Referral', href: '/referral' },
-                  { label: 'Whitepaper', href: '/whitepaper' },
-                  { label: 'Audit', href: '/audit' }
+                  { label: 'Whitepaper', href: '/whitepaper' }
                 ].map(link => (
                   <li key={link.label}>
                     <Link
@@ -125,18 +124,18 @@ export default function Footer() {
                 href="/terms-of-service"
                 className="text-[#3FA7FF] hover:underline transition-colors"
               >
-                Terms of Service
+                Terms and Conditions
               </Link>
               ,{' '}
               <Link
-                href="/public-token-sale-offer"
+                href="/privacy-policy"
                 className="text-[#3FA7FF] hover:underline transition-colors"
               >
                 Privacy Policy
               </Link>
               ,{' '}
               <Link
-                href="#"
+                href="/risk-disclosure"
                 className="text-[#3FA7FF] hover:underline transition-colors"
               >
                 Risk Disclosure
@@ -171,12 +170,12 @@ export default function Footer() {
                 href="/terms-of-service"
                 className="text-[#3FA7FF] font-spaceGrotesk text-[18px] font-normal leading-[24px] tracking-[0%] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer hover:underline"
               >
-                Terms of Service
+                Terms and Conditions
               </Link>
             </li>
             <li>
               <Link
-                href="/public-token-sale-offer"
+                href="/privacy-policy"
                 className="text-[#3FA7FF] font-spaceGrotesk text-[18px] font-normal leading-[24px] tracking-[0%] transition-all duration-200 ease-in-out active:scale-95 cursor-pointer hover:underline"
               >
                 Privacy Policy

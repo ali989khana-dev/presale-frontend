@@ -880,3 +880,11 @@
   border-left: 0;
   border-right: 1px solid var(--edge);
 }
+
+.mn.mn-public-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  min-height: 0;
+  overflow: visible;
+}
