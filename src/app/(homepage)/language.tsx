@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Globe } from 'lucide-react';
+import * as Select from '@radix-ui/react-select';
+import { Globe, Check, ChevronDown, Languages } from 'lucide-react';
 import { languages, messages, type Language } from './navigation-labels';
 
 function isLanguage(code: string | null): code is Language {
@@ -22,40 +23,74 @@ export function useLanguage() {
     const labels: Record<string, string> = messages[lang];
     return labels[key] ?? key;
   };
-  const code =
-    lang === 'zh-Hans'
-      ? '简体'
-      : lang === 'zh-Hant'
-      ? '繁體'
-      : lang.toUpperCase();
   return {
     lang,
     t,
     selector: (
-      <label className="mn-language" title={languages[lang]}>
-        <Globe size={14} aria-hidden="true" />
-        <span aria-hidden="true">{code}</span>
-        <select
-          aria-label={t('Navigation language')}
-          value={lang}
-          onChange={e => {
-            const next = e.target.value;
-            if (!isLanguage(next)) return;
-            set(next);
-            try {
-              localStorage.setItem('mn-nav', next);
-            } catch {
-              /* Keep the in-memory choice. */
-            }
-          }}
+      <Select.Root
+        value={lang}
+        onValueChange={next => {
+          if (!isLanguage(next)) return;
+          set(next);
+          try {
+            localStorage.setItem('mn-nav', next);
+          } catch {
+            /* Keep the in-memory choice. */
+          }
+        }}
+      >
+        <Select.Trigger
+          className="mn-language"
+          aria-label={t('Navigation language') + ' · ' + languages[lang]}
+          title={languages[lang]}
         >
-          {Object.entries(languages).map(([id, name]) => (
-            <option key={id} lang={id} dir="auto" value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+          <Globe size={16} aria-hidden />
+          {shortCode(lang)}
+          <Select.Icon>
+            <ChevronDown size={14} />
+          </Select.Icon>
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Content
+            position="popper"
+            sideOffset={10}
+            align="end"
+            collisionPadding={12}
+            className="mn-language-list font-spaceGrotesk"
+            lang={lang}
+            aria-label={t('Navigation language')}
+          >
+            <Select.Viewport>
+              <Select.Group>
+                <Select.Label className="mn-language-title" dir="auto">
+                  <Languages size={18} />
+                  {t('Navigation language')}
+                </Select.Label>
+                {Object.entries(languages).map(([id, name]) => (
+                  <Select.Item key={id} value={id} textValue={name} lang={id}>
+                    <span className="mn-locale" aria-hidden>
+                      {shortCode(id)}
+                    </span>
+                    <Select.ItemText>
+                      <bdi>{name}</bdi>
+                    </Select.ItemText>
+                    <Select.ItemIndicator>
+                      <Check size={17} />
+                    </Select.ItemIndicator>
+                  </Select.Item>
+                ))}
+              </Select.Group>
+            </Select.Viewport>
+          </Select.Content>
+        </Select.Portal>
+      </Select.Root>
     )
   };
+}
+function shortCode(id: string) {
+  return id === 'zh-Hans'
+    ? '简体'
+    : id === 'zh-Hant'
+    ? '繁體'
+    : id.toUpperCase();
 }

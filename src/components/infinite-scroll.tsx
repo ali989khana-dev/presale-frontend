@@ -128,12 +128,12 @@ export default function InfiniteScroll({
                     }}
                     className={`hero-tile relative mx-2 aspect-[3/2] shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/10 hover:ring-amber-300/80 ${
                       sizes[(i + row + (repeat % 4)) % 4]
-                    } ${row % 2 ? 'opacity-60 hover:opacity-100' : ''}`}
+                    } ${row % 2 ? 'opacity-90 hover:opacity-100' : ''}`}
                   >
                     <IncidentImage story={item} />
                     <span className={styles.label}>
-                      {item.name}
-                      <ArrowUpRight size={14} />
+                      <strong>{item.name}</strong>
+                      <span>{item.label}</span>
                     </span>
                   </a>
                 ))

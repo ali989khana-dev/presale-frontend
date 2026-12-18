@@ -234,10 +234,13 @@ export function Header() {
       setActive(null);
     }
     function outside(e: PointerEvent) {
+      if (e.target instanceof Element && e.target.closest('.mn-language-list'))
+        return;
       if (!ref.current?.contains(e.target as Node)) close();
     }
     function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && !document.querySelector('.mn-language-list'))
+        close();
     }
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);

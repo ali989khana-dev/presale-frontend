@@ -3,6 +3,7 @@ export const stories = [
     id: 'MN-07',
     name: 'Barclays US',
     date: 'Nov 2026',
+    label: 'Breach notice',
     title: 'Customer data notice',
     summary: 'The US banking arm issued a customer data breach notice.',
     url: 'https://www.mass.gov/doc/2026-2098-barclays-bank-delaware/download',
@@ -21,6 +22,7 @@ export const stories = [
     id: 'MN-08',
     name: 'State Bank of India',
     date: 'Oct 2026',
+    label: 'Customer records',
     title: 'Customer records affected',
     summary:
       'The bank reported a security incident involving customer records.',
@@ -38,6 +40,7 @@ export const stories = [
     id: 'MN-10',
     name: 'Shinhan Bank',
     date: 'Oct 2026',
+    label: 'Data breach report',
     title: 'Banking data breach report',
     summary:
       'Reporting described breaches affecting major South Korean financial institutions.',
@@ -57,6 +60,7 @@ export const stories = [
     id: 'MN-11',
     name: 'Hana Bank',
     date: 'Oct 2026',
+    label: 'Data breach report',
     title: 'Banking data breach report',
     summary:
       'Hana was among institutions identified in reports about South Korean banking data incidents.',
@@ -75,6 +79,7 @@ export const stories = [
     id: 'MN-12',
     name: 'Standard Bank',
     date: 'Mar 2026',
+    label: 'Data incident',
     title: 'Unauthorized data access',
     summary:
       'The bank published updates concerning unauthorized access to information.',
@@ -93,6 +98,7 @@ export const stories = [
     id: 'MN-14',
     name: 'OpenAI',
     date: 'May 2026',
+    label: 'Supply chain',
     title: 'Software supply chain incident',
     summary:
       'OpenAI responded to an incident involving a software dependency and reported no evidence that user data or production systems were compromised.',
@@ -111,6 +117,7 @@ export const stories = [
     id: 'MN-16',
     name: 'Uber',
     date: 'Nov 2026',
+    label: 'Driver data',
     title: 'Driver data breach notice',
     summary:
       'Uber notified drivers following an incident at a third-party provider.',
@@ -130,6 +137,7 @@ export const stories = [
     id: 'MN-17',
     name: 'Woolworths',
     date: 'Dec 2026',
+    label: 'Data disclosure',
     title: 'Data incident disclosure',
     summary:
       'Woolworths reported a data incident to the market. The number of records involved does not establish how many people were affected.',
@@ -149,6 +157,7 @@ export const stories = [
     id: 'MN-29',
     name: 'Coinbase',
     date: 'May 2025',
+    label: 'Data theft',
     title: 'Customer account data theft',
     summary:
       'Coinbase disclosed the theft of certain customer account information.',
@@ -167,6 +176,7 @@ export const stories = [
     id: 'MN-30',
     name: 'Marks & Spencer',
     date: 'May 2025',
+    label: 'Retail disruption',
     title: 'Retail operations disrupted',
     summary:
       'M&S provided updates on the cyber incident that disrupted its operations.',
@@ -186,6 +196,7 @@ export const stories = [
     id: 'MN-31',
     name: 'Jaguar Land Rover',
     date: 'Sep 2025',
+    label: 'Production halt',
     title: 'Production and sales interrupted',
     summary:
       'JLR reported an incident disrupting production and sales operations.',
@@ -205,6 +216,7 @@ export const stories = [
     id: 'MN-32',
     name: 'Qantas',
     date: 'Jul 2025',
+    label: 'Contact centre',
     title: 'Contact centre incident',
     summary:
       'Qantas confirmed an incident involving one of its contact centres.',
@@ -224,6 +236,7 @@ export const stories = [
     id: 'MN-35',
     name: 'MGM Resorts',
     date: 'Sep 2023',
+    label: 'Service disruption',
     title: 'Resort operations disrupted',
     summary:
       'MGM disclosed a September cyber incident that disrupted its operations.',
@@ -242,6 +255,7 @@ export const stories = [
     id: 'MN-36',
     name: 'Colonial Pipeline',
     date: 'May 2021',
+    label: 'Pipeline shutdown',
     title: 'Pipeline shutdown',
     summary:
       'An attack caused a pipeline disruption and visible fuel shortages in some areas.',
@@ -260,6 +274,7 @@ export const stories = [
     id: 'MN-37',
     name: 'Equifax',
     date: 'Sep 2017',
+    label: 'Data breach',
     title: 'Consumer data breach',
     summary:
       'The FTC recorded the 2017 Equifax data breach and related settlement.',
@@ -278,6 +293,7 @@ export const stories = [
     id: 'MN-38',
     name: 'Marriott / Starwood',
     date: 'Nov 2018',
+    label: 'Reservation breach',
     title: 'Reservation database breach',
     summary:
       'Marriott disclosed unauthorized access to the Starwood reservation database.',
@@ -296,6 +312,7 @@ export const stories = [
     id: 'MN-39',
     name: '23andMe',
     date: 'Oct 2023',
+    label: 'Account security',
     title: 'Account security incident',
     summary:
       '23andMe published a response to account security concerns, describing what it found and how customers could protect their accounts.',
@@ -314,6 +331,7 @@ export const stories = [
     id: 'MN-42',
     name: 'British Library',
     date: 'Oct 2023',
+    label: 'Service disruption',
     title: 'Library services disrupted',
     summary:
       'The British Library reported a cyberattack and disruption to services.',
@@ -332,6 +350,7 @@ export const stories = [
     id: 'MN-43',
     name: 'Microsoft',
     date: 'Jan 2024',
+    label: 'Email intrusion',
     title: 'Corporate email intrusion',
     summary:
       'Microsoft reported that Midnight Blizzard accessed a limited number of corporate email accounts, including those of senior leaders.',
