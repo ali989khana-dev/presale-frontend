@@ -245,9 +245,6 @@ export default function CollaborationMap() {
           );
         })}
       </svg>
-      <figcaption>
-        Illustrative connections. No partnership or endorsement implied.
-      </figcaption>
     </figure>
   );
 }
