@@ -20,6 +20,7 @@ import { blockchainItems } from '@/components/nav/config';
 import { TESTIMONIALS_MOBILE as reviews } from '@/constants/testimonials';
 import { LegalDisclosures } from './footer-mobile';
 import InfiniteScroll, { ExploreStories } from '@/components/infinite-scroll';
+import CollaborationMap from './collaboration-map';
 import './homepage.css';
 
 const channels = [
@@ -481,7 +482,7 @@ function Education() {
 function Community() {
   return (
     <>
-      <section className="mn-grid items-center">
+      <section className="mn-grid mn-collaboration items-center">
         <div>
           <h2>
             Building the
@@ -500,28 +501,7 @@ function Community() {
             Collaborate with Metanews →
           </a>
         </div>
-        <div className="mn-network" aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <path d="M50 50L14 28 46 10 82 23 90 57 68 87 32 88 10 64 14 28M50 50L46 10M50 50L82 23M50 50L90 57M50 50L68 87M50 50L32 88M50 50L10 64M10 64L82 23M32 88L90 57" />
-          </svg>
-          {[
-            [14, 28],
-            [46, 10],
-            [82, 23],
-            [90, 57],
-            [68, 87],
-            [32, 88],
-            [10, 64],
-            [50, 50]
-          ].map(([x, y], i) => (
-            <img
-              key={x}
-              style={{ left: x + '%', top: y + '%', animationDelay: -i + 's' }}
-              src={i === 7 ? art('brand') : reviews[i].avatar}
-              alt=""
-            />
-          ))}
-        </div>
+        <CollaborationMap />
       </section>
       <section id="join">
         <div className="mn-box mn-join">
