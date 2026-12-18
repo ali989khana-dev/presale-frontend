@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   ChevronDown,
   Github,
   Instagram,
@@ -259,13 +258,6 @@ function Header() {
                             rel={external ? 'noopener noreferrer' : undefined}
                           >
                             {name}
-                            {external && (
-                              <ArrowUpRight
-                                aria-hidden="true"
-                                className="inline ml-1"
-                                size={14}
-                              />
-                            )}
                           </a>
                         );
                       })}
@@ -298,11 +290,6 @@ function Header() {
                             rel="noopener noreferrer"
                           >
                             {item.name}
-                            <ArrowUpRight
-                              aria-hidden="true"
-                              className="inline ml-1"
-                              size={14}
-                            />
                           </a>
                         );
                       })}
@@ -317,7 +304,7 @@ function Header() {
                     <small>Pre-migration</small>Layer 2 · Arbitrum Orbit
                     <small>Planned</small>Layer 1 · Post-Quantum
                     <a className="mn-action mt-5" href="#roadmap">
-                      View migration roadmap →
+                      View migration roadmap
                     </a>
                     <a className="mn-secondary mt-2" href="#education">
                       What is post-quantum?
