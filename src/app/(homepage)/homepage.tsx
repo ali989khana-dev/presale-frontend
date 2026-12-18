@@ -20,6 +20,7 @@ import { blockchainItems } from '@/components/nav/config';
 import { TESTIMONIALS_MOBILE as reviews } from '@/constants/testimonials';
 import { LegalDisclosures } from './footer-mobile';
 import InfiniteScroll, { ExploreStories } from '@/components/infinite-scroll';
+import { ChainArt, WalletArt } from './card-art';
 import CollaborationMap from './collaboration-map';
 import './homepage.css';
 
@@ -28,35 +29,30 @@ const channels = [
     name: 'X',
     handle: '@metanews_com',
     url: 'https://x.com/metanews_com',
-    art: 'research',
     icon: <>𝕏</>
   },
   {
     name: 'Telegram',
     handle: 'MetaNewsCom',
     url: 'https://t.me/MetaNewsCom',
-    art: 'servers',
     icon: <Send />
   },
   {
     name: 'YouTube',
     handle: '@MetaNewsCOM',
     url: 'https://www.youtube.com/@MetaNewsCOM',
-    art: 'lock',
     icon: <Youtube />
   },
   {
     name: 'Instagram',
     handle: '@metanewsblockchain',
     url: 'https://www.instagram.com/metanewsblockchain/',
-    art: 'identity',
     icon: <Instagram />
   },
   {
     name: 'GitHub',
     handle: 'MetaNews-Presale',
     url: 'https://github.com/MetaNews-Presale',
-    art: '',
     icon: <Github />
   }
 ];
@@ -66,18 +62,57 @@ const links = [
   ['Community', '#community'],
   ['Roadmap', '#roadmap']
 ];
-const resources = [
-  [
-    'NIST publishes new PQC standards',
-    'Three standards cover digital signatures and the exchange of encryption keys.',
-    'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards'
-  ],
-  [
-    'Preparing for the transition',
-    'Read NIST’s guidance on moving to post-quantum cryptography standards.',
-    'https://www.nist.gov/publications/transition-post-quantum-cryptography-standards'
-  ]
+type Article = {
+  title: string;
+  summary?: string;
+  url: string;
+  date: string;
+  image?: string;
+};
+type Post = { title: string; url: string; image?: string };
+type Feed = { news: Article[]; posts: Record<string, Post | null> };
+const resources: Article[] = [
+  {
+    title: 'NIST Releases First 3 Finalized Post-Quantum Encryption Standards',
+    summary:
+      'Three standards cover digital signatures and the exchange of encryption keys.',
+    date: '2024-08-13',
+    url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards'
+  },
+  {
+    title: 'NIST Releases Version 2.0 of Landmark Cybersecurity Framework',
+    summary:
+      'The framework expands guidance on managing cybersecurity risks to organizations of every size.',
+    date: '2024-02-26',
+    url: 'https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework'
+  }
 ];
+function published(date: string) {
+  return new Date(date).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+function PreviewImage({
+  src,
+  children
+}: {
+  src?: string;
+  children: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState<string>();
+  if (!src || failed === src) return children;
+  return (
+    <img
+      referrerPolicy="no-referrer"
+      src={src}
+      alt=""
+      onError={() => setFailed(src)}
+    />
+  );
+}
 const applications = [
   [
     'tokens',
@@ -262,6 +297,33 @@ function Hero() {
 }
 function News() {
   const [all, setAll] = useState(false);
+  const [feed, setFeed] = useState<Feed>({ news: [], posts: {} });
+  useEffect(() => {
+    const controller = new AbortController();
+    async function refresh() {
+      try {
+        const response = await fetch('/api/home-news', {
+          signal: controller.signal
+        });
+        if (response.ok) {
+          const data: Feed = await response.json();
+          if (Array.isArray(data.news) && data.posts) setFeed(data);
+        }
+      } catch {
+        /* Keep the last successful selection while offline. */
+      }
+    }
+    refresh();
+    const interval = window.setInterval(refresh, 3600000);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+    };
+  }, []);
+  const [featured, ...more] = [
+    ...feed.news,
+    ...resources.filter(r => !feed.news.some(n => n.url === r.url))
+  ].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <section id="news">
       <div className="flex justify-between gap-4 items-center">
@@ -279,39 +341,58 @@ function News() {
         across our channels.
       </p>
       <div className="mn-grid mt-8">
-        <a className="mn-box mn-feature" href={resources[0][2]}>
-          <img src={art('network')} alt="" />
+        <a className="mn-box mn-feature" href={featured.url}>
+          <PreviewImage src={featured.image}>
+            <img src={art('network')} alt="" />
+          </PreviewImage>
           <div>
-            <small>News · Post-quantum</small>
-            <h3>{resources[0][0]}</h3>
-            <p>{resources[0][1]}</p>
+            <small>NIST · Security & research</small>
+            <h3>{featured.title}</h3>
+            <p>{featured.summary}</p>
             <div className="flex justify-between mt-5">
-              <span>13 Aug 2024 · NIST</span>
+              <span>{published(featured.date)} · NIST</span>
               <b>Read article →</b>
             </div>
           </div>
         </a>
         <div className="grid grid-cols-2 gap-4">
-          {channels.slice(0, 4).map(c => (
-            <a key={c.name} href={c.url} className="mn-box mn-channel">
-              <img src={art(c.art)} alt="" />
-              <div>
-                <strong className="flex items-center gap-2">
-                  {c.icon}
-                  {c.name}
-                </strong>
-                <p>{c.handle}</p>
-                <b>View latest posts →</b>
-              </div>
-            </a>
-          ))}
+          {channels.slice(0, 4).map(c => {
+            const post = feed.posts[c.name];
+            return (
+              <a
+                key={c.name}
+                href={post?.url || c.url}
+                className="mn-box mn-channel"
+              >
+                <PreviewImage src={post?.image}>
+                  <span
+                    className="mn-channel-art"
+                    data-platform={c.name}
+                    aria-hidden="true"
+                  >
+                    <img src={art('brand')} alt="" />
+                    <span>{c.icon}</span>
+                  </span>
+                </PreviewImage>
+                <div>
+                  <strong className="flex items-center gap-2">
+                    {c.icon}
+                    {c.name}
+                  </strong>
+                  <p className="line-clamp-2">{post?.title || c.handle}</p>
+                  <b>{post ? 'View post' : 'View channel'} →</b>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
       {all &&
-        resources.slice(1).map(([name, desc, url]) => (
+        more.map(({ title, summary, date, url }) => (
           <a key={url} className="mn-box block mt-5 p-6" href={url}>
-            <h3>{name}</h3>
-            <p>{desc}</p>
+            <small>{published(date)} · NIST</small>
+            <h3>{title}</h3>
+            <p>{summary}</p>
             <b>Read at NIST →</b>
           </a>
         ))}
@@ -444,7 +525,7 @@ function Education() {
             ]
           ].map(([image, stage, name, text]) => (
             <article key={name} className="mn-box">
-              <img src={art(image)} alt="" />
+              <ChainArt orbit={image === 'orbit'} />
               <div className="p-6">
                 <small>{stage}</small>
                 <h3>{name}</h3>
@@ -466,7 +547,11 @@ function Education() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
           {applications.map(([image, name, text]) => (
             <article className="mn-box flex flex-col" key={name}>
-              <img src={art(image)} alt="" />
+              {image === 'tokens' ? (
+                <WalletArt />
+              ) : (
+                <img src={art(image)} alt="" />
+              )}
               <div className="p-5 flex flex-col grow">
                 <h3>{name}</h3>
                 <p className="grow mb-5">{text}</p>

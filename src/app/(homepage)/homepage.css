@@ -565,3 +565,60 @@
     transform: translateY(9px) scale(1.45);
   }
 }
+.mn-feature > img {
+  aspect-ratio: 750 / 357;
+  object-fit: cover;
+}
+.mn-channel > img {
+  aspect-ratio: 469 / 147;
+  object-fit: cover;
+}
+.mn .mn-feature h3 {
+  font-size: clamp(23px, 2vw, 32px);
+}
+.mn-channel-art {
+  --tone: #526589;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 469/147;
+  background: radial-gradient(ellipse at 50% 110%, var(--tone), transparent 75%),
+    repeating-radial-gradient(
+      ellipse at center,
+      #ffffff18 0 1px,
+      transparent 2px 14px
+    ),
+    #07112b;
+}
+.mn-channel-art[data-platform='Telegram'] {
+  --tone: #0985cf;
+}
+.mn-channel-art[data-platform='YouTube'] {
+  --tone: #d72b45;
+}
+.mn-channel-art[data-platform='Instagram'] {
+  --tone: #be40a6;
+}
+.mn .mn-channel-art img {
+  width: auto;
+  height: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 24px var(--tone);
+}
+.mn-channel-art span {
+  display: grid;
+  place-items: center;
+  height: 44%;
+  aspect-ratio: 1;
+  background: #071125;
+  border: 1px solid var(--tone);
+  border-radius: 50%;
+  margin-left: -3%;
+  translate: 0 31%;
+}
+.mn-channel-art span svg {
+  width: 58%;
+  height: 58%;
+}
