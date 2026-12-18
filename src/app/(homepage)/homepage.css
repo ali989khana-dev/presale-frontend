@@ -203,7 +203,7 @@
   top: calc(50% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  width: 850px;
+  width: min(740px, 96vw);
   padding-top: 32px;
 }
 .mn-chain-panel {
@@ -265,7 +265,7 @@
   color: #60a5fa;
 }
 .mn-migration {
-  flex: 0 0 370px;
+  flex: 0 0 45%;
   padding-left: 24px;
   border-left: 1px solid var(--edge);
 }
@@ -355,7 +355,7 @@
 .mn-foot p {
   font-size: 16px;
 }
-@media (max-width: 1160px) {
+@media (max-width: 767px) {
   .mn-toggle {
     display: block;
   }
@@ -399,12 +399,7 @@
     border: none;
     max-height: none;
   }
-  .mn-chain-links {
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 12px;
-  }
+
   .mn-chain-links :is(a, button) {
     font-size: 18px;
     line-height: 1.55;
@@ -710,4 +705,178 @@
 .mn-channel-art span svg {
   width: 58%;
   height: 58%;
+}
+.mn-chain-panel {
+  padding: 18px;
+  gap: 18px;
+  text-align: left;
+}
+.mn-chain-links {
+  flex: none;
+  gap: 12px 10px;
+}
+.mn-chain-links :is(a, button) {
+  font-size: 14px;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+}
+.mn-menu:not([data-menu='Blockchain']) {
+  width: min(620px, 96vw);
+}
+.mn-menu:not([data-menu='Blockchain']) .mn-chain-links {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.mn-menu:not([data-menu='Blockchain']) .mn-chain-links a {
+  min-height: 35px;
+}
+.mn-migration p {
+  font-size: 14px;
+}
+.mn-migration a {
+  font-size: 14px;
+  padding: 10px;
+  min-height: 38px;
+  height: auto;
+  text-align: center;
+}
+.mn-migration img {
+  max-height: 74px;
+}
+.mn-bar select {
+  background: #10182c;
+  color: white;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 7px;
+  max-width: 88px;
+}
+.mn-bar nav[lang='ur'] :is(a, button, h3, p) {
+  line-height: 1.75;
+}
+@media (min-width: 768px) and (max-width: 1250px) {
+  .mn-socials {
+    display: none;
+  }
+  .mn-bar {
+    padding: 12px 1.5%;
+    gap: 8px;
+  }
+  .mn-bar nav {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .mn-brand {
+    font-size: 20px;
+  }
+  .mn-brand img {
+    width: 36px;
+  }
+  .mn-wallet button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+@media (min-width: 768px) and (max-width: 960px) {
+  .mn-brand span,
+  .mn-bar nav > a:first-child {
+    display: none;
+  }
+  .mn-bar nav {
+    font-size: 12px;
+  }
+  .mn-bar select {
+    max-width: 68px;
+  }
+}
+@media (max-width: 767px) {
+  .mn-menu:not([data-menu='Blockchain']) {
+    width: 100%;
+  }
+  .mn-chain-panel {
+    padding: 0;
+  }
+  .mn-chain-links :is(a, button) {
+    min-height: 36px;
+  }
+}
+.mn-content {
+  max-width: 980px;
+}
+.mn-content .mn-box img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.mn-content form :is(input, textarea) {
+  display: block;
+  margin-top: 8px;
+  background: #070e21;
+  color: white;
+  border: 1px solid #425271;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+}
+.mn-content form label {
+  min-width: 0;
+}
+.mn-content summary {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 600;
+}
+.mn-content details[open] summary {
+  color: var(--gold);
+}
+.mn-content .mn-banner {
+  width: 100%;
+  height: clamp(150px, 22vw, 275px);
+  object-fit: cover;
+  border-radius: 18px;
+  margin: 28px 0;
+}
+.mn-content .mn-step {
+  border-left: 2px solid var(--gold);
+  padding: 0 0 32px 25px;
+}
+.mn-content .mn-step:last-child {
+  padding-bottom: 0;
+}
+.mn-content article p {
+  margin-bottom: 20px;
+}
+.mn-content .mn-read {
+  max-width: 72ch;
+  margin: auto;
+}
+
+@media (max-width: 767px) {
+  .mn-chain-links {
+    gap: 4px 8px;
+  }
+  .mn-chain-links :is(a, button) {
+    padding: 0;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .mn-migration {
+    margin-top: 12px;
+    padding: 14px;
+  }
+  .mn-migration img {
+    max-height: 54px;
+  }
+}
+.mn-bar nav[lang='ur'] :is(.mn-chain-panel, .mn-chain > button) {
+  direction: rtl;
+}
+.mn-bar nav[lang='ur'] .mn-chain-links :is(a, button) {
+  text-align: right;
+}
+.mn-bar nav[lang='ur'] .mn-migration {
+  padding: 0 18px 0 0;
+  border-left: 0;
+  border-right: 1px solid var(--edge);
 }

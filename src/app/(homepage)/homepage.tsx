@@ -14,7 +14,7 @@ import {
   Youtube
 } from 'lucide-react';
 import { ConnectButton } from '@/components/ui/connect-button';
-import LanguageSelector from '@/components/LanguageSelector';
+import { useLanguage } from './language';
 import { useAccount } from 'wagmi';
 import { useConnectModal } from '@rainbow-me/rainbowkit';
 import { blockchainItems } from '@/components/nav/config';
@@ -60,8 +60,8 @@ const channels = [
 const links = [
   ['Home', '/#home'],
   ['News & Posts', '/news'],
-  ['Community', '/#community'],
-  ['Roadmap', '/#roadmap']
+  ['Community Voices', '/community-voices'],
+  ['Roadmap', '/roadmap']
 ];
 type Article = {
   title: string;
@@ -72,7 +72,7 @@ type Article = {
 };
 type Post = { title: string; url: string; image?: string };
 type Feed = { news: Article[]; posts: Record<string, Post | null> };
-const resources: Article[] = [
+export const resources: Article[] = [
   {
     title: 'NIST Releases First 3 Finalized Post-Quantum Encryption Standards',
     summary:
@@ -88,7 +88,7 @@ const resources: Article[] = [
     url: 'https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework'
   }
 ];
-function published(date: string) {
+export function published(date: string) {
   return new Date(date).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'short',
@@ -114,7 +114,7 @@ function PreviewImage({
     />
   );
 }
-const applications = [
+export const applications = [
   [
     'tokens',
     'Tokens & digital assets',
@@ -136,7 +136,7 @@ const applications = [
     'Applications that help people check identities, links and project information.'
   ]
 ];
-function art(name: string) {
+export function art(name: string) {
   return '/images/home/' + name + '.png';
 }
 function Brand() {
@@ -173,57 +173,55 @@ const menus = {
       </>
     ),
     actions: [
-      ['View migration roadmap', '/#roadmap'],
-      ['What is post-quantum?', '/#education']
+      ['View roadmap', '/roadmap'],
+      ['What is post-quantum?', '/post-quantum']
     ]
   },
   Community: {
     kicker: 'Research • News • Innovation',
-    title: 'The Post-Quantum Community',
+    title: 'Community',
     image: 'join',
     heading: 'Building Beyond Today.',
     links: [
-      ['Latest News', '/news'],
-      ['Social Posts', '/news#posts'],
-      ['Community Voices', '/#community'],
-      ['Collaborations', '/#collaborate'],
-      ['Join as a Creator', channels[1].url],
-      ['Potential Applications', '/#applications']
+      ['News & Posts', '/news'],
+      ['Community Voices', '/community-voices'],
+      ['Collaborations', '/collaborations'],
+      ['Join as a Creator', '/creator']
     ],
     description: (
-      <p>
-        Meet creators and researchers exploring the future of blockchain and
-        digital trust.
-      </p>
+      <p>Read community reviews or propose a project with Metanews.</p>
     ),
     actions: [
-      ['Join the community', '/#join'],
-      ['Explore news & posts', '/news']
+      ['Blockchain Architecture', '/architecture'],
+      ['Potential Applications', '/applications']
     ]
   },
-  'Docs & Legal': {
-    kicker: 'Metanews resources',
-    title: 'Docs & Legal',
+  Technology: {
+    kicker: 'Research • Innovation',
+    title: 'Technology',
     image: 'education',
-    heading: 'Project documentation',
-    links: docsLinks,
+    heading: 'Research Hub',
+    links: [
+      ['Layer 2 architecture', '/architecture'],
+      ['Post-quantum design', '/architecture/post-quantum'],
+      ['Preparing for a Post-Quantum World', '/post-quantum'],
+      ['Potential Applications', '/applications']
+    ],
     description: (
-      <p>
-        Read the project papers and review the risks, terms and jurisdiction
-        restrictions.
-      </p>
+      <p>Explore the standards behind digital signatures and key exchange.</p>
     ),
     actions: [
-      ['Read the whitepaper', '/whitepaper'],
-      ['Legal & compliance', '/#legal']
+      ['Research Hub', '/research'],
+      ['Roadmap', '/roadmap']
     ]
   }
 } as const;
 type MenuName = keyof typeof menus;
 const desktopHover = () =>
-  window.matchMedia('(min-width: 1161px) and (hover: hover)').matches;
+  window.matchMedia('(min-width: 768px) and (hover: hover)').matches;
 
-function Header() {
+export function Header() {
+  const { t, selector, lang } = useLanguage();
   const { address } = useAccount();
   const { openConnectModal } = useConnectModal();
   const [mobile, setMobile] = useState(false);
@@ -259,8 +257,8 @@ function Header() {
     >
       <div className="mn-bar">
         <Brand />
-        <nav className={mobile ? 'expanded' : ''}>
-          <a href="/#home">Home</a>
+        <nav lang={lang} className={mobile ? 'expanded' : ''}>
+          <a href="/#home">{t('Home')}</a>
           {(Object.keys(menus) as MenuName[]).map(name => {
             const menu = menus[name];
             return (
@@ -289,27 +287,29 @@ function Header() {
                     )
                   }
                 >
-                  {name}
+                  {t(name)}
                   <ChevronDown size={16} />
                 </button>
                 {active === name && (
-                  <div className="mn-menu">
+                  <div className="mn-menu" data-menu={name}>
                     <div className="mn-chain-panel">
                       <div className="mn-topics">
-                        <span className="mn-topics-kicker">{menu.kicker}</span>
-                        <h3>{menu.title}</h3>
+                        <span className="mn-topics-kicker">
+                          {t(menu.kicker)}
+                        </span>
+                        <h3>{t(menu.title)}</h3>
                         <div className="mn-chain-links">
                           {'links' in menu
                             ? menu.links.map(([label, href]) => (
                                 <a key={label} href={href}>
-                                  {label}
+                                  {t(label)}
                                 </a>
                               ))
                             : explorerLinks.map(item => {
                                 if (item.requiresWallet && !address)
                                   return (
                                     <button
-                                      key={item.name}
+                                      key={t(item.name)}
                                       type="button"
                                       title="Connect your wallet to view user operations"
                                       onClick={() => {
@@ -318,12 +318,12 @@ function Header() {
                                         openConnectModal?.();
                                       }}
                                     >
-                                      {item.name}
+                                      {t(item.name)}
                                     </button>
                                   );
                                 return (
                                   <a
-                                    key={item.name}
+                                    key={t(item.name)}
                                     href={
                                       item.requiresWallet
                                         ? item.href + '/' + address
@@ -344,7 +344,7 @@ function Header() {
                                         : 'noopener noreferrer'
                                     }
                                   >
-                                    {item.name}
+                                    {t(item.name)}
                                     {item.internal && (
                                       <span className="sr-only">
                                         {' '}
@@ -362,8 +362,12 @@ function Header() {
                           src={art(menu.image)}
                           alt=""
                         />
-                        <h3>{menu.heading}</h3>
-                        {menu.description}
+                        <h3>{t(menu.heading)}</h3>
+                        {lang === 'en' ? (
+                          menu.description
+                        ) : (
+                          <p>{t(name + ' description')}</p>
+                        )}
                         {menu.actions.map(([label, href], i) => (
                           <a
                             key={label}
@@ -372,7 +376,7 @@ function Header() {
                             }
                             href={href}
                           >
-                            {label}
+                            {t(label)}
                           </a>
                         ))}
                       </div>
@@ -382,8 +386,8 @@ function Header() {
               </div>
             );
           })}
-          <a href="/#roadmap">Roadmap</a>
-          <div className="flex gap-2">
+          <a href="/roadmap">{t('Roadmap')}</a>
+          <div className="mn-socials flex gap-2">
             {channels.map(c => (
               <a
                 className="mn-icon"
@@ -395,7 +399,7 @@ function Header() {
               </a>
             ))}
           </div>
-          <LanguageSelector />
+          {selector}
         </nav>
         <div className="mn-wallet">
           <ConnectButton />
@@ -432,7 +436,7 @@ function Hero() {
           trust.
         </p>
         <div className="flex flex-wrap gap-3 my-5">
-          <a className="mn-action" href="#roadmap">
+          <a className="mn-action" href="/architecture">
             Explore the blockchain
           </a>
           <a className="mn-secondary" href="#join">
@@ -443,6 +447,11 @@ function Hero() {
       </div>
     </section>
   );
+}
+function articleLink(url: string) {
+  if (url === resources[0].url) return '/news/quantum-standards';
+  if (url === resources[1].url) return '/news/cybersecurity-framework';
+  return url;
 }
 function News({ archive = false } = {}) {
   const [feed, setFeed] = useState<Feed>({ news: [], posts: {} });
@@ -468,6 +477,7 @@ function News({ archive = false } = {}) {
       window.clearInterval(interval);
     };
   }, []);
+  const [tab, setTab] = useState('News');
   const [featured, ...more] = [
     ...feed.news,
     ...resources.filter(r => !feed.news.some(n => n.url === r.url))
@@ -490,71 +500,102 @@ function News({ archive = false } = {}) {
         Follow the post-quantum transition, security developments and Metanews
         across our channels.
       </p>
-      <div className="mn-grid mt-8">
-        <a className="mn-box mn-feature" href={featured.url}>
-          <PreviewImage src={featured.image}>
-            <img src={art('network')} alt="" />
-          </PreviewImage>
-          <div>
-            <small>NIST · Security & research</small>
-            <h3>{featured.title}</h3>
-            <p>{featured.summary}</p>
-            <div className="flex justify-between mt-5">
-              <span>{published(featured.date)} · NIST</span>
-              <b>Read article →</b>
-            </div>
-          </div>
-        </a>
-        <div id="posts" className="grid grid-cols-2 gap-4 scroll-mt-24">
-          {channels.slice(0, 4).map(c => {
-            const post = feed.posts[c.name];
-            return (
-              <a
-                key={c.name}
-                href={post?.url || c.url}
-                className="mn-box mn-channel"
-              >
-                <PreviewImage src={post?.image}>
-                  <span
-                    className="mn-channel-art"
-                    data-platform={c.name}
-                    aria-hidden="true"
-                  >
-                    <img src={art('brand')} alt="" />
-                    <span>{c.icon}</span>
-                  </span>
-                </PreviewImage>
-                <div>
-                  <strong className="flex items-center gap-2">
-                    {c.icon}
-                    {c.name}
-                  </strong>
-                  <p className="line-clamp-2">{post?.title || c.handle}</p>
-                  <b>{post ? 'View post' : 'View channel'} →</b>
-                </div>
-              </a>
-            );
-          })}
+      {archive && (
+        <div className="flex gap-2 mt-5">
+          {['News', 'Posts'].map(x => (
+            <button
+              key={x}
+              aria-pressed={tab === x}
+              className={tab === x ? 'mn-action' : 'mn-secondary'}
+              onClick={() => setTab(x)}
+            >
+              {x}
+            </button>
+          ))}
         </div>
+      )}
+      <div className={archive ? 'mt-8' : 'mn-grid mt-8'}>
+        {(!archive || tab === 'News') && (
+          <a
+            className="mn-box mn-feature block"
+            href={articleLink(featured.url)}
+          >
+            <PreviewImage src={featured.image}>
+              <img src={art('network')} alt="" />
+            </PreviewImage>
+            <div>
+              <small>NIST · Security & research</small>
+              <h3>{featured.title}</h3>
+              <p>{featured.summary}</p>
+              <div className="flex justify-between mt-5">
+                <span>{published(featured.date)} · NIST</span>
+                <b>Read article →</b>
+              </div>
+            </div>
+          </a>
+        )}
+        {(!archive || tab === 'Posts') && (
+          <div id="posts" className="grid grid-cols-2 gap-4 scroll-mt-24">
+            {channels.slice(0, 4).map(c => {
+              const post = feed.posts[c.name];
+              return (
+                <a
+                  key={c.name}
+                  href={post?.url || c.url}
+                  className="mn-box mn-channel"
+                >
+                  <PreviewImage src={post?.image}>
+                    <span
+                      className="mn-channel-art"
+                      data-platform={c.name}
+                      aria-hidden="true"
+                    >
+                      <img src={art('brand')} alt="" />
+                      <span>{c.icon}</span>
+                    </span>
+                  </PreviewImage>
+                  <div>
+                    <strong className="flex items-center gap-2">
+                      {c.icon}
+                      {c.name}
+                    </strong>
+                    <p className="line-clamp-2">{post?.title || c.handle}</p>
+                    <b>{post ? 'View post' : 'View channel'} →</b>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
       </div>
       {archive &&
+        tab === 'News' &&
         more.map(({ title, summary, date, url }) => (
-          <a key={url} className="mn-box block mt-5 p-6" href={url}>
+          <a
+            key={url}
+            className="mn-box block mt-5 p-6"
+            href={articleLink(url)}
+          >
             <small>{published(date)} · NIST</small>
             <h3>{title}</h3>
             <p>{summary}</p>
-            <b>Read at NIST →</b>
+            <b>Read article →</b>
           </a>
         ))}
     </section>
   );
 }
-function Voices() {
+export function Voices({ archive = false } = {}) {
   const [start, setStart] = useState(0);
   return (
     <section id="community" className="text-center">
-      <h2>Community Voices</h2>
-      <p>Ideas, perspectives and feedback from our community.</p>
+      {archive ? <h1>Community Voices</h1> : <h2>Community Voices</h2>}
+      <p>Reviews of the original Metanews verification tools on X.</p>
+      {!archive && (
+        <a href="/community-voices">
+          <b>All reviews →</b>
+        </a>
+      )}
       <div className="mn-box flex flex-wrap justify-between items-center gap-3 p-6 my-6 text-left">
         <div>
           <h3>Community feedback</h3>
@@ -567,7 +608,7 @@ function Voices() {
         </div>
       </div>
       <div className="mn-grid text-left" aria-live="polite">
-        {[0, 1].map(offset => {
+        {(archive ? reviews.map((_, i) => i) : [0, 1]).map(offset => {
           const r = reviews[(start + offset) % reviews.length];
           return (
             <article key={r.url} className="mn-box flex flex-col p-6">
@@ -593,18 +634,19 @@ function Voices() {
         })}
       </div>
       <div className="flex justify-center gap-3 mt-6">
-        {[-1, 1].map(n => (
-          <button
-            key={n}
-            className="mn-icon"
-            aria-label={n < 0 ? 'Previous review' : 'Next review'}
-            onClick={() =>
-              setStart((start + n + reviews.length) % reviews.length)
-            }
-          >
-            {n < 0 ? <ArrowLeft /> : <ArrowRight />}
-          </button>
-        ))}
+        {!archive &&
+          [-1, 1].map(n => (
+            <button
+              key={n}
+              className="mn-icon"
+              aria-label={n < 0 ? 'Previous review' : 'Next review'}
+              onClick={() =>
+                setStart((start + n + reviews.length) % reviews.length)
+              }
+            >
+              {n < 0 ? <ArrowLeft /> : <ArrowRight />}
+            </button>
+          ))}
       </div>
     </section>
   );
@@ -735,7 +777,7 @@ function Community() {
             We welcome creators, news publishers, researchers and blockchain
             communities to help shape a safer digital future.
           </p>
-          <a className="mn-action mt-7" href={channels[1].url}>
+          <a className="mn-action mt-7" href="/collaborations">
             Collaborate with Metanews →
           </a>
         </div>
@@ -795,7 +837,7 @@ export function NewsPage() {
     </main>
   );
 }
-function Footer() {
+export function Footer() {
   return (
     <footer>
       <div className="mn-foot">
