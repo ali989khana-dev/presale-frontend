@@ -185,50 +185,74 @@ function Header() {
         <Brand />
         <nav className={mobile ? 'expanded' : ''}>
           <a href="#home">Home</a>
-          <button aria-expanded={chain} onClick={() => setChain(!chain)}>
-            Blockchain <ChevronDown size={15} />
-          </button>
-          {chain && (
-            <div className="mn-menu mn-box">
-              <div>
-                <small>Blockchain resources</small>
-                <h3>Pre-migration Layer 2 explorer</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {blockchainItems.map(item =>
-                    item.internal || (item.requiresWallet && !address) ? (
-                      <span className="text-slate-400" key={item.name}>
-                        {item.name} ·{' '}
-                        {item.requiresWallet ? 'Connect wallet' : 'Planned'}
-                      </span>
-                    ) : (
-                      <a
-                        key={item.name}
-                        href={
-                          item.requiresWallet
-                            ? item.href + '/' + address
-                            : item.href
-                        }
-                      >
-                        {item.name} ↗
-                      </a>
-                    )
-                  )}
+          <div
+            className="mn-chain"
+            onMouseEnter={() => {
+              if (
+                window.matchMedia('(min-width: 1161px) and (hover: hover)')
+                  .matches
+              )
+                setChain(true);
+            }}
+            onMouseLeave={() => {
+              if (
+                window.matchMedia('(min-width: 1161px) and (hover: hover)')
+                  .matches
+              )
+                setChain(false);
+            }}
+            onBlur={e => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setChain(false);
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={chain}
+              onClick={e =>
+                setChain(
+                  e.detail &&
+                    window.matchMedia('(min-width: 1161px) and (hover: hover)')
+                      .matches
+                    ? true
+                    : !chain
+                )
+              }
+            >
+              Blockchain <ChevronDown size={16} />
+            </button>
+            {chain && (
+              <div className="mn-menu">
+                <div className="mn-chain-panel">
+                  <div className="mn-chain-links">
+                    {blockchainItems.map(item => {
+                      const href = item.requiresWallet
+                        ? address
+                          ? item.href + '/' + address
+                          : '/coming-soon'
+                        : item.href;
+                      const external = href.startsWith('https://');
+                      return (
+                        <a
+                          key={item.name}
+                          href={href}
+                          target={external ? '_blank' : undefined}
+                          rel={external ? 'noopener noreferrer' : undefined}
+                        >
+                          {item.name}
+                        </a>
+                      );
+                    })}
+                  </div>
+                  <img
+                    src="/images/blockchain.jpg"
+                    alt=""
+                    width="200"
+                    height="240"
+                  />
                 </div>
               </div>
-              <div>
-                <img className="rounded-xl" src={art('processor')} alt="" />
-                <h3>The Metanews migration</h3>
-                <small>Pre-migration</small>Layer 2 · Arbitrum Orbit
-                <small>Planned</small>Layer 1 · Post-Quantum
-                <a className="mn-action mt-5" href="#roadmap">
-                  View migration roadmap →
-                </a>
-                <a className="mn-secondary mt-2" href="#education">
-                  What is post-quantum?
-                </a>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
           {links.slice(1).map(([name, url]) => (
             <a key={name} href={url}>
               {name}
