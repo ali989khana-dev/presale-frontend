@@ -50,6 +50,7 @@ export function middleware(request: NextRequest) {
     '/litepaper',
     '/audit',
     '/animations',
+    '/news',
     '/coming-soon',
     '/reward-claim',
     '/terms-and-conditions',

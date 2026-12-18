@@ -17,7 +17,7 @@ import { ConnectButton } from '@/components/ui/connect-button';
 import LanguageSelector from '@/components/LanguageSelector';
 import { useAccount } from 'wagmi';
 import { useConnectModal } from '@rainbow-me/rainbowkit';
-import { blockchainItems, JERICO_EXPLORER } from '@/components/nav/config';
+import { blockchainItems } from '@/components/nav/config';
 import { TESTIMONIALS_MOBILE as reviews } from '@/constants/testimonials';
 import { LegalDisclosures } from './footer-mobile';
 import InfiniteScroll, { ExploreStories } from '@/components/infinite-scroll';
@@ -58,10 +58,10 @@ const channels = [
   }
 ];
 const links = [
-  ['Home', '#home'],
-  ['News & Posts', '#news'],
-  ['Community', '#community'],
-  ['Roadmap', '#roadmap']
+  ['Home', '/#home'],
+  ['News & Posts', '/news'],
+  ['Community', '/#community'],
+  ['Roadmap', '/#roadmap']
 ];
 type Article = {
   title: string;
@@ -141,7 +141,7 @@ function art(name: string) {
 }
 function Brand() {
   return (
-    <a className="mn-brand" href="#home">
+    <a className="mn-brand" href="/#home">
       <img src={art('brand')} alt="" />
       <span>
         Metanews<small>For a post-quantum era</small>
@@ -149,33 +149,90 @@ function Brand() {
     </a>
   );
 }
-const communityLinks = [
-  ['Quantum Computing', 'https://www.ibm.com/quantum'],
-  ['Latest News', '#news'],
-  ['Cryptography', '#education'],
-  ['Community Voices', '#community'],
-  ['Blockchain', '#roadmap'],
-  ['Potential Applications', '#applications'],
-  ['NIST Research', 'https://csrc.nist.gov/projects/post-quantum-cryptography'],
-  ['Collaborate', '#collaborate'],
-  ['Layer 2 Explorer', JERICO_EXPLORER],
-  ['Join the Community', '#join']
+const explorerLinks = [
+  ...blockchainItems.filter(item => !item.internal),
+  ...blockchainItems.filter(item => item.internal)
+];
+const docsLinks = [
+  ['Whitepaper', '/whitepaper'],
+  ['Litepaper', '/litepaper'],
+  ['Audit', '/audit'],
+  ['Terms of Service', '/terms-of-service'],
+  ['Legal & Compliance', '/#legal']
 ] as const;
-
-const explorerLinks = blockchainItems.filter(item =>
-  item.href.startsWith('https://')
-);
+const menus = {
+  Blockchain: {
+    kicker: 'Pre-migration',
+    title: 'Layer 2 Explorer',
+    image: 'processor',
+    heading: 'The Metanews migration',
+    description: (
+      <>
+        <small>Pre-migration</small>Layer 2 · Arbitrum Orbit
+        <small>Post-migration · Planned</small>Layer 1 · Post-Quantum
+      </>
+    ),
+    actions: [
+      ['View migration roadmap', '/#roadmap'],
+      ['What is post-quantum?', '/#education']
+    ]
+  },
+  Community: {
+    kicker: 'Research • News • Innovation',
+    title: 'The Post-Quantum Community',
+    image: 'join',
+    heading: 'Building Beyond Today.',
+    links: [
+      ['Latest News', '/news'],
+      ['Social Posts', '/news#posts'],
+      ['Community Voices', '/#community'],
+      ['Collaborations', '/#collaborate'],
+      ['Join as a Creator', channels[1].url],
+      ['Potential Applications', '/#applications']
+    ],
+    description: (
+      <p>
+        Meet creators and researchers exploring the future of blockchain and
+        digital trust.
+      </p>
+    ),
+    actions: [
+      ['Join the community', '/#join'],
+      ['Explore news & posts', '/news']
+    ]
+  },
+  'Docs & Legal': {
+    kicker: 'Metanews resources',
+    title: 'Docs & Legal',
+    image: 'education',
+    heading: 'Project documentation',
+    links: docsLinks,
+    description: (
+      <p>
+        Read the project papers and review the risks, terms and jurisdiction
+        restrictions.
+      </p>
+    ),
+    actions: [
+      ['Read the whitepaper', '/whitepaper'],
+      ['Legal & compliance', '/#legal']
+    ]
+  }
+} as const;
+type MenuName = keyof typeof menus;
+const desktopHover = () =>
+  window.matchMedia('(min-width: 1161px) and (hover: hover)').matches;
 
 function Header() {
   const { address } = useAccount();
   const { openConnectModal } = useConnectModal();
   const [mobile, setMobile] = useState(false);
-  const [chain, setChain] = useState(false);
+  const [active, setActive] = useState<MenuName | null>(null);
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     function close() {
       setMobile(false);
-      setChain(false);
+      setActive(null);
     }
     function outside(e: PointerEvent) {
       if (!ref.current?.contains(e.target as Node)) close();
@@ -196,129 +253,136 @@ function Header() {
       onClick={e => {
         if ((e.target as HTMLElement).closest('a')) {
           setMobile(false);
-          setChain(false);
+          setActive(null);
         }
       }}
     >
       <div className="mn-bar">
         <Brand />
         <nav className={mobile ? 'expanded' : ''}>
-          <a href="#home">Home</a>
-          <div
-            className="mn-chain"
-            onMouseEnter={() => {
-              if (
-                window.matchMedia('(min-width: 1161px) and (hover: hover)')
-                  .matches
-              )
-                setChain(true);
-            }}
-            onMouseLeave={() => {
-              if (
-                window.matchMedia('(min-width: 1161px) and (hover: hover)')
-                  .matches
-              )
-                setChain(false);
-            }}
-            onBlur={e => {
-              if (!e.currentTarget.contains(e.relatedTarget)) setChain(false);
-            }}
-          >
-            <button
-              type="button"
-              aria-expanded={chain}
-              onClick={e =>
-                setChain(
-                  e.detail &&
-                    window.matchMedia('(min-width: 1161px) and (hover: hover)')
-                      .matches
-                    ? true
-                    : !chain
-                )
-              }
-            >
-              Blockchain <ChevronDown size={16} />
-            </button>
-            {chain && (
-              <div className="mn-menu">
-                <div className="mn-chain-panel">
-                  <div className="mn-topics">
-                    <span className="mn-topics-kicker">
-                      Research • News • Innovation
-                    </span>
-                    <h3>The Post-Quantum Community.</h3>
-                    <div className="mn-chain-links">
-                      {communityLinks.map(([name, href]) => {
-                        const external = href.startsWith('https://');
-                        return (
+          <a href="/#home">Home</a>
+          {(Object.keys(menus) as MenuName[]).map(name => {
+            const menu = menus[name];
+            return (
+              <div
+                className="mn-chain"
+                key={name}
+                onMouseEnter={() => {
+                  if (desktopHover()) setActive(name);
+                }}
+                onMouseLeave={() => {
+                  if (desktopHover()) setActive(null);
+                }}
+                onBlur={e => {
+                  if (!e.currentTarget.contains(e.relatedTarget))
+                    setActive(current => (current === name ? null : current));
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={active === name}
+                  onClick={e =>
+                    setActive(
+                      active === name && !(e.detail && desktopHover())
+                        ? null
+                        : name
+                    )
+                  }
+                >
+                  {name}
+                  <ChevronDown size={16} />
+                </button>
+                {active === name && (
+                  <div className="mn-menu">
+                    <div className="mn-chain-panel">
+                      <div className="mn-topics">
+                        <span className="mn-topics-kicker">{menu.kicker}</span>
+                        <h3>{menu.title}</h3>
+                        <div className="mn-chain-links">
+                          {'links' in menu
+                            ? menu.links.map(([label, href]) => (
+                                <a key={label} href={href}>
+                                  {label}
+                                </a>
+                              ))
+                            : explorerLinks.map(item => {
+                                if (item.requiresWallet && !address)
+                                  return (
+                                    <button
+                                      key={item.name}
+                                      type="button"
+                                      title="Connect your wallet to view user operations"
+                                      onClick={() => {
+                                        setActive(null);
+                                        setMobile(false);
+                                        openConnectModal?.();
+                                      }}
+                                    >
+                                      {item.name}
+                                    </button>
+                                  );
+                                return (
+                                  <a
+                                    key={item.name}
+                                    href={
+                                      item.requiresWallet
+                                        ? item.href + '/' + address
+                                        : item.href
+                                    }
+                                    className={
+                                      item.internal ? 'mn-upcoming' : undefined
+                                    }
+                                    title={
+                                      item.internal ? 'Coming soon' : undefined
+                                    }
+                                    target={
+                                      item.internal ? undefined : '_blank'
+                                    }
+                                    rel={
+                                      item.internal
+                                        ? undefined
+                                        : 'noopener noreferrer'
+                                    }
+                                  >
+                                    {item.name}
+                                    {item.internal && (
+                                      <span className="sr-only">
+                                        {' '}
+                                        (Coming soon)
+                                      </span>
+                                    )}
+                                  </a>
+                                );
+                              })}
+                        </div>
+                      </div>
+                      <div className="mn-migration">
+                        <img
+                          className="rounded-xl"
+                          src={art(menu.image)}
+                          alt=""
+                        />
+                        <h3>{menu.heading}</h3>
+                        {menu.description}
+                        {menu.actions.map(([label, href], i) => (
                           <a
-                            key={name}
-                            href={href}
-                            target={external ? '_blank' : undefined}
-                            rel={external ? 'noopener noreferrer' : undefined}
-                          >
-                            {name}
-                          </a>
-                        );
-                      })}
-                      {explorerLinks.map(item => {
-                        if (item.requiresWallet && !address) {
-                          return (
-                            <button
-                              type="button"
-                              key={item.name}
-                              title="Connect your wallet to view user operations"
-                              onClick={() => {
-                                setChain(false);
-                                setMobile(false);
-                                openConnectModal?.();
-                              }}
-                            >
-                              {item.name}
-                            </button>
-                          );
-                        }
-                        return (
-                          <a
-                            key={item.name}
-                            href={
-                              item.requiresWallet
-                                ? item.href + '/' + address
-                                : item.href
+                            key={label}
+                            className={
+                              i ? 'mn-secondary mt-2' : 'mn-action mt-5'
                             }
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={href}
                           >
-                            {item.name}
+                            {label}
                           </a>
-                        );
-                      })}
+                        ))}
+                      </div>
                     </div>
-                    <span className="mn-topics-tagline">
-                      Building Beyond Today.
-                    </span>
                   </div>
-                  <div className="mn-migration">
-                    <img className="rounded-xl" src={art('processor')} alt="" />
-                    <h3>The Metanews migration</h3>
-                    <small>Pre-migration</small>Layer 2 · Arbitrum Orbit
-                    <small>Planned</small>Layer 1 · Post-Quantum
-                    <a className="mn-action mt-5" href="#roadmap">
-                      View migration roadmap
-                    </a>
-                    <a className="mn-secondary mt-2" href="#education">
-                      What is post-quantum?
-                    </a>
-                  </div>
-                </div>
+                )}
               </div>
-            )}
-          </div>
-          {links.slice(1).map(([name, url]) => (
-            <a key={name} href={url}>
-              {name}
-            </a>
-          ))}
+            );
+          })}
+          <a href="/#roadmap">Roadmap</a>
           <div className="flex gap-2">
             {channels.map(c => (
               <a
@@ -342,7 +406,7 @@ function Header() {
           aria-expanded={mobile}
           onClick={() => {
             setMobile(!mobile);
-            setChain(false);
+            setActive(null);
           }}
         >
           {mobile ? <X /> : <Menu />}
@@ -380,8 +444,7 @@ function Hero() {
     </section>
   );
 }
-function News() {
-  const [all, setAll] = useState(false);
+function News({ archive = false } = {}) {
   const [feed, setFeed] = useState<Feed>({ news: [], posts: {} });
   useEffect(() => {
     const controller = new AbortController();
@@ -412,14 +475,16 @@ function News() {
   return (
     <section id="news">
       <div className="flex justify-between gap-4 items-center">
-        <h2>Latest News & Posts</h2>
-        <button
-          aria-expanded={all}
-          className="mn-secondary"
-          onClick={() => setAll(!all)}
-        >
-          {all ? 'Show less' : 'All news'}
-        </button>
+        {archive ? (
+          <h1>News & Posts</h1>
+        ) : (
+          <>
+            <h2>Latest News & Posts</h2>
+            <a className="mn-secondary" href="/news">
+              All news
+            </a>
+          </>
+        )}
       </div>
       <p>
         Follow the post-quantum transition, security developments and Metanews
@@ -440,7 +505,7 @@ function News() {
             </div>
           </div>
         </a>
-        <div className="grid grid-cols-2 gap-4">
+        <div id="posts" className="grid grid-cols-2 gap-4 scroll-mt-24">
           {channels.slice(0, 4).map(c => {
             const post = feed.posts[c.name];
             return (
@@ -472,7 +537,7 @@ function News() {
           })}
         </div>
       </div>
-      {all &&
+      {archive &&
         more.map(({ title, summary, date, url }) => (
           <a key={url} className="mn-box block mt-5 p-6" href={url}>
             <small>{published(date)} · NIST</small>
@@ -716,41 +781,56 @@ export default function Homepage() {
       <Voices />
       <Education />
       <Community />
-      <footer>
-        <div className="mn-foot">
-          <div>
-            <Brand />
-            <p>
-              Explore the post-quantum future of blockchain with the Metanews
-              community.
-            </p>
-          </div>
-          <div>
-            <h3>Quick Links</h3>
-            {links.map(([name, url]) => (
-              <a href={url} key={name}>
-                {name}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h3>Docs & Legal</h3>
-            <a href="/whitepaper">Whitepaper</a>
-            <a href="/litepaper">Litepaper</a>
-            <a href="/audit">Audit</a>
-            <a href="/terms-of-service">Terms of Service</a>
-            <a href="#legal">Legal & Compliance</a>
-          </div>
-          <div>
-            <h3>Join Our Socials</h3>
-            {channels.map(c => (
-              <a href={c.url} key={c.name}>
-                {c.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
+  );
+}
+
+export function NewsPage() {
+  return (
+    <main className="mn font-spaceGrotesk">
+      <Header />
+      <News archive />
+      <Footer />
+    </main>
+  );
+}
+function Footer() {
+  return (
+    <footer>
+      <div className="mn-foot">
+        <div>
+          <Brand />
+          <p>
+            Explore the post-quantum future of blockchain with the Metanews
+            community.
+          </p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          {links.map(([name, url]) => (
+            <a href={url} key={name}>
+              {name}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h3>Docs & Legal</h3>
+          {docsLinks.map(([label, href]) => (
+            <a key={label} href={href}>
+              {label}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h3>Join Our Socials</h3>
+          {channels.map(c => (
+            <a href={c.url} key={c.name}>
+              {c.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
   );
 }
