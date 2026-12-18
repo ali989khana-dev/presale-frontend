@@ -259,7 +259,9 @@ export function Header() {
       <div className="mn-bar">
         <Brand />
         <nav lang={lang} className={mobile ? 'expanded' : ''}>
-          <a href="/#home">{t('Home')}</a>
+          <a className="mn-mobile-home" href="/#home">
+            {t('Home')}
+          </a>
           {(Object.keys(menus) as MenuName[]).map(name => {
             const menu = menus[name];
             return (
@@ -312,7 +314,9 @@ export function Header() {
                                     <button
                                       key={t(item.name)}
                                       type="button"
-                                      title="Connect your wallet to view user operations"
+                                      title={t(
+                                        'Connect your wallet to view user operations'
+                                      )}
                                       onClick={() => {
                                         setActive(null);
                                         setMobile(false);
@@ -334,7 +338,9 @@ export function Header() {
                                       item.internal ? 'mn-upcoming' : undefined
                                     }
                                     title={
-                                      item.internal ? 'Coming soon' : undefined
+                                      item.internal
+                                        ? t('Coming soon')
+                                        : undefined
                                     }
                                     target={
                                       item.internal ? undefined : '_blank'
@@ -349,7 +355,7 @@ export function Header() {
                                     {item.internal && (
                                       <span className="sr-only">
                                         {' '}
-                                        (Coming soon)
+                                        ({t('Coming soon')})
                                       </span>
                                     )}
                                   </a>
@@ -407,7 +413,7 @@ export function Header() {
         </div>
         <button
           className="mn-toggle"
-          aria-label="Toggle navigation"
+          aria-label={t('Toggle navigation')}
           aria-expanded={mobile}
           onClick={() => {
             setMobile(!mobile);

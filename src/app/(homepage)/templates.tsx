@@ -9,6 +9,15 @@ import {
   resources,
   published
 } from './homepage';
+import {
+  Layers,
+  Newspaper,
+  Microscope,
+  ShieldCheck,
+  Boxes,
+  ArrowLeft,
+  ArrowRight
+} from 'lucide-react';
 import { ChainArt, WalletArt } from './card-art';
 
 function Page({
@@ -165,77 +174,43 @@ export function Collaborations() {
   return <Application />;
 }
 
-function ArchitecturePage({ orbit }: { orbit: boolean }) {
-  const steps = orbit
-    ? [
-        [
-          '01',
-          'Sign',
-          'A wallet signs a transaction. The signature lets the network check that the account authorized the request.'
-        ],
-        [
-          '02',
-          'Execute',
-          'The Layer 2 orders transactions and runs them against its current state. Sending a token, for example, changes two balances.'
-        ],
-        [
-          '03',
-          'Inspect',
-          'Look up the transaction receipt in the explorer to check its status, block and fees. Use the Blockchain menu to explore blocks.'
-        ]
-      ]
-    : [
-        [
-          '01',
-          'Account keys',
-          'A proposed Layer 1 would need rules for generating new keys and associating them with accounts.'
-        ],
-        [
-          '02',
-          'Signature checks',
-          'Nodes would need to verify quantum-resistant signatures consistently. Signature size and verification costs affect how many transactions fit in a block.'
-        ],
-        [
-          '03',
-          'Transition',
-          'Moving existing accounts requires a tested way to prove ownership and update keys. The migration process and timing are still open.'
-        ]
-      ];
+export function ArchitecturePostQuantum() {
+  const steps = [
+    [
+      '01',
+      'Account keys',
+      'A proposed Layer 1 would need rules for generating new keys and associating them with accounts.'
+    ],
+    [
+      '02',
+      'Signature checks',
+      'Nodes would need to verify quantum-resistant signatures consistently. Signature size and verification costs affect how many transactions fit in a block.'
+    ],
+    [
+      '03',
+      'Transition',
+      'Moving existing accounts requires a tested way to prove ownership and update keys. The migration process and timing are still open.'
+    ]
+  ];
   return (
     <Page
       group="Blockchain architecture"
-      title={orbit ? 'Layer 2 on Arbitrum Orbit' : 'Post-quantum Layer 1'}
-      lead={
-        orbit
-          ? 'Follow a transaction through the existing Metanews blockchain.'
-          : 'A proposed network design. These are design considerations, and the final protocol has yet to be announced.'
-      }
+      title="Post-quantum Layer 1"
+      lead="A proposed network design. The final protocol has yet to be announced."
     >
       <div className="mn-grid items-center">
         <div>
           <div className="mn-box">
-            <ChainArt orbit={orbit} />
+            <ChainArt orbit={false} />
           </div>
-          <a
-            className="mn-secondary mt-5"
-            href={orbit ? '/architecture/post-quantum' : '/architecture'}
-          >
-            {orbit
-              ? 'Explore the proposed Layer 1'
-              : 'Explore the current Layer 2'}{' '}
-            →
+          <a className="mn-secondary mt-5" href="/architecture">
+            Explore the Layer 2 testnet →
           </a>
         </div>
         <Timeline steps={steps} />
       </div>
     </Page>
   );
-}
-export function Architecture() {
-  return <ArchitecturePage orbit />;
-}
-export function ArchitecturePostQuantum() {
-  return <ArchitecturePage orbit={false} />;
 }
 function Timeline({ steps }: { steps: string[][] }) {
   return (
@@ -250,45 +225,110 @@ function Timeline({ steps }: { steps: string[][] }) {
     </ol>
   );
 }
+const milestones = [
+  {
+    title: 'Layer 2 network',
+    status: 'Current',
+    icon: Layers,
+    image: 'orbit',
+    body: 'Metanews runs on Arbitrum Orbit. Explore blocks, transactions and wallet activity from the Blockchain menu.',
+    href: '/architecture',
+    action: 'Explore Layer 2'
+  },
+  {
+    title: 'News and community',
+    status: 'Current',
+    icon: Newspaper,
+    image: 'news',
+    body: 'News & Posts brings security updates and official social posts together. Community Voices collects reviews of our earlier verification tools.',
+    href: '/news',
+    action: 'Read news and posts'
+  },
+  {
+    title: 'Research and testing',
+    status: 'Proposed',
+    icon: Microscope,
+    image: 'research',
+    body: 'Test how post-quantum signatures affect wallet compatibility, transaction size and the time it takes to verify transactions.',
+    href: '/research',
+    action: 'Visit the Research Hub'
+  },
+  {
+    title: 'Layer 1 migration',
+    status: 'Planned direction',
+    icon: ShieldCheck,
+    image: 'shield',
+    body: 'Define how existing accounts and assets could move to a post-quantum Layer 1. Test the process and publish guidance before any migration.',
+    href: '/architecture/post-quantum',
+    action: 'See the proposed design'
+  },
+  {
+    title: 'Applications',
+    status: 'Potential uses',
+    icon: Boxes,
+    image: 'tokens',
+    body: 'Explore how developers could use Metanews for digital assets, publishing and identity. These examples are concepts, with no launch commitments.',
+    href: '/applications',
+    action: 'Explore potential applications'
+  }
+];
 export function Roadmap() {
+  const [selected, select] = useState(0);
+  const current = milestones[selected];
   return (
     <Page
       title="Metanews roadmap"
       group="Project overview"
-      lead="Follow the network, research and community work behind Metanews. Future milestones have no confirmed dates."
+      lead="Explore the network, research and community behind Metanews. Future milestones have no confirmed dates."
     >
-      <Timeline
-        steps={[
-          [
-            'Current',
-            'Layer 2 network',
-            'The existing blockchain uses Arbitrum Orbit. Transactions, blocks and wallet activity are accessible through the Blockchain menu.'
-          ],
-          [
-            'Current',
-            'News and community',
-            'The news feed brings together security updates and official social posts. Community Voices collects reviews of earlier verification tools.'
-          ],
-          [
-            'Proposed',
-            'Research and testing',
-            'Evaluate post-quantum signatures for wallet compatibility, transaction size and verification performance.'
-          ],
-          [
-            'Planned direction',
-            'Layer 1 migration',
-            'Define the transition for existing accounts and assets, test it and publish guidance before any migration.'
-          ],
-          [
-            'Potential uses',
-            'Applications',
-            'Explore tools for digital assets, publishing and identity. These examples are concepts rather than launch commitments.'
-          ]
-        ]}
-      />
-      <a className="mn-action mt-8" href="/applications">
-        Explore potential applications →
-      </a>
+      <ol className="mn-milestones" aria-label="Roadmap milestones">
+        {milestones.map(({ title, icon: Icon }, i) => (
+          <li key={title}>
+            <button
+              aria-label={title}
+              aria-pressed={i === selected}
+              aria-controls="milestone"
+              onClick={() => select(i)}
+            >
+              <span>
+                <Icon aria-hidden="true" size={23} />
+              </span>
+              <strong>{title}</strong>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <article id="milestone" className="mn-box mn-milestone">
+        <div aria-live="polite" aria-atomic="true">
+          <small>
+            0{selected + 1} / 05 · {current.status}
+          </small>
+          <h3>{current.title}</h3>
+          <p>{current.body}</p>
+          <a href={current.href}>
+            <b>{current.action} →</b>
+          </a>
+        </div>
+        <img key={current.image} src={art(current.image)} alt="" />
+        <div className="mn-controls">
+          <button
+            className="mn-icon"
+            aria-label="Previous milestone"
+            disabled={!selected}
+            onClick={() => select(selected - 1)}
+          >
+            <ArrowLeft />
+          </button>
+          <button
+            className="mn-icon"
+            aria-label="Next milestone"
+            disabled={selected === milestones.length - 1}
+            onClick={() => select(selected + 1)}
+          >
+            <ArrowRight />
+          </button>
+        </div>
+      </article>
     </Page>
   );
 }
