@@ -38,91 +38,7 @@ export default function FooterMobile() {
       {/* Content Container */}
       <div className="mx-auto w-full max-w-[1263px] md:max-w-[900px] lg:max-w-[1159px] xl:mx-0 xl:max-w-none mt-7 md:mt-0 lg:mt-0 md:pl-4 md:pr-4">
         {/* Legal Sections */}
-        <Accordion
-          type="single"
-          collapsible
-          className="w-full"
-          defaultValue="item-1"
-        >
-          <AccordionItem
-            value="item-1"
-            className="border-white border-b-[0.5px]"
-          >
-            <AccordionTrigger className="ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
-              Risk Warning
-            </AccordionTrigger>
-            <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
-              <p className="text-[14px] md:text-[16px] lg:text-[18px]">
-                Cryptocurrency trading and token purchases involve substantial
-                risk and may result in complete loss of capital. Digital assets
-                are highly volatile and may not be suitable for all investors.
-                These risks apply to the purchase and holding of Metanews tokens
-                during our token sale events.
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="item-2"
-            className="border-white border-b-[0.5px]"
-          >
-            <AccordionTrigger className="ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
-              Legal Disclaimer
-            </AccordionTrigger>
-            <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
-              <p className="text-[14px] md:text-[16px] lg:text-[18px]">
-                Metanews tokens have no intrinsic value, are not backed by
-                physical assets, and do not provide ownership rights, dividends,
-                profit-sharing, voting power, governance rights, or redemption
-                claims against the Company. They are not securities, financial
-                instruments, or legal tender in any jurisdiction. Metanews
-                tokens are utility tokens designed for future use within our
-                planned AI-powered news verification platform ecosystem,
-                currently under development. Metanews provides no investment
-                advice and assumes no liability for financial losses. Always
-                conduct thorough research before making any decisions.
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="item-3"
-            className="border-white border-b-[0.5px]"
-          >
-            <AccordionTrigger className="ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
-              Token Sale Disclaimer
-            </AccordionTrigger>
-            <AccordionContent className=" ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
-              <p className="text-[14px] md:text-[16px] lg:text-[18px]">
-                References to pricing phases or sale structures are part of our
-                access-based distribution model and do not constitute investment
-                advice, profit expectations, or financial guarantees. Metanews
-                tokens are not marketed or offered as investment products.
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="item-4"
-            className="border-white border-b-[0.5px]"
-          >
-            <AccordionTrigger className=" ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] tracking-[0%] text-white font-spaceGrotesk md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
-              Jurisdiction Notice
-            </AccordionTrigger>
-            <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
-              <p className="text-[14px] md:text-[16px] lg:text-[18px]">
-                Participation in Metanews token sales and platform access are
-                prohibited for residents, nationals, or entities in the United
-                Arab Emirates, United States, Iran, Cuba, Crimea, sanctioned
-                territories, or jurisdictions where such activities violate
-                local laws. VPN usage to circumvent these restrictions is
-                strictly prohibited. Metanews tokens are not intended for
-                distribution in jurisdictions where such activity contravenes
-                local regulations.
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+        <LegalDisclosures expanded />
 
         {/* Mobile Footer (unchanged) */}
         <div className="md:hidden">
@@ -497,5 +413,82 @@ export default function FooterMobile() {
       </div>
       </div>
     </footer>
+  );
+}
+
+export function LegalDisclosures({ expanded = false } = {}) {
+  return (
+    <Accordion
+      type="single"
+      collapsible
+      className="w-full"
+      defaultValue={expanded ? 'item-1' : undefined}
+    >
+      <AccordionItem value="item-1" className="border-white border-b-[0.5px]">
+        <AccordionTrigger className="ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
+          Risk Warning
+        </AccordionTrigger>
+        <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
+          <p className="text-[14px] md:text-[16px] lg:text-[18px]">
+            Cryptocurrency trading and token purchases involve substantial risk
+            and may result in complete loss of capital. Digital assets are
+            highly volatile and may not be suitable for all investors. These
+            risks apply to the purchase and holding of Metanews tokens during
+            our token sale events.
+          </p>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="item-2" className="border-white border-b-[0.5px]">
+        <AccordionTrigger className="ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
+          Legal Disclaimer
+        </AccordionTrigger>
+        <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
+          <p className="text-[14px] md:text-[16px] lg:text-[18px]">
+            Metanews tokens have no intrinsic value, are not backed by physical
+            assets, and do not provide ownership rights, dividends,
+            profit-sharing, voting power, governance rights, or redemption
+            claims against the Company. They are not securities, financial
+            instruments, or legal tender in any jurisdiction. Metanews tokens
+            are utility tokens designed for future use within our planned
+            AI-powered news verification platform ecosystem, currently under
+            development. Metanews provides no investment advice and assumes no
+            liability for financial losses. Always conduct thorough research
+            before making any decisions.
+          </p>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="item-3" className="border-white border-b-[0.5px]">
+        <AccordionTrigger className="ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
+          Token Sale Disclaimer
+        </AccordionTrigger>
+        <AccordionContent className=" ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
+          <p className="text-[14px] md:text-[16px] lg:text-[18px]">
+            References to pricing phases or sale structures are part of our
+            access-based distribution model and do not constitute investment
+            advice, profit expectations, or financial guarantees. Metanews
+            tokens are not marketed or offered as investment products.
+          </p>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="item-4" className="border-white border-b-[0.5px]">
+        <AccordionTrigger className=" ml-4 md:ml-4 lg:ml-4 text-[16px] md:text-[18px] lg:text-[32px] md:font-medium lg:leading-[132%] tracking-[0%] text-white font-spaceGrotesk md:items-center [&>svg]:md:translate-y-1 [&>svg]:md:translate-x-0">
+          Jurisdiction Notice
+        </AccordionTrigger>
+        <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
+          <p className="text-[14px] md:text-[16px] lg:text-[18px]">
+            Participation in Metanews token sales and platform access are
+            prohibited for residents, nationals, or entities in the United Arab
+            Emirates, United States, Iran, Cuba, Crimea, sanctioned territories,
+            or jurisdictions where such activities violate local laws. VPN usage
+            to circumvent these restrictions is strictly prohibited. Metanews
+            tokens are not intended for distribution in jurisdictions where such
+            activity contravenes local regulations.
+          </p>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }

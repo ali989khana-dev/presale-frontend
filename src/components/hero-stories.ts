@@ -6,7 +6,7 @@ const entries = [
     '7,000 BTC stolen',
     'Binance reported that attackers withdrew 7,000 bitcoin from its hot wallet. Its emergency fund covered the loss.',
     'Binance',
-    'https://www.binance.com/en/support/announcement/binance-security-breach-update-360028031711'
+    'https://www.binance.com/en/support/announcement/detail/360028031711'
   ],
   [
     'coinbase',
@@ -33,7 +33,7 @@ const entries = [
     'Corporate email accessed',
     'Microsoft disclosed that Midnight Blizzard accessed a small share of corporate email accounts, including those of senior leaders.',
     'Microsoft',
-    'https://www.microsoft.com/en-us/security/blog/2024/01/19/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/'
+    'https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard'
   ],
   [
     '23andme',
@@ -41,8 +41,8 @@ const entries = [
     '2023',
     'Family profiles exposed',
     'Attackers accessed individual accounts and used the DNA Relatives feature to see information about connected relatives.',
-    'Incident overview',
-    'https://en.wikipedia.org/wiki/2023_23andMe_data_leak'
+    'SEC filing',
+    'https://www.sec.gov/Archives/edgar/data/1804591/000095017023061138/me-20230930.htm'
   ],
   [
     'linkedin',
