@@ -510,8 +510,25 @@
   color: #edf2ff;
   font-size: clamp(18px, 1.45vw, 23px);
 }
+/* Keep the moving tiles beneath the contrast gradient, even on hover. */
 .mn-hero .hero-track:has(:hover) {
-  z-index: 2;
+  z-index: 1;
+}
+@media (min-width: 761px) {
+  .mn-intro h1 {
+    font-size: min(5vw, 80px);
+  }
+  .mn-intro p,
+  .mn-intro > div {
+    max-width: min(44vw, 46ch);
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .mn-intro a.mn-action,
+  .mn-intro a.mn-secondary {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
 }
 .mn-hero .hero-tile:focus-visible {
   outline-offset: -3px;
@@ -1017,6 +1034,14 @@
   }
 }
 
+/* The native picker can inherit white text from the header on a light menu. */
+.mn-language select,
+.mn-language option {
+  color-scheme: light;
+  color: #10182c;
+  background-color: #fff;
+  font-size: 16px;
+}
 .mn-language select {
   position: absolute;
   inset: 0;
