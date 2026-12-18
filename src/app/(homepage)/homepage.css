@@ -77,7 +77,8 @@
 .mn a.mn-box:hover {
   border-color: #ffac0880;
 }
-.mn-box small {
+.mn-box small,
+.mn-migration small {
   display: block;
   width: fit-content;
   padding: 5px 9px;
@@ -203,9 +204,8 @@
 .mn-menu {
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 680px;
+  left: -255px;
+  width: 850px;
   padding-top: 32px;
 }
 .mn-chain-panel {
@@ -220,13 +220,33 @@
   max-height: calc(100dvh - 110px);
   overflow: auto;
 }
+.mn-topics {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-block: 6px;
+}
+.mn-topics-kicker {
+  color: #a4ccff;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mn-topics-tagline {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+  color: var(--gold);
+}
 .mn-chain-links {
   display: grid;
+  align-items: center;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   flex: 1;
 }
-.mn-chain-links a {
+.mn-chain-links :is(a, button) {
+  text-align: left;
   font-size: 15px;
   font-weight: 400;
   color: #fffc;
@@ -235,14 +255,22 @@
   border-left: 1px solid #fff3;
   padding-left: 8px;
 }
-.mn-chain-links a:hover {
+.mn-chain-links :is(a, button):hover {
   color: #60a5fa;
 }
-.mn-chain-panel img {
-  width: 200px;
-  height: 240px;
-  object-fit: cover;
-  border-radius: 16px;
+.mn-migration {
+  flex: 0 0 370px;
+  padding-left: 24px;
+  border-left: 1px solid var(--edge);
+}
+.mn-migration img {
+  width: 100%;
+}
+.mn-migration small {
+  margin: 10px 0 6px;
+}
+.mn-migration a {
+  width: 100%;
 }
 .mn-feature > div,
 .mn-channel > div {
@@ -367,16 +395,21 @@
   }
   .mn-chain-links {
     display: flex;
+    align-items: stretch;
     flex-direction: column;
     gap: 12px;
   }
-  .mn-chain-links a {
+  .mn-chain-links :is(a, button) {
     font-size: 18px;
     line-height: 1.55;
     border: none;
   }
-  .mn-chain-panel img {
-    display: none;
+  .mn-migration {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    background: #10182c;
   }
 }
 @media (max-width: 760px) {

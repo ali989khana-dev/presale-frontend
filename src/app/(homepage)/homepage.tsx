@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   Github,
   Instagram,
@@ -13,10 +14,11 @@ import {
   X,
   Youtube
 } from 'lucide-react';
-import { useAccount } from 'wagmi';
 import { ConnectButton } from '@/components/ui/connect-button';
 import LanguageSelector from '@/components/LanguageSelector';
-import { blockchainItems } from '@/components/nav/config';
+import { useAccount } from 'wagmi';
+import { useConnectModal } from '@rainbow-me/rainbowkit';
+import { blockchainItems, JERICO_EXPLORER } from '@/components/nav/config';
 import { TESTIMONIALS_MOBILE as reviews } from '@/constants/testimonials';
 import { LegalDisclosures } from './footer-mobile';
 import InfiniteScroll, { ExploreStories } from '@/components/infinite-scroll';
@@ -148,10 +150,28 @@ function Brand() {
     </a>
   );
 }
+const communityLinks = [
+  ['Quantum Computing', 'https://www.ibm.com/quantum'],
+  ['Latest News', '#news'],
+  ['Cryptography', '#education'],
+  ['Community Voices', '#community'],
+  ['Blockchain', '#roadmap'],
+  ['Potential Applications', '#applications'],
+  ['NIST Research', 'https://csrc.nist.gov/projects/post-quantum-cryptography'],
+  ['Collaborate', '#collaborate'],
+  ['Layer 2 Explorer', JERICO_EXPLORER],
+  ['Join the Community', '#join']
+] as const;
+
+const explorerLinks = blockchainItems.filter(item =>
+  item.href.startsWith('https://')
+);
+
 function Header() {
+  const { address } = useAccount();
+  const { openConnectModal } = useConnectModal();
   const [mobile, setMobile] = useState(false);
   const [chain, setChain] = useState(false);
-  const { address } = useAccount();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     function close() {
@@ -223,32 +243,86 @@ function Header() {
             {chain && (
               <div className="mn-menu">
                 <div className="mn-chain-panel">
-                  <div className="mn-chain-links">
-                    {blockchainItems.map(item => {
-                      const href = item.requiresWallet
-                        ? address
-                          ? item.href + '/' + address
-                          : '/coming-soon'
-                        : item.href;
-                      const external = href.startsWith('https://');
-                      return (
-                        <a
-                          key={item.name}
-                          href={href}
-                          target={external ? '_blank' : undefined}
-                          rel={external ? 'noopener noreferrer' : undefined}
-                        >
-                          {item.name}
-                        </a>
-                      );
-                    })}
+                  <div className="mn-topics">
+                    <span className="mn-topics-kicker">
+                      Research • News • Innovation
+                    </span>
+                    <h3>The Post-Quantum Community.</h3>
+                    <div className="mn-chain-links">
+                      {communityLinks.map(([name, href]) => {
+                        const external = href.startsWith('https://');
+                        return (
+                          <a
+                            key={name}
+                            href={href}
+                            target={external ? '_blank' : undefined}
+                            rel={external ? 'noopener noreferrer' : undefined}
+                          >
+                            {name}
+                            {external && (
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className="inline ml-1"
+                                size={14}
+                              />
+                            )}
+                          </a>
+                        );
+                      })}
+                      {explorerLinks.map(item => {
+                        if (item.requiresWallet && !address) {
+                          return (
+                            <button
+                              type="button"
+                              key={item.name}
+                              title="Connect your wallet to view user operations"
+                              onClick={() => {
+                                setChain(false);
+                                setMobile(false);
+                                openConnectModal?.();
+                              }}
+                            >
+                              {item.name}
+                            </button>
+                          );
+                        }
+                        return (
+                          <a
+                            key={item.name}
+                            href={
+                              item.requiresWallet
+                                ? item.href + '/' + address
+                                : item.href
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.name}
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="inline ml-1"
+                              size={14}
+                            />
+                          </a>
+                        );
+                      })}
+                    </div>
+                    <span className="mn-topics-tagline">
+                      Building Beyond Today.
+                    </span>
                   </div>
-                  <img
-                    src="/images/blockchain.jpg"
-                    alt=""
-                    width="200"
-                    height="240"
-                  />
+                  <div className="mn-migration">
+                    <img className="rounded-xl" src={art('processor')} alt="" />
+                    <h3>The Metanews migration</h3>
+                    <small>Pre-migration</small>Layer 2 · Arbitrum Orbit
+                    <small>Planned</small>Layer 1 · Post-Quantum
+                    <a className="mn-action mt-5" href="#roadmap">
+                      View migration roadmap →
+                    </a>
+                    <a className="mn-secondary mt-2" href="#education">
+                      What is post-quantum?
+                    </a>
+                  </div>
                 </div>
               </div>
             )}
@@ -562,7 +636,7 @@ function Education() {
           </span>
         </div>
       </section>
-      <section>
+      <section id="applications">
         <h2>What could be built on Metanews?</h2>
         <p>
           A future ecosystem for authentic information, digital assets and
@@ -591,7 +665,10 @@ function Education() {
 function Community() {
   return (
     <>
-      <section className="mn-grid mn-collaboration items-center">
+      <section
+        id="collaborate"
+        className="mn-grid mn-collaboration items-center"
+      >
         <div>
           <h2>
             Building the
