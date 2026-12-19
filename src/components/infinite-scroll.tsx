@@ -13,12 +13,19 @@ import styles from './incidents.module.css';
 
 const rows = [0, 1, 2, 3].map(row => stories.filter((_, i) => i % 4 === row));
 const sizes = ['h-[94%]', 'h-[72%]', 'h-[86%]', 'h-[78%]'];
-const accent = [
-  'text-amber-300',
-  'text-rose-300',
-  'text-sky-300',
-  'text-teal-300'
-];
+const accent = {
+  Opportunity: '#54e5ad',
+  'Quantum Readiness': '#74c4ff',
+  'Digital Security': '#ff8687',
+  Ecosystem: '#c3a4ff'
+};
+const sections = [
+  ['event', 'What happened', '#ffffff'],
+  ['gap', 'Where the gap is', accent['Digital Security']],
+  ['ai', 'How AI could help', accent['Quantum Readiness']],
+  ['pq', 'Where post-quantum security fits', accent.Ecosystem],
+  ['idea', 'What we could build together on MetaNews', accent.Opportunity]
+] as const;
 
 type Story = (typeof stories)[number];
 
@@ -29,39 +36,44 @@ function IncidentImage({ story }: { story: Story }) {
       alt={story.name}
       width={640}
       height={400}
-      className={
-        story.image.endsWith('.png') && !story.image.includes('marriott')
-          ? styles.logo
-          : styles.photo
-      }
+      className={styles.photo}
+      style={{ objectPosition: `50% ${story.position}%` }}
     />
   );
 }
 
-function Preview({ story, row }: { story: Story; row: number }) {
+function Preview({
+  story,
+  row,
+  onOpen
+}: {
+  story: Story;
+  row: number;
+  onOpen: () => void;
+}) {
   return (
-    <a
+    <button
+      type="button"
       className={styles.preview}
       data-side={row < 2 ? 'bottom' : 'top'}
-      href={story.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      style={{ borderColor: accent[story.topic] }}
+      onClick={onOpen}
     >
       <div className={styles.visual}>
         <IncidentImage story={story} />
         <span>{story.name}</span>
       </div>
       <div className={styles.copy}>
-        <span>
+        <span style={{ color: accent[story.topic] }}>
           {story.date} · {story.topic}
         </span>
         <strong>{story.title}</strong>
         <p>{story.summary}</p>
         <b>
-          Read source <ArrowUpRight size={15} />
+          View story <ArrowUpRight size={15} />
         </b>
       </div>
-    </a>
+    </button>
   );
 }
 
@@ -84,6 +96,12 @@ export default function InfiniteScroll({
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
   }, [preview]);
+  function openStory(item: Story) {
+    setPreview(null);
+    setIndex(stories.indexOf(item));
+    dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+  }
   function move(delta: number) {
     setIndex(i => (i + delta + stories.length) % stories.length);
   }
@@ -111,14 +129,22 @@ export default function InfiniteScroll({
                 row % 2 ? 'reverse' : ''
               }`}
             >
-              {Array.from({ length: 8 }, (_, repeat) =>
+              {Array.from({ length: 4 }, (_, repeat) =>
                 items.map((item, i) => (
-                  <a
-                    key={repeat + item.id}
-                    href={item.url}
+                  <button
+                    type="button"
+                    key={`${repeat}-${item.id}`}
                     tabIndex={-1}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={() => openStory(item)}
+                    onPointerLeave={e => {
+                      if (
+                        !(
+                          e.relatedTarget instanceof Element &&
+                          e.relatedTarget.closest('.' + styles.preview)
+                        )
+                      )
+                        setPreview(null);
+                    }}
                     onPointerEnter={e => {
                       if (
                         e.pointerType === 'mouse' &&
@@ -127,15 +153,15 @@ export default function InfiniteScroll({
                         setPreview(item);
                     }}
                     className={`hero-tile relative mx-2 aspect-[3/2] shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/10 hover:ring-amber-300/80 ${
-                      sizes[(i + row + (repeat % 4)) % 4]
+                      sizes[(i + row + (repeat % 2)) % 4]
                     } ${row % 2 ? 'opacity-90 hover:opacity-100' : ''}`}
                   >
                     <IncidentImage story={item} />
                     <span className={styles.label}>
                       <strong>{item.name}</strong>
-                      <span>{item.label}</span>
+                      <span>{item.title}</span>
                     </span>
-                  </a>
+                  </button>
                 ))
               )}
             </div>
@@ -144,6 +170,7 @@ export default function InfiniteScroll({
         {preview && (
           <Preview
             key={preview.id}
+            onOpen={() => openStory(preview)}
             story={preview}
             row={stories.indexOf(preview) % 4}
           />
@@ -164,7 +191,7 @@ export default function InfiniteScroll({
       >
         <article>
           <div className="relative">
-            <div className="aspect-[3/2]">
+            <div className="aspect-[2/1]">
               <IncidentImage story={story} />
             </div>
             <button
@@ -178,54 +205,71 @@ export default function InfiniteScroll({
           </div>
           <div className="p-6" aria-live="polite">
             <p
-              className={`text-xs font-bold uppercase tracking-wider ${
-                accent[index % 4]
-              }`}
+              className="text-xs font-bold uppercase tracking-wider"
+              style={{ color: accent[story.topic] }}
             >
               {story.topic} · {story.date}
             </p>
             <h2 id={heading} className="mt-2 text-2xl leading-tight font-bold">
               {story.name} — {story.title}
             </h2>
-            <p className="my-4 text-base leading-relaxed text-slate-300">
-              {story.summary}
-            </p>
+            <dl className="my-5 space-y-4">
+              {sections.map(([key, label, color]) => (
+                <div key={key}>
+                  <dt className="font-semibold" style={{ color }}>
+                    {label}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-slate-300">
+                    {story[key]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <a
               href={story.url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-semibold text-amber-300 hover:underline"
             >
-              Source · {story.source}
+              {story.source === 'www.sec.gov'
+                ? 'Find filing on EDGAR'
+                : 'Read source · ' + story.source}
               <ArrowUpRight size={16} />
             </a>
             <div className="mt-5 text-xs leading-relaxed text-slate-400">
-              {story.caption}{' '}
-              <a
-                className="underline"
-                href={story.credit}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {story.author}
-              </a>{' '}
-              ·{' '}
-              {story.licenseUrl ? (
-                <a
-                  className="underline"
-                  href={story.licenseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {story.license}
-                </a>
-              ) : (
-                story.license
-              )}{' '}
-              · Image may be cropped to fit.
+              {story.caption}
+              {story.credit && (
+                <>
+                  {' '}
+                  ·{' '}
+                  <a
+                    className="underline"
+                    href={story.credit}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {story.author}
+                  </a>
+                  {story.licenseUrl && (
+                    <>
+                      {' '}
+                      ·{' '}
+                      <a
+                        className="underline"
+                        href={story.licenseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}{' '}
+                  · Cropped to fit.
+                </>
+              )}
             </div>
           </div>
-          <footer className="flex items-center justify-between border-t border-white/10 px-5 py-3">
+          <footer className="sticky bottom-0 bg-[#0a1228] flex items-center justify-between border-t border-white/10 px-5 py-3">
             <button
               type="button"
               aria-label="Previous story"

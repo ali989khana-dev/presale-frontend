@@ -436,14 +436,14 @@ function Hero() {
       <InfiniteScroll dialogRef={dialogRef} />
       <div className="mn-intro">
         <h1>
-          Is your digital world
+          Building the next blockchain era.
           <br />
-          <b>quantum-ready?</b>
+          <b>For a post-quantum world.</b>
         </h1>
         <p>
-          Metanews is evolving from Layer 2 to a planned post-quantum Layer 1
-          blockchain. Explore the security landscape and the future of digital
-          trust.
+          A new generation of blockchain infrastructure designed to power
+          autonomous AI, decentralized finance, digital ownership and the global
+          economy of tomorrow.
         </p>
         <div className="flex flex-wrap gap-3 my-5">
           <a className="mn-action" href="/architecture">
