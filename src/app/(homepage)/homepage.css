@@ -476,19 +476,21 @@
   min-height: clamp(600px, 49vw, 810px);
   background: #060a1c;
 }
-.mn-hero:before {
+/* Keep the contrast layer close to the copy as the hero grows. */
+.mn-intro::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: 2;
+  z-index: -1;
   pointer-events: none;
-  background: linear-gradient(0deg, #070d2280, transparent 6%),
-    radial-gradient(
-      ellipse 64% 61% at 18% 53%,
-      #030718fa 10%,
-      #040919f5 59%,
-      transparent 85%
-    );
+  inset: 84px auto 50px -18px;
+  width: min(calc(44vw + 52px), 650px);
+  background: #04091beb;
+  border-radius: 12%;
+  filter: blur(24px);
+}
+.mn-intro h1,
+.mn-intro p {
+  text-shadow: 0 1px 5px #020617;
 }
 .mn-intro {
   width: min(1190px, 90%);
@@ -565,14 +567,10 @@
     padding: 12px;
     font-size: 13px;
   }
-  .mn-hero:before {
-    background: linear-gradient(
-      0deg,
-      #04081855,
-      #040818ed 32%,
-      #040818ed 68%,
-      #04081844
-    );
+  .mn-intro::before {
+    inset: 110px -4% 108px;
+    width: auto;
+    filter: blur(18px);
   }
 }
 
@@ -1176,40 +1174,29 @@
   flex-shrink: 0;
   color: var(--gold);
 }
-.mn-digits {
+.mn-digits,
+.mn-member-label {
   display: flex;
-  overflow: hidden;
-  font-size: 22px;
-  font-variant-numeric: tabular-nums;
-  height: 1.2em;
+  align-items: center;
+  min-height: 26px;
   line-height: 1.2;
 }
-.mn-reel {
-  display: grid;
-  height: max-content;
-  transform: translateY(calc(1.2em - 100%));
+.mn-digits {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.mn-digits > [aria-hidden],
+.mn-member-label > span {
+  text-box: trim-both cap alphabetic;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mn-reel {
-    animation: mn-count 1.6s cubic-bezier(0.16, 0.7, 0.25, 1) backwards;
-  }
-  .mn-reel:last-child {
-    animation-iteration-count: infinite;
-    animation-duration: 20s;
-    animation-name: mn-tick;
-  }
-  @keyframes mn-count {
-    from {
-      transform: translateY(0);
-    }
+  .mn-digits > [aria-hidden] {
+    animation: mn-tick 350ms ease-out;
   }
   @keyframes mn-tick {
     from {
-      transform: translateY(0);
-    }
-    8%,
-    100% {
-      transform: translateY(calc(1.2em - 100%));
+      opacity: 0.6;
+      transform: translateY(4px);
     }
   }
 }

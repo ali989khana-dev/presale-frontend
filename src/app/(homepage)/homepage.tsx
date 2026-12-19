@@ -431,32 +431,39 @@ export function Header() {
     </header>
   );
 }
+const communityEstimate = 160_000;
+
 function CommunityCounter() {
-  const total = '160,000';
+  const [count, setCount] = useState(communityEstimate);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+
+    // Animate toward the supplied estimate without inventing new signups.
+    let remaining = 20;
+    setCount(communityEstimate - remaining);
+    const timer = window.setInterval(() => {
+      remaining = motion.matches ? 0 : remaining - 1;
+      setCount(communityEstimate - remaining);
+      if (!remaining) window.clearInterval(timer);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <div className="mn-counter">
       <Users aria-hidden="true" size={24} />
-      <strong>
-        <span className="sr-only">{total}</span>
-        <span aria-hidden="true" className="mn-digits" translate="no" dir="ltr">
-          {Array.from(total, (digit, i) => {
-            if (digit === ',') return digit;
-            const steps = Number(digit) || 10;
-            return (
-              <span
-                key={i}
-                className="mn-reel"
-                style={{ animationDelay: `${i * 70}ms` }}
-              >
-                {Array.from({ length: steps + 1 }, (_, n) => (
-                  <span key={n}>{n % 10}</span>
-                ))}
-              </span>
-            );
-          })}
+      <strong className="mn-digits" translate="no" dir="ltr">
+        <span className="sr-only">
+          {communityEstimate.toLocaleString('en-US')}
+        </span>
+        <span key={count} aria-hidden="true">
+          {count.toLocaleString('en-US')}
         </span>
       </strong>
-      <span>Community Members</span>
+      <span className="mn-member-label">
+        <span>Community Members</span>
+      </span>
     </div>
   );
 }
