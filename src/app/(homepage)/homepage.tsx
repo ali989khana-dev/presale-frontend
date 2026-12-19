@@ -442,9 +442,8 @@ function Hero() {
           <b>For a post-quantum world.</b>
         </h1>
         <p>
-          A new generation of blockchain infrastructure designed to power
-          autonomous AI, decentralized finance, digital ownership and the global
-          economy of tomorrow.
+          Powering the next generation of AI, decentralized finance and digital
+          ownership.
         </p>
         <div className="flex flex-wrap gap-3 my-5">
           <a className="mn-action" href="/architecture">

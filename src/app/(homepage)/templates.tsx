@@ -245,8 +245,8 @@ const milestones = [
     action: 'Read news and posts'
   },
   {
-    title: 'Research and testing',
-    status: 'Proposed',
+    title: 'Token development and launch',
+    status: 'Target · December 2027',
     icon: Microscope,
     image: 'research',
     body: 'Test how post-quantum signatures affect wallet compatibility, transaction size and the time it takes to verify transactions.',
@@ -254,8 +254,8 @@ const milestones = [
     action: 'Visit the Research Hub'
   },
   {
-    title: 'Layer 1 migration',
-    status: 'Planned direction',
+    title: 'Layer 1 launch',
+    status: 'Target · June 2028',
     icon: ShieldCheck,
     image: 'shield',
     body: 'Define how existing accounts and assets could move to a post-quantum Layer 1. Test the process and publish guidance before any migration.',
@@ -279,7 +279,7 @@ export function Roadmap() {
     <Page
       title="Metanews roadmap"
       group="Project overview"
-      lead="Explore the network, research and community behind Metanews. Future milestones have no confirmed dates."
+      lead="Metanews aims to launch the token and list it on exchanges in December 2027, followed by the Layer 1 mainnet in June 2028. Both dates are provisional."
     >
       <ol className="mn-milestones" aria-label="Roadmap milestones">
         {milestones.map(({ title, icon: Icon }, i) => (
