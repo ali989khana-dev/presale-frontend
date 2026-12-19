@@ -36,6 +36,7 @@
   align-items: center;
   gap: 5px;
   color: #ffca68;
+  transition: color 180ms ease;
   font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 600;
 }
@@ -46,7 +47,7 @@
   height: 5px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 7px #ffac0880;
+  box-shadow: 0 0 7px currentColor;
 }
 .preview {
   text-align: start;
@@ -154,4 +155,43 @@
       transform: translateX(12px) scale(0.96);
     }
   }
+}
+
+.wall:has(+ .panel[open]) :global(.hero-track) {
+  animation-play-state: paused;
+}
+.panel {
+  position: absolute;
+  inset: 0 3% 0 auto;
+  margin: auto 0;
+  z-index: 6;
+  width: min(43%, 475px);
+  max-height: min(calc(100% - 36px), 80dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--story-color) transparent;
+  padding: 0;
+  color: white;
+  background: #0a1228;
+  border: 2px solid var(--story-color);
+  border-radius: 24px;
+  box-shadow: 0 0 26px color-mix(in srgb, var(--story-color) 25%, transparent),
+    0 16px 52px #000a;
+}
+@media (max-width: 760px) {
+  .panel {
+    width: min(94%, 440px);
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+.tile:hover,
+.tile:focus-visible {
+  box-shadow: 0 0 0 2px var(--story-color),
+    0 0 16px color-mix(in srgb, var(--story-color) 35%, transparent);
+}
+.tile:is(:hover, :focus-visible) .label span {
+  color: var(--story-color);
 }

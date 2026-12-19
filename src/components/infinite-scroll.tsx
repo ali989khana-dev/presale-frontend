@@ -77,6 +77,13 @@ function Preview({
   );
 }
 
+function showStory(panel: HTMLDialogElement | null) {
+  if (!panel) return;
+  panel.show();
+  panel.scrollTop = 0;
+  panel.scrollIntoView({ block: 'nearest' });
+}
+
 export default function InfiniteScroll({
   dialogRef
 }: {
@@ -89,18 +96,28 @@ export default function InfiniteScroll({
   const story = stories[index];
   const [preview, setPreview] = useState<Story | null>(null);
   useEffect(() => {
-    if (!preview) return;
+    const panel = dialog.current;
+    function dismiss(e: PointerEvent) {
+      if (panel?.open && e.target instanceof Node && !panel.contains(e.target))
+        panel.close();
+    }
     function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape') setPreview(null);
+      if (e.key === 'Escape') {
+        setPreview(null);
+        panel?.close();
+      }
     }
     document.addEventListener('keydown', escape);
-    return () => document.removeEventListener('keydown', escape);
-  }, [preview]);
+    document.addEventListener('pointerdown', dismiss);
+    return () => {
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', dismiss);
+    };
+  }, [dialog]);
   function openStory(item: Story) {
     setPreview(null);
     setIndex(stories.indexOf(item));
-    dialog.current?.showModal();
-    dialog.current?.scrollTo(0, 0);
+    showStory(dialog.current);
   }
   function move(delta: number) {
     setIndex(i => (i + delta + stories.length) % stories.length);
@@ -134,6 +151,11 @@ export default function InfiniteScroll({
                   <button
                     type="button"
                     key={`${repeat}-${item.id}`}
+                    style={
+                      {
+                        '--story-color': accent[item.topic]
+                      } as React.CSSProperties
+                    }
                     tabIndex={-1}
                     onClick={() => openStory(item)}
                     onPointerLeave={e => {
@@ -147,12 +169,13 @@ export default function InfiniteScroll({
                     }}
                     onPointerEnter={e => {
                       if (
+                        !dialog.current?.open &&
                         e.pointerType === 'mouse' &&
                         window.matchMedia('(min-width: 761px)').matches
                       )
                         setPreview(item);
                     }}
-                    className={`hero-tile relative mx-2 aspect-[3/2] shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/10 hover:ring-amber-300/80 ${
+                    className={`hero-tile relative mx-2 aspect-[3/2] shrink-0 overflow-hidden rounded-2xl ${styles.tile} ${
                       sizes[(i + row + (repeat % 2)) % 4]
                     } ${row % 2 ? 'opacity-90 hover:opacity-100' : ''}`}
                   >
@@ -184,16 +207,11 @@ export default function InfiniteScroll({
           if (e.key === 'ArrowLeft') move(-1);
           if (e.key === 'ArrowRight') move(1);
         }}
-        onClick={e => {
-          if (e.target === e.currentTarget) dialog.current?.close();
-        }}
-        className="fixed inset-0 m-auto max-h-[90dvh] w-[min(92vw,440px)] overflow-y-auto rounded-3xl border border-white/15 bg-[#0a1228] text-white shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+        style={{ '--story-color': accent[story.topic] } as React.CSSProperties}
+        className={styles.panel}
       >
         <article>
-          <div className="relative">
-            <div className="aspect-[2/1]">
-              <IncidentImage story={story} />
-            </div>
+          <div className="sticky top-0 z-10 h-0">
             <button
               type="button"
               aria-label="Close story"
@@ -202,6 +220,9 @@ export default function InfiniteScroll({
             >
               <X size={20} />
             </button>
+          </div>
+          <div className="aspect-[2/1]">
+            <IncidentImage story={story} />
           </div>
           <div className="p-6" aria-live="polite">
             <p
@@ -304,7 +325,7 @@ export function ExploreStories({
   return (
     <button
       type="button"
-      onClick={() => dialogRef.current?.showModal()}
+      onClick={() => showStory(dialogRef.current)}
       className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/20 bg-[#08112c]/95 px-4 py-2 text-sm font-semibold text-white shadow-lg hover:border-amber-300"
     >
       <Layers size={16} className="text-amber-300" />

@@ -139,12 +139,13 @@ export const applications = [
 export function art(name: string) {
   return '/images/home/' + name + '.png';
 }
-function Brand() {
+function Brand({ registered = false }: { registered?: boolean }) {
   return (
     <a className="mn-brand" href="/#home">
       <img src={art('brand')} alt="" />
       <span>
-        Metanews<small>For a post-quantum era</small>
+        Metanews{registered && <sup>®</sup>}
+        <small>For a post-quantum era</small>
       </span>
     </a>
   );
@@ -436,7 +437,7 @@ function Hero() {
       <InfiniteScroll dialogRef={dialogRef} />
       <div className="mn-intro">
         <h1>
-          Building the next blockchain era.
+          Building the next Ethereum.
           <br />
           <b>For a post-quantum world.</b>
         </h1>
@@ -857,7 +858,7 @@ export function Footer() {
     <footer>
       <div className="mn-foot">
         <div>
-          <Brand />
+          <Brand registered />
           <p>
             Explore the post-quantum future of blockchain with the Metanews
             community.
