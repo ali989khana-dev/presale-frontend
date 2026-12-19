@@ -10,6 +10,7 @@ import {
   Menu,
   Play,
   Send,
+  Users,
   X,
   Youtube
 } from 'lucide-react';
@@ -430,6 +431,36 @@ export function Header() {
     </header>
   );
 }
+function CommunityCounter() {
+  const total = '160,000';
+  return (
+    <div className="mn-counter">
+      <Users aria-hidden="true" size={24} />
+      <strong>
+        <span className="sr-only">{total}</span>
+        <span aria-hidden="true" className="mn-digits" translate="no" dir="ltr">
+          {Array.from(total, (digit, i) => {
+            if (digit === ',') return digit;
+            const steps = Number(digit) || 10;
+            return (
+              <span
+                key={i}
+                className="mn-reel"
+                style={{ animationDelay: `${i * 70}ms` }}
+              >
+                {Array.from({ length: steps + 1 }, (_, n) => (
+                  <span key={n}>{n % 10}</span>
+                ))}
+              </span>
+            );
+          })}
+        </span>
+      </strong>
+      <span>Community Members</span>
+    </div>
+  );
+}
+
 function Hero() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   return (
@@ -453,7 +484,10 @@ function Hero() {
             Join the community
           </a>
         </div>
-        <ExploreStories dialogRef={dialogRef} />
+        <CommunityCounter />
+        <div className="sr-only focus-within:not-sr-only">
+          <ExploreStories dialogRef={dialogRef} />
+        </div>
       </div>
     </section>
   );

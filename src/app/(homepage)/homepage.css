@@ -155,7 +155,7 @@
   position: relative;
 }
 .mn-brand {
-  gap: 9px;
+  gap: 1px;
   font-size: 27px;
   font-weight: bold;
   line-height: 1.1;
@@ -171,7 +171,7 @@
   font-size: 8px;
   letter-spacing: 0.15em;
   color: #c4cee2;
-  margin-top: 6px;
+  margin-top: -3px;
 }
 .mn-bar nav {
   flex: 1;
@@ -424,10 +424,10 @@
   }
   .mn-brand {
     font-size: 20px;
-    gap: 6px;
   }
   .mn-brand small {
     font-size: 6px;
+    margin-top: -2px;
   }
   .mn-brand img {
     width: 38px;
@@ -577,9 +577,6 @@
 }
 
 @media (max-width: 760px) {
-  .mn-intro > button {
-    margin-inline: auto;
-  }
   .mn #community article:nth-child(2) {
     display: none;
   }
@@ -1158,5 +1155,67 @@
   }
   .mn-bar .mn-brand small {
     letter-spacing: 0.05em;
+  }
+}
+
+.mn-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 8px 15px;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: #08112cee;
+  color: #edf2ff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mn-counter svg,
+.mn-digits {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.mn-digits {
+  display: flex;
+  overflow: hidden;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  height: 1.2em;
+  line-height: 1.2;
+}
+.mn-reel {
+  display: grid;
+  height: max-content;
+  transform: translateY(calc(1.2em - 100%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mn-reel {
+    animation: mn-count 1.6s cubic-bezier(0.16, 0.7, 0.25, 1) backwards;
+  }
+  .mn-reel:last-child {
+    animation-iteration-count: infinite;
+    animation-duration: 20s;
+    animation-name: mn-tick;
+  }
+  @keyframes mn-count {
+    from {
+      transform: translateY(0);
+    }
+  }
+  @keyframes mn-tick {
+    from {
+      transform: translateY(0);
+    }
+    8%,
+    100% {
+      transform: translateY(calc(1.2em - 100%));
+    }
+  }
+}
+@media (max-width: 350px) {
+  .mn-counter {
+    gap: 6px;
+    padding-inline: 10px;
   }
 }
