@@ -60,6 +60,7 @@ const channels = [
 ];
 const links = [
   ['Home', '/#home'],
+  ['Company', '/company'],
   ['News & Posts', '/news'],
   ['Community Voices', '/community-voices'],
   ['Roadmap', '/roadmap']
