@@ -1,0 +1,157 @@
+@font-face {
+  font-family: 'mn-korean';
+  src: url('./fonts/korean.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+@font-face {
+  font-family: 'mn-korean-label';
+  src: url('./fonts/korean-label.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+html[lang='ko']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='ko']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-korean', var(--font-space-grotesk, sans-serif), sans-serif;
+}
+@font-face {
+  font-family: 'mn-sc';
+  src: url('./fonts/sc.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'mn-sc-label';
+  src: url('./fonts/sc-label.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+html[lang='zh-Hans']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='zh-Hans']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-sc', var(--font-space-grotesk, sans-serif), sans-serif;
+}
+@font-face {
+  font-family: 'mn-tc';
+  src: url('./fonts/tc.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+html[lang='zh-Hant']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='zh-Hant']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-tc', var(--font-space-grotesk, sans-serif), sans-serif;
+}
+@font-face {
+  font-family: 'mn-jp';
+  src: url('./fonts/jp.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'mn-jp-label';
+  src: url('./fonts/jp-label.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+html[lang='ja']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='ja']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-jp', var(--font-space-grotesk, sans-serif), sans-serif;
+}
+@font-face {
+  font-family: 'mn-arabic';
+  src: url('./fonts/arabic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+html[lang='ar']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='ar']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-arabic', var(--font-space-grotesk, sans-serif), sans-serif;
+}
+html[lang='ur']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='ur']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-arabic', var(--font-space-grotesk, sans-serif), sans-serif;
+}
+@font-face {
+  font-family: 'mn-devanagari';
+  src: url('./fonts/devanagari.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+html[lang='hi']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog']),
+html[lang='hi']
+  body
+  :where(main, footer, header, section, dialog, [role='dialog'])
+  :where(:not(svg, svg *)) {
+  font-family: 'mn-devanagari', var(--font-space-grotesk, sans-serif),
+    sans-serif;
+}
+
+.mn-language-list [role='option'] bdi,
+.mn-language-list .mn-locale,
+.mn-language {
+  font-family: var(--font-space-grotesk), 'mn-korean-label', 'mn-sc-label',
+    'mn-jp-label', 'mn-arabic', 'mn-devanagari', sans-serif;
+}
+
+html:not([lang='en']) .mn :is(h1, h2, h3, .mn-action, .mn-secondary) {
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+html:not([lang='en']) .mn-intro h1 {
+  font-size: clamp(32px, 3.7vw, 62px);
+}
+html:is([lang='ar'], [lang='ur'])
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    li,
+    summary,
+    label,
+    small,
+    blockquote,
+    dt,
+    dd,
+    .mn-language-title
+  ) {
+  direction: rtl;
+  letter-spacing: normal;
+}
+
+.mn-language-list .mn-language-title {
+  font-family: var(--font-space-grotesk), 'mn-korean', 'mn-jp', 'mn-sc',
+    'mn-arabic', 'mn-devanagari', sans-serif;
+}

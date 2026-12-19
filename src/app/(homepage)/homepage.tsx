@@ -535,8 +535,8 @@ function News({ archive = false } = {}) {
             </PreviewImage>
             <div>
               <small>NIST · Security & research</small>
-              <h3>{featured.title}</h3>
-              <p>{featured.summary}</p>
+              <h3 data-news-copy>{featured.title}</h3>
+              <p data-news-copy>{featured.summary}</p>
               <div className="flex justify-between mt-5">
                 <span>{published(featured.date)} · NIST</span>
                 <b>Read article →</b>
@@ -569,7 +569,12 @@ function News({ archive = false } = {}) {
                       {c.icon}
                       {c.name}
                     </strong>
-                    <p className="line-clamp-2">{post?.title || c.handle}</p>
+                    <p
+                      data-news-copy={post?.title ? true : undefined}
+                      className="line-clamp-2"
+                    >
+                      {post?.title || c.handle}
+                    </p>
                     <b>{post ? 'View post' : 'View channel'} →</b>
                   </div>
                 </a>
@@ -587,8 +592,8 @@ function News({ archive = false } = {}) {
             href={articleLink(url)}
           >
             <small>{published(date)} · NIST</small>
-            <h3>{title}</h3>
-            <p>{summary}</p>
+            <h3 data-news-copy>{title}</h3>
+            <p data-news-copy>{summary}</p>
             <b>Read article →</b>
           </a>
         ))}

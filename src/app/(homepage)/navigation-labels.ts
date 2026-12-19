@@ -57,7 +57,7 @@ type MenuKey =
   | 'Coming soon'
   | 'Connect your wallet to view user operations'
   | 'Toggle navigation'
-  | 'Navigation language';
+  | 'Website language';
 export const messages: Record<
   Exclude<Language, 'en'>,
   Record<MenuKey, string>
@@ -105,7 +105,7 @@ export const messages: Record<
     'Coming soon': '即将推出',
     'Connect your wallet to view user operations': '连接钱包以查看用户操作',
     'Toggle navigation': '切换导航',
-    'Navigation language': '导航语言'
+    'Website language': '网站语言'
   },
   es: {
     Home: 'Inicio',
@@ -155,7 +155,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'Conecta tu cartera para ver las operaciones',
     'Toggle navigation': 'Alternar menú',
-    'Navigation language': 'Idioma del menú'
+    'Website language': 'Idioma del sitio'
   },
   ar: {
     Home: 'الرئيسية',
@@ -203,7 +203,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'اربط محفظتك لعرض عمليات المستخدم',
     'Toggle navigation': 'فتح القائمة وإغلاقها',
-    'Navigation language': 'لغة القائمة'
+    'Website language': 'لغة الموقع'
   },
   ja: {
     Home: 'ホーム',
@@ -250,7 +250,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'ウォレットを接続してユーザー操作を確認',
     'Toggle navigation': 'メニューを開閉',
-    'Navigation language': 'メニューの言語'
+    'Website language': 'サイトの言語'
   },
   ko: {
     Home: '홈',
@@ -298,7 +298,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       '지갑을 연결해 사용자 작업 확인',
     'Toggle navigation': '메뉴 열기 및 닫기',
-    'Navigation language': '메뉴 언어'
+    'Website language': '사이트 언어'
   },
   ru: {
     Home: 'Главная',
@@ -347,7 +347,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'Подключите кошелёк для просмотра операций',
     'Toggle navigation': 'Открыть или закрыть меню',
-    'Navigation language': 'Язык меню'
+    'Website language': 'Язык сайта'
   },
   pt: {
     Home: 'Início',
@@ -397,7 +397,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'Conecte a carteira para ver as operações',
     'Toggle navigation': 'Alternar menu',
-    'Navigation language': 'Idioma do menu'
+    'Website language': 'Idioma do site'
   },
   fr: {
     Home: 'Accueil',
@@ -446,7 +446,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'Connectez votre portefeuille pour voir les opérations',
     'Toggle navigation': 'Ouvrir ou fermer le menu',
-    'Navigation language': 'Langue du menu'
+    'Website language': 'Langue du site'
   },
   de: {
     Home: 'Startseite',
@@ -496,7 +496,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'Wallet verbinden, um Nutzeraktionen zu sehen',
     'Toggle navigation': 'Menü umschalten',
-    'Navigation language': 'Menüsprache'
+    'Website language': 'Sprache der Website'
   },
   'zh-Hant': {
     Home: '首頁',
@@ -541,7 +541,7 @@ export const messages: Record<
     'Coming soon': '即將推出',
     'Connect your wallet to view user operations': '連接錢包以查看使用者操作',
     'Toggle navigation': '切換導覽選單',
-    'Navigation language': '導覽語言'
+    'Website language': '網站語言'
   },
   hi: {
     Home: 'होम',
@@ -588,7 +588,7 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'गतिविधि देखने के लिए वॉलेट जोड़ें',
     'Toggle navigation': 'मेन्यू खोलें या बंद करें',
-    'Navigation language': 'मेन्यू की भाषा'
+    'Website language': 'वेबसाइट की भाषा'
   },
   ur: {
     Home: 'صفحہ اول',
@@ -634,6 +634,6 @@ export const messages: Record<
     'Connect your wallet to view user operations':
       'سرگرمی دیکھنے کے لیے والیٹ جوڑیں',
     'Toggle navigation': 'مینو کھولیں یا بند کریں',
-    'Navigation language': 'مینو کی زبان'
+    'Website language': 'ویب سائٹ کی زبان'
   }
 };

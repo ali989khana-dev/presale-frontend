@@ -1,4 +1,6 @@
 'use client';
+import { localizePage } from '../locales/content';
+import '../locales/languages.css';
 import { useEffect, useState } from 'react';
 import * as Select from '@radix-ui/react-select';
 import { Globe, Check, ChevronDown, Languages } from 'lucide-react';
@@ -18,6 +20,7 @@ export function useLanguage() {
       /* Storage is optional. */
     }
   }, []);
+  useEffect(() => localizePage(lang), [lang]);
   const t = (key: string) => {
     if (lang === 'en') return key;
     const labels: Record<string, string> = messages[lang];
@@ -41,7 +44,7 @@ export function useLanguage() {
       >
         <Select.Trigger
           className="mn-language"
-          aria-label={t('Navigation language') + ' · ' + languages[lang]}
+          aria-label={t('Website language') + ' · ' + languages[lang]}
           title={languages[lang]}
         >
           <Globe size={16} aria-hidden />
@@ -58,13 +61,13 @@ export function useLanguage() {
             collisionPadding={12}
             className="mn-language-list font-spaceGrotesk"
             lang={lang}
-            aria-label={t('Navigation language')}
+            aria-label={t('Website language')}
           >
             <Select.Viewport>
               <Select.Group>
                 <Select.Label className="mn-language-title" dir="auto">
                   <Languages size={18} />
-                  {t('Navigation language')}
+                  {t('Website language')}
                 </Select.Label>
                 {Object.entries(languages).map(([id, name]) => (
                   <Select.Item key={id} value={id} textValue={name} lang={id}>
