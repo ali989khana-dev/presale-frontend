@@ -7,7 +7,7 @@
 // import PresaleWidgetExtended from '@/components/presale-widget-extended/presale-widget-extended';
 import FAQMobile from '@/components/presale/FAQMobile';
 import HeroSectionMobile from './hero-section-mobile';
-import FooterMobile from '@/app/(homepage)/footer-mobile';
+import PublicFooter from '@/app/(homepage)/public-footer';
 import ROICalculatorMobile from '@/components/presale/ROICalculatorMobile';
 import HowToBuyMobile from './HowToBuyMobile';
 import TokenomicsSectionMobile from './TokenomicsSectionMobile';
@@ -22,7 +22,7 @@ export default function PresalePage() {
       <HowToBuyMobile />
       <ROICalculatorMobile />
       <FAQMobile />
-      <FooterMobile />
+      <PublicFooter />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 'use client';
+import PublicFooter from '@/app/(homepage)/public-footer';
 
 import { useWalletClient } from 'wagmi';
 import { useQuery } from '@tanstack/react-query';
@@ -220,6 +221,7 @@ export default function RewardClaimPage() {
           </div>
         )}
       </div>
+      <PublicFooter />
     </div>
   );
 }

@@ -1,12 +1,12 @@
 import PublicHeader from '@/app/(homepage)/public-header';
-import FooterMobile from '@/app/(homepage)/footer-mobile';
+import PublicFooter from '@/app/(homepage)/public-footer';
 
 const LitepaperLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <main className="overflow-y-auto overflow-x-hidden h-dvh bg-black">
       <PublicHeader />
       {children}
-      <FooterMobile />
+      <PublicFooter />
     </main>
   );
 };

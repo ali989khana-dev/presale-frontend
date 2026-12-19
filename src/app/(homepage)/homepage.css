@@ -1023,6 +1023,9 @@
   border-right: 1px solid var(--edge);
 }
 
+.mn.mn-public-footer {
+  min-height: 0;
+}
 .mn.mn-public-header {
   position: fixed;
   inset: 0 0 auto;

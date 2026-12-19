@@ -1,4 +1,4 @@
-import FooterMobile from '@/app/(homepage)/footer-mobile';
+import PublicFooter from '@/app/(homepage)/public-footer';
 
 const StakingLayout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -15,12 +15,7 @@ const StakingLayout = ({ children }: { children: React.ReactNode }) => {
       "
     >
       {children}
-      <div className="md:block hidden">
-        <FooterMobile />
-      </div>
-      <div className="md:hidden block">
-        <FooterMobile />
-      </div>
+      <PublicFooter />
     </main>
   );
 };
