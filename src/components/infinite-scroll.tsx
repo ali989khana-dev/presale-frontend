@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Hand,
   Layers,
   X
 } from 'lucide-react';
@@ -42,41 +43,6 @@ function IncidentImage({ story }: { story: Story }) {
   );
 }
 
-function Preview({
-  story,
-  row,
-  onOpen
-}: {
-  story: Story;
-  row: number;
-  onOpen: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={styles.preview}
-      data-side={row < 2 ? 'bottom' : 'top'}
-      style={{ borderColor: accent[story.topic] }}
-      onClick={onOpen}
-    >
-      <div className={styles.visual}>
-        <IncidentImage story={story} />
-        <span>{story.name}</span>
-      </div>
-      <div className={styles.copy}>
-        <span style={{ color: accent[story.topic] }}>
-          {story.date} · {story.topic}
-        </span>
-        <strong>{story.title}</strong>
-        <p>{story.summary}</p>
-        <b>
-          View story <ArrowUpRight size={15} />
-        </b>
-      </div>
-    </button>
-  );
-}
-
 function showStory(panel: HTMLDialogElement | null) {
   if (!panel) return;
   panel.show();
@@ -94,7 +60,6 @@ export default function InfiniteScroll({
   const localDialog = useRef<HTMLDialogElement>(null);
   const dialog = dialogRef ?? localDialog;
   const story = stories[index];
-  const [preview, setPreview] = useState<Story | null>(null);
   useEffect(() => {
     const panel = dialog.current;
     function dismiss(e: PointerEvent) {
@@ -103,7 +68,6 @@ export default function InfiniteScroll({
     }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') {
-        setPreview(null);
         panel?.close();
       }
     }
@@ -115,7 +79,6 @@ export default function InfiniteScroll({
     };
   }, [dialog]);
   function openStory(item: Story) {
-    setPreview(null);
     setIndex(stories.indexOf(item));
     showStory(dialog.current);
   }
@@ -128,13 +91,7 @@ export default function InfiniteScroll({
 
   return (
     <>
-      <div
-        className={styles.wall}
-        onPointerLeave={() => setPreview(null)}
-        onPointerDown={e => {
-          if (e.pointerType === 'touch') setPreview(null);
-        }}
-      >
+      <div className={styles.wall}>
         <div
           aria-hidden="true"
           className="absolute inset-0 flex flex-col items-start overflow-hidden bg-gradient-to-r from-[#060B1D] to-[#151D37]"
@@ -158,23 +115,6 @@ export default function InfiniteScroll({
                     }
                     tabIndex={-1}
                     onClick={() => openStory(item)}
-                    onPointerLeave={e => {
-                      if (
-                        !(
-                          e.relatedTarget instanceof Element &&
-                          e.relatedTarget.closest('.' + styles.preview)
-                        )
-                      )
-                        setPreview(null);
-                    }}
-                    onPointerEnter={e => {
-                      if (
-                        !dialog.current?.open &&
-                        e.pointerType === 'mouse' &&
-                        window.matchMedia('(min-width: 761px)').matches
-                      )
-                        setPreview(item);
-                    }}
                     className={`hero-tile relative mx-2 aspect-[3/2] shrink-0 overflow-hidden rounded-2xl ${styles.tile} ${
                       sizes[(i + row + (repeat % 2)) % 4]
                     } ${row % 2 ? 'opacity-90 hover:opacity-100' : ''}`}
@@ -184,24 +124,16 @@ export default function InfiniteScroll({
                       <strong>{item.name}</strong>
                       <span>{item.title}</span>
                     </span>
+                    <Hand aria-hidden="true" className={styles.hint} />
                   </button>
                 ))
               )}
             </div>
           ))}
         </div>
-        {preview && (
-          <Preview
-            key={preview.id}
-            onOpen={() => openStory(preview)}
-            story={preview}
-            row={stories.indexOf(preview) % 4}
-          />
-        )}
       </div>
       <dialog
         ref={dialog}
-        onClose={() => setPreview(null)}
         aria-labelledby={heading}
         onKeyDown={e => {
           if (e.key === 'ArrowLeft') move(-1);
