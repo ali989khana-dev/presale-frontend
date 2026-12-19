@@ -476,6 +476,19 @@
   min-height: clamp(600px, 49vw, 810px);
   background: #060a1c;
 }
+/* A scrolling half-track has 20 tiles and must cover the viewport
+   even at the end of the animation. Keep short ultrawides usable. */
+@media (min-width: 4800px) {
+  .mn-hero {
+    min-height: clamp(810px, 17vw, 80vh);
+  }
+  .mn-hero .hero-tile {
+    min-width: 5vw;
+  }
+  .mn-intro {
+    transform: scale(1.2);
+  }
+}
 /* Keep the contrast layer close to the copy as the hero grows. */
 .mn-intro::before {
   content: '';
