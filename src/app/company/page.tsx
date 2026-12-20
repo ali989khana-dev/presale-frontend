@@ -166,11 +166,6 @@ export default function Company() {
                 </article>
               ))}
             </div>
-            <small>
-              These individuals are acknowledged for their historical
-              contributions. Their inclusion does not imply current involvement
-              or endorsement of new Metanews initiatives.
-            </small>
           </div>
         </section>
         <section className={styles.join}>

@@ -168,11 +168,6 @@
 .people p {
   font-size: 17px;
 }
-.history small {
-  display: block;
-  color: #b6c3dd;
-  font-size: 14px;
-}
 .join {
   text-align: center;
   padding: var(--space) 5%;
