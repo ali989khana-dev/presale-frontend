@@ -532,8 +532,8 @@ function Hero() {
           <b>For a post-quantum world.</b>
         </h1>
         <p>
-          Powering the next generation of AI, decentralized finance and digital
-          ownership.
+          Powering a secure digital economy through trusted information and
+          transparency.
         </p>
         <div className="flex flex-wrap gap-3 my-5">
           <a className="mn-action" href="/architecture">
