@@ -1,3 +1,4 @@
+import { contactConfig } from './config.server';
 import { Header, Footer } from '@/app/(homepage)/homepage';
 import { Mail, ArrowUpRight } from 'lucide-react';
 import ContactForm from './form';
@@ -10,12 +11,7 @@ export const metadata = {
 };
 export const dynamic = 'force-dynamic';
 export default function Contact() {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
-  const ready = Boolean(
-    siteKey &&
-      process.env.TURNSTILE_SECRET_KEY?.trim() &&
-      process.env.RESEND_API_KEY?.trim()
-  );
+  const { siteKey, ready } = contactConfig();
   return (
     <main className="mn font-spaceGrotesk">
       <Header />

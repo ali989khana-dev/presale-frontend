@@ -1,3 +1,4 @@
+import { contactConfig } from '../../contact/config.server';
 import { z } from 'zod';
 import { inbox, topics } from '../../contact/settings';
 
@@ -22,13 +23,8 @@ export async function POST(request: Request) {
   const result = schema.safeParse(await request.json().catch(() => null));
   if (!result.success) return error(400);
   const { name, email, topic, message, token } = result.data;
-  const {
-    TURNSTILE_SECRET_KEY,
-    RESEND_API_KEY,
-    CONTACT_FROM: from
-  } = process.env;
-  const secret = TURNSTILE_SECRET_KEY?.trim();
-  const key = RESEND_API_KEY?.trim();
+  const { secret, key } = contactConfig();
+  const from = process.env.CONTACT_FROM;
   if (!secret || !key) return error(503);
   try {
     const check = await fetch(
