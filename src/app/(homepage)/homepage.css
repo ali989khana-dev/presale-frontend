@@ -161,6 +161,12 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
+.mn-brand sup {
+  position: relative;
+  top: -0.35em;
+  vertical-align: baseline;
+  line-height: 0;
+}
 .mn-brand img {
   width: 52px;
   border-radius: 50%;

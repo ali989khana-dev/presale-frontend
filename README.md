@@ -140,3 +140,16 @@ If you encounter issues:
 ## Support
 
 For additional help, refer to the project documentation or contact the development team.
+
+### Contact form
+
+The /contact page uses Cloudflare Turnstile and Resend. Configure these in the deployment environment and rebuild.
+
+- NEXT_PUBLIC_TURNSTILE_SITE_KEY — public widget key for the site's domain
+- TURNSTILE_SECRET_KEY — matching server-only verification secret
+- RESEND_API_KEY — server-only email sending key
+- CONTACT_FROM — optional sender on a verified Resend domain. The default onboarding@resend.dev can only send to the Resend account owner.
+
+Keep secrets out of Git. The recipient is in src/app/contact/settings.ts. The visitor's email is used only as the reply address and in the message text. Without configuration the page opens a draft in the visitor’s email app for manual sending and offers a direct email link.
+
+On Vercel, open the frontend project → Settings → Environment Variables. Add the three required keys above for Production, marking the two server keys Sensitive. Use a managed Turnstile widget with the live site's hostnames and a Resend sending-only key. Redeploy after saving. Test /contact in a private window, confirm receipt in the inbox and verify Reply addresses the visitor. An accepted API response alone does not confirm inbox delivery.

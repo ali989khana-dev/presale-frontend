@@ -60,6 +60,7 @@ export function middleware(request: NextRequest) {
     '/creator',
     '/collaborations',
     '/company',
+    '/contact',
     '/architecture',
     '/architecture/post-quantum',
     '/post-quantum',
