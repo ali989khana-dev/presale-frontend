@@ -86,16 +86,16 @@ export default function Company() {
           </div>
           <div className={styles.mosaic}>
             <Image
-              src="/images/home/community.png"
-              alt="A visitor studying a Bitcoin exhibit"
-              width={600}
-              height={380}
+              src="/images/company/editors.webp"
+              alt="Illustration of editors working on a video timeline"
+              width={414}
+              height={308}
             />
             <Image
-              src="/images/home/research.png"
-              alt=""
-              width={500}
-              height={240}
+              src="/images/company/meetup.webp"
+              alt="Illustration of community members at a technology meetup"
+              width={414}
+              height={308}
             />
           </div>
         </section>
@@ -142,8 +142,8 @@ export default function Company() {
           <p>
             Ethereum and Solana gave entrepreneurs and developers a place to
             start new businesses. We want early builders and community leaders
-            to shape a post-quantum network around projects of their own. Here’s
-            what that could look like.
+            to shape a post-quantum network around projects of their own.
+            Explore ten ways to build on it.
           </p>
           <Possibilities />
         </section>
