@@ -116,14 +116,6 @@ export default function FooterMobile() {
                 Risk Disclosure
               </Link>
             </li>
-            <li>
-              <Link
-                href="/public-token-sale-offer"
-                className="text-[14px] font-spaceGrotesk text-white hover:underline"
-              >
-                Anti-Money Laundering
-              </Link>
-            </li>
           </ul>
 
           {/* Socials */}
@@ -289,14 +281,6 @@ export default function FooterMobile() {
                     className="text-[14px] font-spaceGrotesk text-white hover:underline"
                   >
                     Terms and Conditions
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/public-token-sale-offer"
-                    className="text-[14px] font-spaceGrotesk text-white hover:underline"
-                  >
-                    Anti-Money Laundering
                   </Link>
                 </li>
               </ul>
@@ -481,8 +465,7 @@ export function LegalDisclosures({ expanded = false } = {}) {
         <AccordionContent className="ml-4 md:ml-4 lg:ml-4 flex flex-col gap-4 md:gap-5 lg:gap-6 text-balance">
           <p className="text-[14px] md:text-[16px] lg:text-[18px]">
             Participation in Metanews token sales and platform access are
-            prohibited for residents, nationals, or entities in the United Arab
-            Emirates, United States, Iran, Cuba, Crimea, sanctioned territories,
+            prohibited for residents, nationals, or entities in the United States, Iran, Cuba, Crimea, sanctioned territories,
             or jurisdictions where such activities violate local laws. VPN usage
             to circumvent these restrictions is strictly prohibited. Metanews
             tokens are not intended for distribution in jurisdictions where such

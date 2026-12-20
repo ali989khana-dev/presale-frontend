@@ -49,7 +49,6 @@ export function middleware(request: NextRequest) {
 
   const allowedPaths = [
     '/',
-    '/presale',
     '/staking',
     '/referral',
     '/whitepaper',
@@ -71,7 +70,6 @@ export function middleware(request: NextRequest) {
     '/news/cybersecurity-framework',
     '/coming-soon',
     '/reward-claim',
-    '/public-token-sale-offer',
     '/risk-disclosure',
     '/privacy-policy',
     '/terms-of-service'

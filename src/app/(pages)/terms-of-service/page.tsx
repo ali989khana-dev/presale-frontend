@@ -48,8 +48,7 @@ export default function TermsAndConditionsPage() {
           <div className="mb-6">
             <p className="text-white/90 leading-relaxed text-base font-spaceGrotesk">
               Welcome to the terms and conditions for the $MET token sale, a
-              utility token provided by Metanews, a legal entity established
-              under the laws of the United Arab Emirates. This document outlines
+              utility token provided by Metanews. This document outlines
               the terms governing your purchase of $MET tokens through our
               website, metanews.com. By accessing the website or purchasing $MET
               tokens, you confirm that you have read, understood, and agree to

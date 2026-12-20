@@ -141,12 +141,12 @@ export const applications = [
 export function art(name: string) {
   return '/images/home/' + name + '.png';
 }
-function Brand({ registered = false }: { registered?: boolean }) {
+function Brand() {
   return (
     <a className="mn-brand" href="/#home">
       <img src={art('brand')} alt="" />
       <span>
-        Metanews{registered && <sup>®</sup>}
+        Metanews<sup>®</sup>
         <small>For a post-quantum era</small>
       </span>
     </a>
@@ -899,11 +899,14 @@ export function Footer() {
     <footer>
       <div className="mn-foot">
         <div>
-          <Brand registered />
+          <Brand />
           <p>
             Explore the post-quantum future of blockchain with the Metanews
             community.
           </p>
+          <small className="text-slate-300" translate="no">
+            (EUIPO) trademark record. <bdi>018676382</bdi>
+          </small>
         </div>
         <div>
           <h3>Quick Links</h3>

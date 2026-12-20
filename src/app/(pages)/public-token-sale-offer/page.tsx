@@ -49,8 +49,7 @@ export default function PublicTokenSaleOfferPage() {
           <div className="mb-6">
             <p className="text-white/90 leading-relaxed text-base font-spaceGrotesk">
               Welcome to the public token sale of $MET token, a non-financial
-              utility token offered by Metanews a legal entity incorporated
-              under the laws of the Republic of Arab Emirates. This Public Token
+              utility token offered by Metanews. This Public Token
               Sale Offer (“Offer”) governs your purchase of $MET tokens directly
               through our website metanews.com (the “Website”). By accessing the
               Website or purchasing $MET tokens, you acknowledge that you have

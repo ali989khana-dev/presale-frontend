@@ -108,8 +108,7 @@ export default function Footer() {
               </h3>
               <p className="font-spaceGrotesk text-[14px] leading-[20px]">
                 Participation in Metanews token sales and platform access are
-                prohibited for residents, nationals, or entities in the United
-                Arab Emirates, United States, Iran, Cuba, Crimea, sanctioned
+                prohibited for residents, nationals, or entities in the United States, Iran, Cuba, Crimea, sanctioned
                 territories, or jurisdictions where such activities violate
                 local laws. VPN usage to circumvent these restrictions is
                 strictly prohibited. Metanews tokens are not intended for

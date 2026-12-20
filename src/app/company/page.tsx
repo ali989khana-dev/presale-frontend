@@ -26,149 +26,164 @@ const team = [
   ]
 ];
 
-const applications = [
-  [
-    'Verified meme coins',
-    'Check creator identities and use AI to flag potential risks.'
-  ],
-  ['Intelligent DeFi', 'Automate financial tasks and monitor changes in risk.'],
-  [
-    'Autonomous AI agents',
-    'Verify an agent’s identity before authorizing payments.'
-  ],
-  ['Verified social networks', 'Trace a post back to its original creator.'],
-  ['Smart wallets', 'Protect transactions with quantum-resistant signatures.'],
-  ['Real-world assets', 'Represent assets as tokens and verify ownership.'],
-  ['Blockchain gaming', 'Let players verify ownership of in-game items.'],
-  ['Robotics', 'Enable machines to pay one another for services.']
-];
+import Possibilities from './possibilities';
+import styles from './company.module.css';
 
 export default function Company() {
   return (
     <main className="mn font-spaceGrotesk">
       <Header />
-      <section className="grid items-center gap-10 lg:grid-cols-2">
-        <div>
-          <div className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-400">
-            About Metanews
-          </div>
-          <h1>
-            Our Heritage.
-            <br />
-            <b>Our Future.</b>
-          </h1>
-          <p>
-            We started by reporting on blockchain. Today we’re building tools to
-            help people verify who created a piece of content and who owns a
-            digital asset.
-          </p>
-        </div>
-        <Image
-          src="/images/home/network.png"
-          alt=""
-          width={750}
-          height={357}
-          priority
-          className="w-full rounded-2xl"
-        />
-      </section>
-      <section>
-        <h2>Our origins</h2>
-        <p>
-          Metanews brought together people from Bitcoin.com, Bitcoinist and the
-          wider blockchain community to cover emerging technology.
-        </p>
-        <h3 className="pt-8">Founder &amp; original team</h3>
-        <div className="grid gap-5 lg:grid-cols-3">
-          {team.map(([name, role, bio]) => (
-            <article className="mn-box p-6" key={name}>
-              <span className="text-amber-400">{role}</span>
-              <h3>{name}</h3>
-              <p>{bio}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-5 text-sm text-slate-300">
-          These individuals are acknowledged for their historical contributions.
-          Their inclusion does not imply current involvement or endorsement of
-          new Metanews initiatives.
-        </div>
-      </section>
-      <section>
-        <h2>A global community</h2>
-        <p>
-          Our audience follows Metanews across X, Telegram, Instagram and
-          YouTube. We’ve also shared original reporting across multiple
-          websites.
-        </p>
-        <dl className="mt-9 grid gap-7 border-t border-white/20 pt-8 md:grid-cols-3">
-          {[
-            ['160,000+', 'Social media followers'],
-            ['600+', 'Original videos'],
-            ['Thousands', 'Original articles and digital pieces']
-          ].map(([n, label]) => (
-            <div className="flex flex-col-reverse gap-2" key={label}>
-              <dt>{label}</dt>
-              <dd className="text-4xl font-bold text-amber-400 lg:text-5xl">
-                {n}
-              </dd>
+      <div className={styles.story}>
+        <div className={styles.hero}>
+          <div className={styles.earth} aria-hidden="true" />
+          <div className={styles.wrap}>
+            <div className={styles.kicker}>
+              Metanews® &nbsp; / &nbsp; Company
             </div>
-          ))}
-        </dl>
-      </section>
-      <section>
-        <h2>From media to infrastructure</h2>
-        <div className="mt-8 grid gap-10 lg:grid-cols-2">
-          <div>
-            <b>2024</b>
-            <h3>Our Layer 2 network</h3>
+            <h1>
+              Our Heritage.
+              <br />
+              <b>Our Future.</b>
+            </h1>
             <p>
-              We developed a Layer 2 blockchain for media and digital
-              verification. We also released software to authenticate identities
-              and verify content.
+              Building the next generation of blockchain infrastructure for a
+              post-quantum world.
             </p>
-            <a className="mt-5 inline-flex gap-2" href="/architecture">
-              Explore the architecture <ArrowRight />
-            </a>
-          </div>
-          <div>
-            <b>Next chapter</b>
-            <h3>A post-quantum Layer 1</h3>
-            <p>
-              We’re preparing to migrate to our own Layer 1 blockchain. Our goal
-              is to give developers, businesses and communities an open network
-              where they can build applications with quantum-resistant security.
-            </p>
-            <a className="mt-5 inline-flex gap-2" href="/roadmap">
-              View the roadmap <ArrowRight />
+            <a className="mn-action" href="#story">
+              Discover our story <ArrowRight size={18} className="rotate-90" />
             </a>
           </div>
         </div>
-      </section>
-      <section>
-        <h2>What we could build together</h2>
-        <p>
-          Our vision brings together post-quantum security, artificial
-          intelligence, verifiable identities and ownership, and an open
-          ecosystem for developers. Here are some applications we envision.
-        </p>
-        <div className="my-10 grid gap-x-12 sm:grid-cols-2">
-          {applications.map(([title, copy]) => (
-            <article key={title} className="border-t border-white/20 py-5">
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
-          ))}
+        <div className={styles.stats}>
+          <div>
+            <strong>1 million+</strong>People in associated offline networks
+          </div>
+          <div>
+            <strong>160,000+</strong>Social media followers
+          </div>
+          <div>
+            <strong>600+</strong>Original videos produced
+          </div>
         </div>
-        <h2>
-          Building Tomorrow’s Ecosystem.
-          <br />
-          <b>For a Post-Quantum World.</b>
-        </h2>
-        <a className="mn-action mt-7" href="/collaborations">
-          Collaborate with Metanews <ArrowRight />
-        </a>
-      </section>
+        <section id="story" className={styles.split}>
+          <div>
+            <div className={styles.kicker}>Who we are</div>
+            <h2>
+              From information to <b>infrastructure.</b>
+            </h2>
+            <p>
+              Metanews began as a media platform covering emerging technology.
+              We published thousands of original articles and other pieces
+              across multiple websites, and built an audience on X, Telegram,
+              Instagram and YouTube.
+            </p>
+            <p>
+              Independent community leaders also brought people together through
+              local networks around the world. Today, our work connects that
+              community with blockchain engineering, AI and post-quantum
+              cryptography.
+            </p>
+          </div>
+          <div className={styles.mosaic}>
+            <Image
+              src="/images/home/community.png"
+              alt="A visitor studying a Bitcoin exhibit"
+              width={600}
+              height={380}
+            />
+            <Image
+              src="/images/home/research.png"
+              alt=""
+              width={500}
+              height={240}
+            />
+          </div>
+        </section>
+        <section className={styles.tech}>
+          <div className={styles.split}>
+            <div className={styles.photo}>
+              <Image
+                src="/images/home/processor.png"
+                alt=""
+                fill
+                sizes="(max-width: 800px) 95vw, 550px"
+              />
+            </div>
+            <div>
+              <div className={styles.kicker}>Our technology</div>
+              <h2>
+                From Layer 2 to <b>Layer 1.</b>
+              </h2>
+              <p>
+                In 2024, we developed a Layer 2 blockchain for media and digital
+                verification. We released software that helps people
+                authenticate identities and check the origin of digital content.
+              </p>
+              <a href="/architecture">
+                Explore Layer 2 <ArrowRight size={17} />
+              </a>
+              <p>
+                We’re preparing to migrate to our own post-quantum Layer 1
+                blockchain. Our engineering team brings together software
+                development, blockchain, AI and post-quantum technologies to
+                build an open network for new products and services.
+              </p>
+              <a href="/roadmap">
+                Follow the migration roadmap <ArrowRight size={17} />
+              </a>
+            </div>
+          </div>
+        </section>
+        <section className={styles.wrap}>
+          <div className={styles.kicker}>The next chapter</div>
+          <h2>
+            What we can build <b>together.</b>
+          </h2>
+          <p>
+            Ethereum and Solana gave entrepreneurs and developers a place to
+            start new businesses. We want early builders and community leaders
+            to shape a post-quantum network around projects of their own. Here’s
+            what that could look like.
+          </p>
+          <Possibilities />
+        </section>
+        <section className={styles.history}>
+          <div className={styles.wrap}>
+            <div className={styles.kicker}>Founding history</div>
+            <h2>
+              Our <b>origins.</b>
+            </h2>
+            <p>
+              Our founding team brought experience from Bitcoin.com, Bitcoinist
+              and the wider blockchain community.
+            </p>
+            <div className={styles.people}>
+              {team.map(([name, role, bio]) => (
+                <article key={name}>
+                  <h3>{name}</h3>
+                  <b>{role}</b>
+                  <p>{bio}</p>
+                </article>
+              ))}
+            </div>
+            <small>
+              These individuals are acknowledged for their historical
+              contributions. Their inclusion does not imply current involvement
+              or endorsement of new Metanews initiatives.
+            </small>
+          </div>
+        </section>
+        <section className={styles.join}>
+          <h2>
+            Building Tomorrow’s Ecosystem.
+            <br />
+            <b>For a Post-Quantum World.</b>
+          </h2>
+          <a className="mn-action" href="/collaborations">
+            Collaborate with Metanews <ArrowRight size={18} />
+          </a>
+        </section>
+      </div>
       <Footer />
     </main>
   );
