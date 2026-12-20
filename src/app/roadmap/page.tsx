@@ -182,8 +182,8 @@ function Milestone({
 
 // Each segment stretches with its row when a milestone expands or wraps.
 function Tracks({ row }: { row: number }) {
-  const blue = [50, 32, 40, 26, 34, 25, 39, 66];
-  const violet = [0, 0, 40, 74, 66, 78, 65, 66, 55, 50];
+  // After the L2 arrow ends, L1 shifts into its lane before the next junction.
+  const layerOne = row >= 6 ? 34 : 66;
   return (
     <svg
       aria-hidden
@@ -192,57 +192,56 @@ function Tracks({ row }: { row: number }) {
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
     >
-      {[blue, violet].map((points, i) => {
-        if ((i === 1 && row < 2) || row >= points.length - 1) return null;
-        const x = points[row],
-          end = points[row + 1],
-          mid = (x + end) / 2;
-        const d = {
-          d: 'M' + x + ' 0 C' + x + ' 38 ' + end + ' 62 ' + end + ' 100'
-        };
-        const color = i === 0 ? '#48caff' : row < 6 ? '#b698ff' : '#ffb13d';
+      {[false, true].map(l1 => {
+        if (l1 ? row < 2 : row > 5) return null;
+        const x = l1 ? layerOne : 34;
+        const last = row === (l1 ? 8 : 5);
+        const start = l1 && row === 6 ? 'M66 0 V5 L34 37' : `M${x} 0`;
+        const path = start + (last ? ' V84' : ' V100');
+        const ink = l1 ? `url(#ribbon-${row})` : 'url(#l2)';
+        const color = l1 ? (row < 6 ? '#b698ff' : '#ffb13d') : '#48caff';
         return (
-          <g key={i} fill="none" stroke={color}>
-            <path {...d} strokeWidth="15" opacity=".14" />
+          <g key={x} fill="none" stroke={color}>
+            <path d={path} strokeWidth="13" opacity=".13" />
+            <path d={path} strokeWidth="10" stroke={ink} />
             <path
-              {...d}
-              strokeWidth="10"
-              stroke={i ? 'url(#ribbon-' + row + ')' : 'url(#l2)'}
+              d={path}
+              strokeWidth=".65"
+              stroke="#fff"
+              opacity=".45"
+              strokeDasharray="3 3"
             />
-            <path
-              {...d}
-              strokeWidth=".9"
-              stroke="white"
-              opacity=".75"
-              strokeDasharray="5 98"
-              className={styles.flow}
-            />
-            {!(i === 0 && row === 6) && (
-              <>
-                <path
-                  d={'M' + mid + ' 50 H' + (i ? 100 : 0)}
-                  strokeWidth=".8"
-                />
-                <circle
-                  cx={mid}
-                  cy={50}
-                  r="3.5"
-                  fill="#081431"
-                  strokeWidth="1.4"
-                />
-                <circle cx={mid} cy={50} r="1.6" fill="white" stroke="none" />
-              </>
+            {last && (
+              <path
+                d={`M${x - 10} 84 h20 l-10 12 Z`}
+                fill={ink}
+                stroke="none"
+              />
             )}
-            <path
-              d={'M' + (x - 3) + ' 6 l3 3 3 -3'}
-              stroke="white"
-              strokeWidth="1"
-              opacity=".8"
-            />
+            <g transform={`translate(${x} 50)`}>
+              <path d={l1 ? 'M0 0 H' + (100 - x) : 'M0 0 H-34'} strokeWidth=".9" />
+              <path
+                d="M0 -5 L5 0 0 5 -5 0 Z"
+                fill="#081431"
+                strokeWidth="1.2"
+              />
+              <rect
+                x="-1.4"
+                y="-1.4"
+                width="2.8"
+                height="2.8"
+                fill="white"
+                stroke="none"
+              />
+              <path
+                d="M-3 19 l3 3 3 -3 M-3 24 l3 3 3 -3"
+                stroke="white"
+                strokeWidth="1.1"
+              />
+            </g>
           </g>
         );
       })}
-      {row === 8 && <path d="M39 91 H61 L50 100Z" fill="#ffb13d" />}
     </svg>
   );
 }

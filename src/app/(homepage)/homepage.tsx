@@ -63,9 +63,13 @@ const links = [
   ['Company', '/company'],
   ['Contact Us', '/contact'],
   ['News & Posts', '/news'],
-  ['Community Voices', '/community-voices'],
-  ['Preparing for a Post-Quantum World', '/post-quantum'],
+  ['Community Voices', '/community-voices']
+];
+const technologyLinks = [
+  ['Blockchain Architecture', '/architecture'],
+  ['Post-Quantum Guide', '/post-quantum'],
   ['Potential Applications', '/applications'],
+  ['Research Hub', '/research'],
   ['Roadmap', '/roadmap']
 ];
 type Article = {
@@ -968,6 +972,14 @@ export function Footer() {
         <div>
           <h3>Quick Links</h3>
           {links.map(([name, url]) => (
+            <a href={url} key={name}>
+              {name}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h3>Technology</h3>
+          {technologyLinks.map(([name, url]) => (
             <a href={url} key={name}>
               {name}
             </a>
