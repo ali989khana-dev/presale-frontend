@@ -41,7 +41,7 @@ export default function ContactForm({
       'expired-callback': () => setToken(''),
       'error-callback': () => {
         setToken('');
-        setError('Verification failed. Reload the page or email us directly.');
+        setError('Verification failed. Please reload the page.');
       }
     });
     widget.current = id;
@@ -102,7 +102,7 @@ export default function ContactForm({
           ? 'Please verify again.'
           : response.status === 400
           ? 'Check your name, email and message.'
-          : 'We couldn’t send your message. Please retry or email us directly.'
+          : 'We couldn’t send your message. Please try again.'
       );
     } catch {
       setError('We couldn’t confirm delivery. Please check your connection.');
@@ -210,7 +210,7 @@ export default function ContactForm({
               setApi((window as Window & { turnstile?: Turnstile }).turnstile)
             }
             onError={() =>
-              setError('Verification couldn’t load. Please email us directly.')
+              setError('Verification couldn’t load. Please reload the page.')
             }
           />
           <div ref={box} className="min-w-0" />

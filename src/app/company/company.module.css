@@ -171,6 +171,13 @@
 .controls button:hover {
   background: #2a4274;
 }
+.history .wrap > p.disclaimer {
+  margin: 24px 0 0;
+  max-width: 85ch;
+  color: #adb9d2;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
 .people article {
   border-top: 1px solid #6283bf;
   padding-top: 16px;

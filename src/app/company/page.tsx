@@ -160,6 +160,11 @@ export default function Company() {
                 </article>
               ))}
             </div>
+            <p className={styles.disclaimer}>
+              These individuals are acknowledged for their historical
+              contributions. Their inclusion does not imply current involvement
+              or endorsement of new Metanews initiatives.
+            </p>
           </div>
         </section>
       </div>

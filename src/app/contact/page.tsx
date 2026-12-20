@@ -1,8 +1,6 @@
 import { contactConfig } from './config.server';
 import { Header, Footer } from '@/app/(homepage)/homepage';
-import { Mail, ArrowUpRight } from 'lucide-react';
 import ContactForm from './form';
-import { inbox } from './settings';
 
 export const metadata = {
   title: 'Contact Us | Metanews',
@@ -28,22 +26,18 @@ export default function Contact() {
             Have a question about Metanews or an idea for a collaboration? Tell
             us what you’re working on and how we can help.
           </p>
-          <a
-            className="mt-6 inline-flex max-w-full items-center gap-2 text-sm text-sky-300 sm:text-base"
-            href={'mailto:' + inbox}
-          >
-            <Mail size={18} className="shrink-0" />
-            <span translate="no" className="break-all">
-              {inbox}
-            </span>
-            <ArrowUpRight size={16} />
-          </a>
           <div
             aria-hidden="true"
             className="mt-10 hidden aspect-[2/1] rounded-3xl bg-[url('/images/home/company-earth.png')] bg-[length:235%_auto] bg-right lg:block"
           />
         </div>
-        <ContactForm siteKey={siteKey} ready={ready} />
+        {ready && siteKey ? (
+          <ContactForm siteKey={siteKey} ready={ready} />
+        ) : (
+          <p role="status" className="mn-box p-8">
+            The contact form is temporarily unavailable. Please try again later.
+          </p>
+        )}
       </section>
       <Footer />
     </main>
