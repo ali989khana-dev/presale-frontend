@@ -110,7 +110,7 @@ export const stories = [
     credit:
       'https://github.com/btcpayserver/blog/blob/HEAD/blog/.vuepress/public/images/btcprague-1.png',
     licenseUrl: '',
-    topic: 'Opportunity',
+    topic: 'Digital Security',
     image: '/images/hero-2026/05.webp',
     source: 'github.com',
     position: 50
@@ -133,7 +133,7 @@ export const stories = [
     credit:
       'https://github.com/trezor/trezor-hardware/blob/HEAD/electronics/trezor_safe_7/TS7%20rev_D/TS7_rev.D_main_top_photo.jpeg',
     licenseUrl: '',
-    topic: 'Opportunity',
+    topic: 'Digital Security',
     image: '/images/hero-2026/06.webp',
     source: 'github.com',
     position: 50
@@ -157,7 +157,7 @@ export const stories = [
     credit:
       'https://github.com/btcpayserver/blog/blob/HEAD/blog/.vuepress/public/images/BitcoinPeople-6.png',
     licenseUrl: '',
-    topic: 'Opportunity',
+    topic: 'Digital Security',
     image: '/images/hero-2026/07.webp',
     source: 'huggingface.co',
     position: 50
@@ -201,7 +201,7 @@ export const stories = [
     credit:
       'https://github.com/btcpayserver/blog/blob/HEAD/blog/.vuepress/public/images/BitcoinAtlantis-4.png',
     licenseUrl: '',
-    topic: 'Opportunity',
+    topic: 'Digital Security',
     image: '/images/hero-2026/09.webp',
     source: 'github.com',
     position: 50
@@ -224,7 +224,7 @@ export const stories = [
     credit:
       'https://github.com/efdevcon/devcon-website/blob/HEAD/src/assets/images/carousel/about/about-2.jpg',
     licenseUrl: '',
-    topic: 'Opportunity',
+    topic: 'Digital Security',
     image: '/images/hero-2026/10.webp',
     source: 'huggingface.co',
     position: 50
@@ -271,7 +271,7 @@ export const stories = [
     credit:
       'https://github.com/btcpayserver/blog/blob/HEAD/blog/.vuepress/public/images/btcprague-4.png',
     licenseUrl: '',
-    topic: 'Opportunity',
+    topic: 'Digital Security',
     image: '/images/hero-2026/12.webp',
     source: 'github.com',
     position: 50

@@ -84,20 +84,14 @@ export default function Company() {
               cryptography.
             </p>
           </div>
-          <div className={styles.mosaic}>
-            <Image
-              src="/images/company/editors.webp"
-              alt="Illustration of editors working on a video timeline"
-              width={414}
-              height={308}
-            />
-            <Image
-              src="/images/company/meetup.webp"
-              alt="Illustration of community members at a technology meetup"
-              width={414}
-              height={308}
-            />
-          </div>
+          <Image
+            className={styles.panelPhoto}
+            src="/images/company/panel.webp"
+            alt="Panel discussion on understanding post-quantum tokenization"
+            width={1139}
+            height={1381}
+            sizes="(max-width: 800px) 90vw, 45vw"
+          />
         </section>
         <section className={styles.tech}>
           <div className={styles.split}>

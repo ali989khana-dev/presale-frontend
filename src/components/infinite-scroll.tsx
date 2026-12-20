@@ -17,7 +17,7 @@ const sizes = ['h-[94%]', 'h-[72%]', 'h-[86%]', 'h-[78%]'];
 const accent = {
   Opportunity: '#54e5ad',
   'Quantum Readiness': '#74c4ff',
-  'Digital Security': '#ff8687',
+  'Digital Security': '#ff3030',
   Ecosystem: '#c3a4ff'
 };
 const sections = [

@@ -106,9 +106,6 @@
   .tile:hover .hint {
     opacity: 1;
   }
-  .wall:has(.tile:hover) :global(.hero-track) {
-    animation-play-state: paused;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hint {

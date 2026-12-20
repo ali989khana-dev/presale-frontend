@@ -68,7 +68,7 @@ const ideas = [
 ];
 export default function Possibilities() {
   const [index, setIndex] = useState(0);
-  const [topic, title, copy, image] = ideas[index];
+  const [, , , image] = ideas[index];
   function move(delta: number) {
     setIndex(i => (i + delta + ideas.length) % ideas.length);
   }
@@ -82,14 +82,18 @@ export default function Possibilities() {
         <Image
           fill
           sizes="(max-width:800px) 95vw, 600px"
-          src={'/images/company/' + image + '.webp'}
+          src={image === 'launch' ? '/images/hero-2026/03.webp' : '/images/company/' + image + '.webp'}
           alt=""
         />
       </div>
       <div className={styles.detail}>
         <div>
           <div className={styles.picker}>
-            <b aria-hidden="true">{topic}</b>
+            <b className={styles.stack} aria-hidden="true">
+              {ideas.map(([topic], i) => (
+                <span key={topic} aria-hidden={i !== index}>{topic}</span>
+              ))}
+            </b>
             <ChevronDown size={18} aria-hidden="true" />
             <select
               aria-label="Choose an application"
@@ -103,9 +107,13 @@ export default function Possibilities() {
               ))}
             </select>
           </div>
-          <div aria-live="polite" aria-atomic="true">
-            <h3>{title}</h3>
-            <p>{copy}</p>
+          <div className={styles.stack} aria-live="polite" aria-atomic="true">
+            {ideas.map(([topic, title, copy], i) => (
+              <div key={topic} aria-hidden={i !== index}>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            ))}
           </div>
         </div>
         <div className={styles.controls}>

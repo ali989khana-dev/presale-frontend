@@ -89,20 +89,30 @@
 .split p {
   margin-top: 22px;
 }
-.mosaic {
-  position: relative;
-  padding-bottom: 16%;
-}
-.mosaic img {
+.panelPhoto {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  object-fit: cover;
+  object-position: center 39%;
   border-radius: 20px;
-  width: 86%;
 }
-.mosaic img + img {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 63%;
-  border: 7px solid #05091b;
+/* Overlap every translation so the tallest slide sets the height. */
+.stack {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+.stack > [aria-hidden="true"] {
+  visibility: hidden;
+}
+.controls span {
+  min-width: 7ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .tech,
 .history {
