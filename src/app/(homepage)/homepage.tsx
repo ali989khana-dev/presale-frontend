@@ -64,6 +64,8 @@ const links = [
   ['Contact Us', '/contact'],
   ['News & Posts', '/news'],
   ['Community Voices', '/community-voices'],
+  ['Preparing for a Post-Quantum World', '/post-quantum'],
+  ['Potential Applications', '/applications'],
   ['Roadmap', '/roadmap']
 ];
 type Article = {

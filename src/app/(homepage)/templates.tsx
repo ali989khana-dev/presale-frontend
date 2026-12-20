@@ -1,5 +1,5 @@
 'use client';
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import {
   Header,
   Footer,
@@ -9,15 +9,6 @@ import {
   resources,
   published
 } from './homepage';
-import {
-  Layers,
-  Newspaper,
-  Microscope,
-  ShieldCheck,
-  Boxes,
-  ArrowLeft,
-  ArrowRight
-} from 'lucide-react';
 import { ChainArt, WalletArt } from './card-art';
 
 function Page({
@@ -129,113 +120,6 @@ function Timeline({ steps }: { steps: string[][] }) {
         </li>
       ))}
     </ol>
-  );
-}
-const milestones = [
-  {
-    title: 'Layer 2 network',
-    status: 'Current',
-    icon: Layers,
-    image: 'orbit',
-    body: 'Metanews runs on Arbitrum Orbit. Explore blocks, transactions and wallet activity from the Blockchain menu.',
-    href: '/architecture',
-    action: 'Explore Layer 2'
-  },
-  {
-    title: 'News and community',
-    status: 'Current',
-    icon: Newspaper,
-    image: 'news',
-    body: 'News & Posts brings security updates and official social posts together. Community Voices collects reviews of our earlier verification tools.',
-    href: '/news',
-    action: 'Read news and posts'
-  },
-  {
-    title: 'Token development and launch',
-    status: 'Target · December 2027',
-    icon: Microscope,
-    image: 'research',
-    body: 'Test how post-quantum signatures affect wallet compatibility, transaction size and the time it takes to verify transactions.',
-    href: '/research',
-    action: 'Visit the Research Hub'
-  },
-  {
-    title: 'Layer 1 launch',
-    status: 'Target · June 2028',
-    icon: ShieldCheck,
-    image: 'shield',
-    body: 'Define how existing accounts and assets could move to a post-quantum Layer 1. Test the process and publish guidance before any migration.',
-    href: '/architecture/post-quantum',
-    action: 'See the proposed design'
-  },
-  {
-    title: 'Applications',
-    status: 'Potential uses',
-    icon: Boxes,
-    image: 'tokens',
-    body: 'Explore how developers could use Metanews for digital assets, publishing and identity. These examples are concepts, with no launch commitments.',
-    href: '/applications',
-    action: 'Explore potential applications'
-  }
-];
-export function Roadmap() {
-  const [selected, select] = useState(0);
-  const current = milestones[selected];
-  return (
-    <Page
-      title="Metanews roadmap"
-      group="Project overview"
-      lead="Metanews aims to launch the token and list it on exchanges in December 2027, followed by the Layer 1 mainnet in June 2028. Both dates are provisional."
-    >
-      <ol className="mn-milestones" aria-label="Roadmap milestones">
-        {milestones.map(({ title, icon: Icon }, i) => (
-          <li key={title}>
-            <button
-              aria-label={title}
-              aria-pressed={i === selected}
-              aria-controls="milestone"
-              onClick={() => select(i)}
-            >
-              <span>
-                <Icon aria-hidden="true" size={23} />
-              </span>
-              <strong>{title}</strong>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <article id="milestone" className="mn-box mn-milestone">
-        <div aria-live="polite" aria-atomic="true">
-          <small>
-            0{selected + 1} / 05 · {current.status}
-          </small>
-          <h3>{current.title}</h3>
-          <p>{current.body}</p>
-          <a href={current.href}>
-            <b>{current.action} →</b>
-          </a>
-        </div>
-        <img key={current.image} src={art(current.image)} alt="" />
-        <div className="mn-controls">
-          <button
-            className="mn-icon"
-            aria-label="Previous milestone"
-            disabled={!selected}
-            onClick={() => select(selected - 1)}
-          >
-            <ArrowLeft />
-          </button>
-          <button
-            className="mn-icon"
-            aria-label="Next milestone"
-            disabled={selected === milestones.length - 1}
-            onClick={() => select(selected + 1)}
-          >
-            <ArrowRight />
-          </button>
-        </div>
-      </article>
-    </Page>
   );
 }
 export function Applications() {
