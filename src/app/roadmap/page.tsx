@@ -183,7 +183,7 @@ function Milestone({
 // Each segment stretches with its row when a milestone expands or wraps.
 function Tracks({ row }: { row: number }) {
   // After the L2 arrow ends, L1 shifts into its lane before the next junction.
-  const layerOne = row >= 6 ? 34 : 66;
+  const layerOne = row >= 6 ? 34 : 74;
   return (
     <svg
       aria-hidden
@@ -196,14 +196,14 @@ function Tracks({ row }: { row: number }) {
         if (l1 ? row < 2 : row > 5) return null;
         const x = l1 ? layerOne : 34;
         const last = row === (l1 ? 8 : 5);
-        const start = l1 && row === 6 ? 'M66 0 Q66 7 61 12 L39 34 Q34 39 34 46' : `M${x} 0`;
+        const start = l1 && row === 6 ? 'M74 0 Q74 8 67 15 L41 35 Q34 41 34 48' : `M${x} 0`;
         const path = start + (last ? ' V84' : ' V100');
         const ink = l1 ? `url(#ribbon-${row})` : 'url(#l2)';
         const color = l1 ? (row < 6 ? '#b698ff' : '#ffb13d') : '#48caff';
         return (
           <g key={x} fill="none" stroke={color}>
-            <path d={path} strokeWidth="15" opacity=".13" />
-            <path d={path} strokeWidth="12" stroke={ink} />
+            <path d={path} strokeWidth="28" opacity=".13" />
+            <path d={path} strokeWidth="24" stroke={ink} />
             <path
               d={path}
               strokeWidth=".65"
@@ -213,7 +213,7 @@ function Tracks({ row }: { row: number }) {
             />
             {last && (
               <path
-                d={`M${x - 12} 84 h24 l-12 12 Z`}
+                d={`M${x - 24} 84 h48 l-24 12 Z`}
                 fill={ink}
                 stroke="none"
               />
