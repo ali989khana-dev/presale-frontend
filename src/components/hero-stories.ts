@@ -918,5 +918,49 @@ export const stories = [
     image: '/images/hero-2026/40.webp',
     source: 'github.com',
     position: 23
+  },
+  {
+    id: 41,
+    name: 'Axios',
+    title: 'Two npm releases compromised',
+    date: 'Mar 2026',
+    summary: 'Developers flagged two compromised versions of the Axios HTTP client.',
+    event:
+      'On March 31, developers reported that Axios versions 1.14.1 and 0.30.4 on npm contained a malicious dependency.',
+    gap: 'An update to a familiar package can introduce unfamiliar code into many applications at once.',
+    ai: 'Summarize changes in each project’s dependency list for reviewers.',
+    pq: 'Post-quantum signatures could help preserve release records. A signature alone cannot prove code is safe.',
+    idea: 'Create a release history that connects affected versions to dated maintainer notices.',
+    url: 'https://github.com/axios/axios/issues/10604',
+    caption: 'Software review • Metanews illustration',
+    author: '',
+    credit: '',
+    licenseUrl: '',
+    topic: 'Digital Security',
+    image: '/images/home/research.png',
+    source: 'github.com',
+    position: 42
+  },
+  {
+    id: 42,
+    name: 'Trivy',
+    title: 'Security scanner compromised',
+    date: 'Mar 2026',
+    summary: 'A compromised release put users of a security tool at risk.',
+    event:
+      'On March 19, attackers published a malicious version of Trivy, a scanner used by software teams. The project later documented the incident involving version 0.69.4.',
+    gap: 'Teams relied on the scanner to check their software, but the scanner itself had been altered.',
+    ai: 'Help teams match their build records to the affected release window.',
+    pq: 'Post-quantum signatures could protect archived build records. They would not prevent misuse of a compromised account.',
+    idea: 'Link each release to independent build checks and any later withdrawal notice.',
+    url: 'https://github.com/aquasecurity/trivy/discussions/10462',
+    caption: 'Server infrastructure • Metanews illustration',
+    author: '',
+    credit: '',
+    licenseUrl: '',
+    topic: 'Digital Security',
+    image: '/images/home/servers.png',
+    source: 'github.com',
+    position: 50
   }
 ] as const;

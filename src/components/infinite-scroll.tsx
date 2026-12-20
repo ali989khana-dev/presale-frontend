@@ -15,8 +15,8 @@ import styles from './incidents.module.css';
 // Stagger topics across each loop without changing the detail panel order.
 const rows = [
   [1, 27, 17, 33, 5, 13, 21, 29, 35, 25],
-  [18, 2, 6, 34, 22, 14, 26, 30, 8, 36],
-  [7, 19, 3, 37, 31, 11, 23, 39, 9, 15],
+  [18, 41, 2, 6, 34, 22, 14, 26, 30, 8, 36],
+  [7, 19, 3, 42, 37, 31, 11, 23, 39, 9, 15],
   [4, 28, 20, 10, 38, 32, 16, 24, 12, 40]
 ].map(ids => ids.map(id => stories.find(story => story.id === id)!));
 const sizes = ['h-[94%]', 'h-[72%]', 'h-[86%]', 'h-[78%]'];
