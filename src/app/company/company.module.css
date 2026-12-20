@@ -178,15 +178,6 @@
 .people p {
   font-size: 17px;
 }
-.join {
-  text-align: center;
-  padding: var(--space) 5%;
-  background: linear-gradient(#05091bad, #05091bd9),
-    url('/images/home/orbit.png') center/cover;
-}
-.join a {
-  margin-top: 32px;
-}
 @media (max-width: 800px) {
   .earth {
     width: 100%;

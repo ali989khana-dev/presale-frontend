@@ -1,19 +1,43 @@
 import { contactConfig } from '../../contact/config.server';
 import { z } from 'zod';
-import { inbox, topics } from '../../contact/settings';
+import { inbox, topics, applicationFields } from '../../contact/settings';
 
-const schema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1)
-    .max(100)
-    .regex(/^[^\r\n]+$/),
-  email: z.email().max(254),
-  topic: z.enum(topics),
-  message: z.string().trim().min(10).max(3000),
-  token: z.string().min(1).max(2048)
-});
+const detail = z
+  .string()
+  .trim()
+  .min(1)
+  .max(180)
+  .regex(/^[^\r\n]+$/);
+const schema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1)
+      .max(100)
+      .regex(/^[^\r\n]+$/),
+    email: z.email().max(254),
+
+    message: z.string().trim().min(10).max(3000),
+    token: z.string().min(1).max(2048)
+  })
+  .and(
+    z.union([
+      z.object({
+        kind: z.literal('contact').optional(),
+        topic: z.enum(topics)
+      }),
+      z.object({
+        kind: z.enum(['creator', 'collaborations']),
+        details: z.tuple([
+          detail,
+          z.url({ protocol: /^https?$/ }).max(180),
+          detail,
+          detail
+        ])
+      })
+    ])
+  );
 
 export async function POST(request: Request) {
   const error = (status: number) => Response.json({ ok: false }, { status });
@@ -22,7 +46,18 @@ export async function POST(request: Request) {
   if (Number(request.headers.get('content-length')) > 32000) return error(413);
   const result = schema.safeParse(await request.json().catch(() => null));
   if (!result.success) return error(400);
-  const { name, email, topic, message, token } = result.data;
+  const { name, email, message, token } = result.data;
+  const submission = result.data;
+  const topic =
+    'details' in submission
+      ? applicationFields[submission.kind].title
+      : submission.topic;
+  const details =
+    'details' in submission
+      ? applicationFields[submission.kind].labels.map(
+          (label, i) => label + ': ' + submission.details[i]
+        )
+      : [];
   const { secret, key } = contactConfig();
   const from = process.env.CONTACT_FROM;
   if (!secret || !key) return error(503);
@@ -37,7 +72,10 @@ export async function POST(request: Request) {
     );
     if (!check.ok) return error(503);
     const verification = await check.json();
-    if (verification.success !== true || verification.action !== 'contact')
+    if (
+      verification.success !== true ||
+      verification.action !== (submission.kind ?? 'contact')
+    )
       return error(403);
     const sent = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -50,7 +88,7 @@ export async function POST(request: Request) {
         to: [inbox],
         reply_to: email,
         subject: 'Metanews contact — ' + topic,
-        text: [name, email, '', message].join('\n')
+        text: [name, email, ...details, '', message].join('\n')
       }),
       signal: AbortSignal.timeout(12000)
     });

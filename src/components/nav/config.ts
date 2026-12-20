@@ -71,8 +71,6 @@ export const blockchainItems = [
 ];
 
 export const docsItems = [
-  { name: 'Whitepaper', href: '/whitepaper' },
-  { name: 'Litepaper', href: '/litepaper' },
   { name: 'Audit', href: '/audit' },
   { name: 'Brand Assets', href: '/coming-soon' }
 ];

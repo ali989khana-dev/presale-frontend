@@ -119,24 +119,76 @@ function PreviewImage({
 }
 export const applications = [
   [
-    'tokens',
+    '/images/home/tokens.png',
     'Tokens & digital assets',
-    'New token ecosystems and digital asset projects.'
+    'New token ecosystems and digital asset projects.',
+    'A project could publish its token contract address so a wallet can check the issuer before a transfer.'
   ],
   [
-    'community',
+    '/images/home/community.png',
     'Memes & communities',
-    'Community-led projects and meme-token ecosystems.'
+    'Community-led projects and meme-token ecosystems.',
+    'A community could issue membership badges that unlock voting on its next event.'
   ],
   [
-    'news',
+    '/images/home/news.png',
     'Verified news & content',
-    'Tools that help readers trace a story back to its source.'
+    'Tools that help readers trace a story back to its source.',
+    'A newsroom could sign a digest of an article. Readers could check whether a copy matches the original, independently of whether its claims are true.'
   ],
   [
-    'trust',
+    '/images/home/trust.png',
     'Verified links & identity',
-    'Applications that help people check identities, links and project information.'
+    'Applications that help people check identities, links and project information.',
+    'A publisher could sign its official domains so readers can compare a shared link with a known list.'
+  ],
+  [
+    '/images/company/payments.webp',
+    'Smart wallets & payments',
+    'Set spending limits and review recurring payments.',
+    'A shopper could approve a monthly subscription up to a fixed price. A higher charge would require a fresh signature.'
+  ],
+  [
+    '/images/company/property.webp',
+    'Real-world assets',
+    'Connect property records to the rights attached to each token.',
+    'A property fund could publish rental income and expenses so investors can reconcile their share of each payout.'
+  ],
+  [
+    '/images/company/agents.webp',
+    'Autonomous AI agents',
+    'Delegate purchases within a budget you control.',
+    'An agent could book computing time from approved suppliers and ask for permission before exceeding its daily allowance.'
+  ],
+  [
+    '/images/company/gaming.webp',
+    'Blockchain gaming',
+    'Trace the history of items traded between players.',
+    'A buyer could check which tournament awarded a rare sword and how many copies the studio issued.'
+  ],
+  [
+    '/images/company/defi.webp',
+    'Intelligent DeFi',
+    'Compare the cost of trading across exchanges.',
+    'A trading app could show how splitting an order between two pools changes the amount received after fees.'
+  ],
+  [
+    '/images/company/loyalty.webp',
+    'Loyalty rewards',
+    'Earn and redeem rewards across independent businesses.',
+    'A café and bakery could share a rewards pass and settle the cost of redeemed points at the end of each week.'
+  ],
+  [
+    '/images/company/robotics.webp',
+    'Machine payments',
+    'Let devices purchase services within approved limits.',
+    'A delivery robot could pay a charging station for electricity and send a signed receipt to its fleet manager.'
+  ],
+  [
+    '/images/company/social.webp',
+    'Verified social networks',
+    'Give communities a way to recognize official accounts.',
+    'A club could issue temporary credentials to moderators and revoke posting rights when their terms end.'
   ]
 ];
 export function art(name: string) {
@@ -158,8 +210,6 @@ const explorerLinks = [
   ...blockchainItems.filter(item => item.internal)
 ];
 const docsLinks = [
-  ['Whitepaper', '/whitepaper'],
-  ['Litepaper', '/litepaper'],
   ['Terms and Conditions', '/terms-of-service'],
   ['Risk Disclosure', '/risk-disclosure'],
   ['Privacy Policy', '/privacy-policy'],
@@ -795,12 +845,12 @@ function Education() {
           trusted destinations.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-          {applications.map(([image, name, text]) => (
+          {applications.slice(0, 8).map(([image, name, text]) => (
             <article className="mn-box flex flex-col" key={name}>
-              {image === 'tokens' ? (
+              {image === art('tokens') ? (
                 <WalletArt />
               ) : (
-                <img src={art(image)} alt="" />
+                <img src={image} className="aspect-video object-cover" alt="" />
               )}
               <div className="p-5 flex flex-col grow">
                 <h3>{name}</h3>
@@ -810,6 +860,10 @@ function Education() {
             </article>
           ))}
         </div>
+        <a className="mn-secondary mt-6" href="/applications">
+          Explore all {applications.length} applications{' '}
+          <ArrowRight size={18} />
+        </a>
       </section>
     </>
   );

@@ -56,9 +56,13 @@ export function CommunityVoices() {
     </main>
   );
 }
-function Application({ creator = false }) {
-  const inbox = process.env.NEXT_PUBLIC_APPLICATION_EMAIL;
-  const [draft, setDraft] = useState('');
+export function Application({
+  creator = false,
+  children
+}: {
+  creator?: boolean;
+  children: ReactNode;
+}) {
   const title = creator ? 'Join as a Creator' : 'Collaborations';
   return (
     <Page
@@ -71,107 +75,9 @@ function Application({ creator = false }) {
           : 'Propose a joint project with Metanews. We welcome research groups, publishers and blockchain communities.'
       }
     >
-      <form
-        method="post"
-        className="mn-box p-6 sm:p-9"
-        onChange={() => setDraft('')}
-        onSubmit={e => {
-          e.preventDefault();
-          const data = new FormData(e.currentTarget);
-          setDraft(
-            [
-              title,
-              ...Array.from(
-                data,
-                ([key, value]) => key + ' — ' + String(value).trim()
-              )
-            ].join('\n')
-          );
-        }}
-      >
-        <h3>{creator ? 'Creator application' : 'Project proposal'}</h3>
-        <div className="mn-grid my-6">
-          {[
-            'Contact name',
-            'Email',
-            creator ? 'Primary channel' : 'Organization',
-            creator ? 'Portfolio or profile URL' : 'Organization URL',
-            creator ? 'Audience size' : 'Project timeline',
-            creator ? 'Languages' : 'Type of collaboration'
-          ].map(label => (
-            <label key={label}>
-              {label}
-              <input
-                required
-                name={label}
-                maxLength={180}
-                type={
-                  label === 'Email'
-                    ? 'email'
-                    : label.endsWith('URL')
-                    ? 'url'
-                    : 'text'
-                }
-                placeholder={label.endsWith('URL') ? 'https://…' : ''}
-              />
-            </label>
-          ))}
-        </div>
-        <label>
-          {creator
-            ? 'What would you like to create?'
-            : 'What would we build together?'}
-          <textarea name="Proposal" required rows={5} maxLength={1800} />
-        </label>
-        {inbox ? (
-          <p>
-            Review your draft, then open your email app to send it to {inbox}.
-          </p>
-        ) : (
-          <p>
-            Prepare a private draft on this device. To arrange delivery, ask for
-            a private contact through the{' '}
-            <a href="https://t.me/MetaNewsCom" target="_blank" rel="noreferrer">
-              <b>Metanews Telegram channel</b>
-            </a>
-            . Keep personal details out of public chats.
-          </p>
-        )}
-        <button className="mn-action mt-5">Review application</button>
-        {draft && (
-          <div className="mt-6" role="status">
-            <h3>Draft ready · not submitted</h3>
-            <pre className="whitespace-pre-wrap break-words my-4">{draft}</pre>
-            <a
-              className="mn-secondary"
-              download="Metanews-application.txt"
-              href={
-                'data:text/plain;charset=utf-8,' + encodeURIComponent(draft)
-              }
-            >
-              Download draft
-            </a>
-            {inbox && (
-              <a
-                className="mn-action m-2"
-                href={`mailto:${inbox}?subject=${encodeURIComponent(
-                  title
-                )}&body=${encodeURIComponent(draft)}`}
-              >
-                Open email app
-              </a>
-            )}
-          </div>
-        )}
-      </form>
+      {children}
     </Page>
   );
-}
-export function Creator() {
-  return <Application creator />;
-}
-export function Collaborations() {
-  return <Application />;
 }
 
 export function ArchitecturePostQuantum() {
@@ -340,22 +246,22 @@ export function Applications() {
       lead="What could be built on Metanews? Open each concept to explore a possible use."
     >
       <div className="mn-grid">
-        {applications.map(([image, name, text], i) => (
+        {applications.map(([image, name, text, example]) => (
           <div className="mn-box" key={image}>
-            {i === 0 ? <WalletArt /> : <img src={art(image)} alt="" />}
+            {image === art('tokens') ? (
+              <WalletArt />
+            ) : (
+              <img
+                src={image}
+                className="aspect-video object-cover"
+                loading="lazy"
+                alt=""
+              />
+            )}
             <details className="p-6">
               <summary>{name}</summary>
               <p>{text}</p>
-              <p>
-                {
-                  [
-                    'A project could publish its token contract address so a wallet can check the issuer before a transfer.',
-                    'A community could issue membership badges that unlock voting on its next event.',
-                    'A newsroom could sign a digest of an article. Readers could check whether a copy matches the original, independently of whether its claims are true.',
-                    'A publisher could sign its official domains so readers can compare a shared link with a known list.'
-                  ][i]
-                }
-              </p>
+              <p>{example}</p>
             </details>
           </div>
         ))}

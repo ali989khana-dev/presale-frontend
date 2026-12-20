@@ -476,10 +476,10 @@ export default function FourthSectionMobile() {
               </p>
               <div className="w-fit">
                 <Link
-                  href="/whitepaper"
+                  href="/architecture"
                   className="font-spaceGrotesk text-[14px] md:text-[15px] lg:text-[16px] font-normal tracking-[0%] leading-[132%] text-white rounded-[10px] py-2.5 md:py-3 px-5 md:px-6 text-center bg-[#FF9500] inline-block"
                 >
-                  View Whitepaper
+                  Explore architecture
                 </Link>
               </div>
             </div>

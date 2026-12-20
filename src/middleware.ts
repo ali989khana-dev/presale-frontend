@@ -51,8 +51,6 @@ export function middleware(request: NextRequest) {
     '/',
     '/staking',
     '/referral',
-    '/whitepaper',
-    '/litepaper',
     '/audit',
     '/animations',
     '/news',
@@ -94,8 +92,7 @@ export const config = {
      * - images (public images)
      * - animations (public animations)
      * - docs (public PDFs)
-     * - whitepaper, litepaper (document landing pages)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|images|animations|docs|whitepaper|litepaper).*)'
+    '/((?!api|_next/static|_next/image|favicon.ico|images|animations|docs).*)'
   ]
 };

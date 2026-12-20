@@ -41,7 +41,6 @@ export default function Footer() {
                   { label: 'Company', href: '/company' },
                   { label: 'Staking', href: '/staking' },
                   { label: 'Referral', href: '/referral' },
-                  { label: 'Whitepaper', href: '/whitepaper' }
                 ].map(link => (
                   <li key={link.label}>
                     <Link

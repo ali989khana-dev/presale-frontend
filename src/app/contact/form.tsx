@@ -2,7 +2,7 @@
 import Script from 'next/script';
 import { useEffect, useState, useRef, type FormEvent } from 'react';
 import { Send, CheckCircle } from 'lucide-react';
-import { topics, inbox } from './settings';
+import { topics, inbox, applicationFields } from './settings';
 
 type Turnstile = {
   render: (element: HTMLElement, options: Record<string, unknown>) => string;
@@ -12,12 +12,15 @@ type Turnstile = {
 const field =
   'mt-2 block w-full min-w-0 rounded-xl border border-white/20 bg-[#070f25] px-4 py-3 text-base font-normal text-white placeholder:text-slate-400 focus:border-amber-400';
 export default function ContactForm({
+  kind = 'contact',
   siteKey,
   ready
 }: {
+  kind?: 'contact' | keyof typeof applicationFields;
   siteKey?: string;
   ready: boolean;
 }) {
+  const application = kind === 'contact' ? null : applicationFields[kind];
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const [api, setApi] = useState<Turnstile>();
@@ -31,7 +34,7 @@ export default function ContactForm({
       sitekey: siteKey,
       theme: 'dark',
       size: box.current.clientWidth < 300 ? 'compact' : 'flexible',
-      action: 'contact',
+      action: kind,
       callback: (value: string) => {
         setToken(value);
       },
@@ -46,15 +49,28 @@ export default function ContactForm({
       api.remove(id);
       widget.current = null;
     };
-  }, [api, siteKey, sent]);
+  }, [api, siteKey, sent, kind]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     const data = Object.fromEntries(new FormData(event.currentTarget));
+    const details = application?.labels.map((_, i) =>
+      String(data['field' + i]).trim()
+    );
     if (!ready || !siteKey) {
-      const subject = encodeURIComponent('Metanews contact — ' + data.topic);
+      const subject = encodeURIComponent(
+        'Metanews contact — ' + (application?.title ?? data.topic)
+      );
       const body = encodeURIComponent(
-        [data.name, data.email, '', data.message].join('\r\n')
+        [
+          data.name,
+          data.email,
+          ...(application?.labels.map(
+            (label, i) => label + ': ' + details?.[i]
+          ) ?? []),
+          '',
+          data.message
+        ].join('\r\n')
       );
       window.location.href = `mailto:${inbox}?subject=${subject}&body=${body}`;
       return;
@@ -66,7 +82,15 @@ export default function ContactForm({
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, token }),
+        body: JSON.stringify({
+          kind,
+          name: data.name,
+          email: data.email,
+          topic: data.topic,
+          message: data.message,
+          details,
+          token
+        }),
         signal: AbortSignal.timeout(30000)
       });
       if (response.ok && (await response.json()).ok === true) {
@@ -130,18 +154,36 @@ export default function ContactForm({
           />
         </label>
       </div>
-      <label>
-        Topic
-        <select className={field} name="topic">
-          {topics.map(t => (
-            <option key={t} value={t}>
-              {t}
-            </option>
+      {application ? (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {application.labels.map((label, i) => (
+            <label key={label} className="min-w-0">
+              {label}
+              <input
+                className={field}
+                required
+                name={'field' + i}
+                maxLength={180}
+                type={i === 1 ? 'url' : 'text'}
+                placeholder={i === 1 ? 'https://…' : undefined}
+              />
+            </label>
           ))}
-        </select>
-      </label>
+        </div>
+      ) : (
+        <label>
+          Topic
+          <select className={field} name="topic">
+            {topics.map(t => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label>
-        Message
+        {application?.prompt ?? 'Message'}
         <textarea
           className={field}
           name="message"
@@ -149,7 +191,9 @@ export default function ContactForm({
           required
           minLength={10}
           maxLength={3000}
-          placeholder="How can we help?"
+          placeholder={
+            application ? 'Describe your proposal' : 'How can we help?'
+          }
         />
       </label>
       <div className="font-normal text-slate-300">
@@ -195,6 +239,10 @@ export default function ContactForm({
           ? 'Open email draft'
           : busy
           ? 'Sending…'
+          : kind === 'creator'
+          ? 'Send application'
+          : application
+          ? 'Send proposal'
           : 'Send message'}
         <Send size={17} />
       </button>

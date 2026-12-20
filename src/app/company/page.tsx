@@ -162,16 +162,6 @@ export default function Company() {
             </div>
           </div>
         </section>
-        <section className={styles.join}>
-          <h2>
-            Building Tomorrow’s Ecosystem.
-            <br />
-            <b>For a Post-Quantum World.</b>
-          </h2>
-          <a className="mn-action" href="/collaborations">
-            Collaborate with Metanews <ArrowRight size={18} />
-          </a>
-        </section>
       </div>
       <Footer />
     </main>

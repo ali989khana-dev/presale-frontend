@@ -74,7 +74,6 @@ export default function FooterMobile() {
               { label: 'Company', href: '/company' },
               { label: 'Staking', href: '/staking' },
               { label: 'Referral', href: '/referral' },
-              { label: 'Whitepaper', href: '/whitepaper' }
             ].map(link => (
               <li key={link.label}>
                 <Link
@@ -238,7 +237,6 @@ export default function FooterMobile() {
                 {[
                       { label: 'Company', href: '/company' },
                       { label: 'Staking', href: '/staking' },
-                  { label: 'Whitepaper', href: '/whitepaper' },
                   { label: 'Referral', href: '/referral' }
                 ].map(link => (
                   <li key={link.label}>
