@@ -172,7 +172,7 @@ function Milestone({
         {detail}
         {href && (
           <a href={href}>
-            Explore {title.toLowerCase()} <ArrowUpRight size={16} />
+            {`Explore ${title.toLowerCase()}`} <ArrowUpRight size={16} />
           </a>
         )}
       </div>

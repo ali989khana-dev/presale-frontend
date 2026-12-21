@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#563189"/><stop offset="1" stop-color="#0b1130"/></radialGradient>
+    <linearGradient id="coin" x2=".6" y2="1"><stop stop-color="#fff0a4"/><stop offset="1" stop-color="#ff9537"/></linearGradient>
+    <g id="vote">
+      <rect width="139" height="68" rx="23" fill="#18214d" stroke="currentColor" stroke-width="3"/>
+      <circle cx="35" cy="34" r="24" fill="currentColor"/>
+      <path d="M17 49q18-27 36 0a24 24 0 01-36 0" fill="#202353"/>
+      <circle cx="35" cy="26" r="10" fill="#202353"/>
+      <path d="M80 34l11 11 23-25" fill="none" stroke="#58ffc9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v450H0z"/>
+  <g stroke="#a6afff" fill="none" stroke-width="3" stroke-dasharray="6 10">
+    <ellipse cx="400" cy="225" rx="293" ry="129" opacity=".45"/>
+    <path d="M187 128L612 322M187 322L612 128"/>
+  </g>
+  <use href="#vote" x="117" y="94" color="#76cbff"/>
+  <use href="#vote" x="544" y="94" color="#ff9fc5"/>
+  <use href="#vote" x="117" y="288" color="#bf92ff"/>
+  <use href="#vote" x="544" y="288" color="#ffce6d"/>
+  <circle cx="400" cy="232" r="132" fill="#bb5724"/>
+  <circle cx="400" cy="221" r="129" fill="url(#coin)" stroke="#fff1b2" stroke-width="6"/>
+  <circle cx="400" cy="221" r="112" fill="#492455" stroke="#ef8a2d" stroke-width="6"/>
+  <g stroke="#33152d" stroke-linejoin="round" stroke-width="6">
+    <path fill="url(#coin)" d="M308 234l13-93q6-17 50 24 30-6 58 0 44-41 50-24l13 93q1 65-92 72t-92-72Z"/>
+    <path d="M320 218h160q0 60-80 85-80-19-80-85" fill="#fff1d0" stroke="none"/>
+    <path d="M309 197h182M320 197q4 69 65 33l9-33m12 0 9 33q61 36 65-33" fill="#0c1432"/>
+    <path d="M349 202l-14 15m26-15-18 20m101-20-14 15m26-15-18 20" stroke="#65ddff" stroke-width="4"/>
+    <path d="M391 242h18l-9 9zM400 251v9q-13 21-28 0m28 0q13 21 28 0" fill="none" stroke-linecap="round"/>
+  </g>
+  <path fill="#fff2a7" d="M300 77l7 22 22 7-22 7-7 22-7-22-22-7 22-7zm203 204 8 25 25 8-25 8-8 25-8-25-25-8 25-8z"/>
+</svg>

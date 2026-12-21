@@ -190,6 +190,11 @@
   gap: 4px;
 }
 .mn-bar .mn-icon {
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  box-sizing: border-box;
+  line-height: 1;
   border-radius: 50%;
   padding: 7px;
   background: #ffffff0a;

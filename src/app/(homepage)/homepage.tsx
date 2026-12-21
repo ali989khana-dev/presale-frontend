@@ -131,7 +131,7 @@ export const applications = [
     'A project could publish its token contract address so a wallet can check the issuer before a transfer.'
   ],
   [
-    '/images/home/community.png',
+    '/images/company/meme-vote.svg',
     'Memes & communities',
     'Community-led projects and meme-token ecosystems.',
     'A community could issue membership badges that unlock voting on its next event.'
@@ -185,7 +185,7 @@ export const applications = [
     'A café and bakery could share a rewards pass and settle the cost of redeemed points at the end of each week.'
   ],
   [
-    '/images/company/robotics.webp',
+    '/images/company/machine-charge.svg',
     'Machine payments',
     'Let devices purchase services within approved limits.',
     'A delivery robot could pay a charging station for electricity and send a signed receipt to its fleet manager.'
@@ -962,8 +962,9 @@ export function Footer() {
         <div>
           <Brand />
           <p>
-            Explore the post-quantum future of blockchain with the Metanews
-            community.
+            Building Tomorrow’s Ecosystem.
+            <br />
+            For a Post-Quantum World.
           </p>
           <small className="text-slate-300" translate="no">
             (EUIPO) trademark record. <bdi>018676382</bdi>

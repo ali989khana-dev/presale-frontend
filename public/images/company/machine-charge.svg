@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#175297"/><stop offset="1" stop-color="#07132d"/></radialGradient>
+    <linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#accdf7"/><stop offset="1" stop-color="#5f80b6"/></linearGradient>
+    <pattern id="grid" width="80" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><path d="M80 0H0V30" fill="none" stroke="#5cdfff" opacity=".3"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v450H0z"/>
+  <path fill="url(#grid)" d="M0 315h800v135H0z"/>
+  <ellipse cx="408" cy="362" rx="277" ry="25" fill="#020c22" opacity=".8"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M530 200c-80 0-20 130-93 96" fill="none" stroke="#051327" stroke-width="19"/>
+    <path d="M530 200c-80 0-20 130-93 96" fill="none" stroke="#35ffd7" stroke-width="5"/>
+    <rect x="518" y="97" width="121" height="256" rx="24" fill="url(#metal)"/>
+    <rect x="531" y="115" width="95" height="166" rx="14" fill="#081e3e"/>
+    <path d="M590 132l-39 56h24l-10 39 41-58h-25z" fill="#ffc038"/>
+    <path d="M550 252h55" stroke="#37ffd2" stroke-width="9" stroke-dasharray="6 10"/>
+    <path d="M518 346h121" stroke="#536ba0" stroke-width="22"/>
+    <rect x="188" y="230" width="253" height="110" rx="40" fill="url(#metal)"/>
+    <path d="M207 258h212" stroke="#19355d" stroke-width="9"/>
+    <path d="M254 216v-54q0-19 19-19h78q19 0 19 19v54" fill="none" stroke="#87b9ff" stroke-width="14"/>
+    <rect x="225" y="124" width="176" height="106" rx="48" fill="url(#metal)"/>
+    <rect x="243" y="139" width="146" height="73" rx="36" fill="#071837"/>
+    <path d="M297 168v16m46-16v16" stroke="#49edff" stroke-width="13"/>
+    <g fill="#1c3760" stroke="#040f23" stroke-width="15"><circle cx="245" cy="334" r="33"/><circle cx="385" cy="334" r="33"/></g>
+    <path d="M245 334h0m140 0h0" stroke="#47cdff" stroke-width="18"/>
+    <path d="M331 102q85-98 179 0m-24 0h24V78" stroke="#68dfff" stroke-width="5" fill="none"/>
+    <circle cx="420" cy="57" r="36" fill="#ffab17" stroke="#ffda76" stroke-width="5"/>
+    <path d="M431 44h-16a7 7 0 000 14h10a7 7 0 010 14h-17m12-34v39" stroke="#713b09" stroke-width="5" fill="none"/>
+    <circle cx="427" cy="253" r="30" fill="#21f4bb" stroke="#092a42" stroke-width="6"/>
+    <path d="M415 253l8 8 16-18" stroke="#08263e" stroke-width="6" fill="none"/>
+  </g>
+</svg>

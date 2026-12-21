@@ -27,7 +27,7 @@ type Catalog = Record<string, string>;
 type Change = { source: string; translated: string };
 const attributes = ['aria-label', 'title', 'placeholder', 'alt'];
 const exclude =
-  'nav[lang], .mn-language-list, .mn-language, [translate="no"], script, style, textarea, [contenteditable], nextjs-portal';
+  'nav[lang], .mn-language-list, .mn-language, [translate="no"], script, style, [contenteditable], nextjs-portal';
 
 // Server-rendered documents and client components share the same catalog.
 // Keep React's nodes intact and only replace exact matches from public copy.
@@ -94,7 +94,7 @@ export function localizePage(lang: Language) {
         } else if (node instanceof Element && !node.matches(exclude)) {
           for (const attr of attributes)
             if (node.hasAttribute(attr)) update(node, attr);
-          node.childNodes.forEach(visit);
+          if (!(node instanceof HTMLTextAreaElement)) node.childNodes.forEach(visit);
         }
       }
 
