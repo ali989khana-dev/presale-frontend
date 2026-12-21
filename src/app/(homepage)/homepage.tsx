@@ -666,7 +666,7 @@ function News({ archive = false } = {}) {
                   <div>
                     <strong className="flex items-center gap-2">
                       {c.icon}
-                      {c.name}
+                      {c.name !== 'X' && c.name}
                     </strong>
                     <p
                       data-news-copy={post?.title ? true : undefined}
