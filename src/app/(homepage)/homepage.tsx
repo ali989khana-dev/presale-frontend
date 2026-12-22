@@ -24,6 +24,8 @@ import { LegalDisclosures } from './footer-mobile';
 import InfiniteScroll, { ExploreStories } from '@/components/infinite-scroll';
 import { ChainArt, WalletArt } from './card-art';
 import CollaborationMap from './collaboration-map';
+import { currentEdition } from '../api/home-news/edition';
+import { projects } from '../applications/projects';
 import './homepage.css';
 
 const channels = [
@@ -73,6 +75,7 @@ const technologyLinks = [
   ['Roadmap', '/roadmap']
 ];
 type Article = {
+  source?: string;
   title: string;
   summary?: string;
   url: string;
@@ -123,80 +126,6 @@ function PreviewImage({
     />
   );
 }
-export const applications = [
-  [
-    '/images/home/tokens.png',
-    'Tokens & digital assets',
-    'New token ecosystems and digital asset projects.',
-    'A project could publish its token contract address so a wallet can check the issuer before a transfer.'
-  ],
-  [
-    '/images/company/meme-vote.svg',
-    'Memes & communities',
-    'Community-led projects and meme-token ecosystems.',
-    'A community could issue membership badges that unlock voting on its next event.'
-  ],
-  [
-    '/images/home/news.png',
-    'Verified news & content',
-    'Tools that help readers trace a story back to its source.',
-    'A newsroom could sign a digest of an article. Readers could check whether a copy matches the original, independently of whether its claims are true.'
-  ],
-  [
-    '/images/home/trust.png',
-    'Verified links & identity',
-    'Applications that help people check identities, links and project information.',
-    'A publisher could sign its official domains so readers can compare a shared link with a known list.'
-  ],
-  [
-    '/images/company/payments.webp',
-    'Smart wallets & payments',
-    'Set spending limits and review recurring payments.',
-    'A shopper could approve a monthly subscription up to a fixed price. A higher charge would require a fresh signature.'
-  ],
-  [
-    '/images/company/property.webp',
-    'Real-world assets',
-    'Connect property records to the rights attached to each token.',
-    'A property fund could publish rental income and expenses so investors can reconcile their share of each payout.'
-  ],
-  [
-    '/images/company/agents.webp',
-    'Autonomous AI agents',
-    'Delegate purchases within a budget you control.',
-    'An agent could book computing time from approved suppliers and ask for permission before exceeding its daily allowance.'
-  ],
-  [
-    '/images/company/gaming.webp',
-    'Blockchain gaming',
-    'Trace the history of items traded between players.',
-    'A buyer could check which tournament awarded a rare sword and how many copies the studio issued.'
-  ],
-  [
-    '/images/company/defi.webp',
-    'Intelligent DeFi',
-    'Compare the cost of trading across exchanges.',
-    'A trading app could show how splitting an order between two pools changes the amount received after fees.'
-  ],
-  [
-    '/images/company/loyalty.webp',
-    'Loyalty rewards',
-    'Earn and redeem rewards across independent businesses.',
-    'A café and bakery could share a rewards pass and settle the cost of redeemed points at the end of each week.'
-  ],
-  [
-    '/images/company/machine-charge.svg',
-    'Machine payments',
-    'Let devices purchase services within approved limits.',
-    'A delivery robot could pay a charging station for electricity and send a signed receipt to its fleet manager.'
-  ],
-  [
-    '/images/company/social.webp',
-    'Verified social networks',
-    'Give communities a way to recognize official accounts.',
-    'A club could issue temporary credentials to moderators and revoke posting rights when their terms end.'
-  ]
-];
 export function art(name: string) {
   return '/images/home/' + name + '.png';
 }
@@ -538,8 +467,8 @@ function Hero() {
           <b>For a post-quantum world.</b>
         </h1>
         <p>
-          An ecosystem to shop, build, trade and be entertained, secure
-          in the age of AI and quantum.
+          An ecosystem to shop, build, trade and be entertained, secure in the
+          age of AI and quantum.
         </p>
         <div className="flex flex-wrap gap-3 my-5">
           <a className="mn-action" href="/architecture">
@@ -557,14 +486,12 @@ function Hero() {
     </section>
   );
 }
-function articleLink(url: string) {
-  if (url === resources[0].url) return '/news/quantum-standards';
-  if (url === resources[1].url) return '/news/cybersecurity-framework';
-  return url;
-}
 function News({ archive = false } = {}) {
+  const [loaded, setLoaded] = useState(false);
   const [feed, setFeed] = useState<Feed>({ news: [], posts: {} });
   useEffect(() => {
+    // News is bundled with the deployment. Social previews can take longer.
+    setFeed({ news: currentEdition(), posts: {} });
     const controller = new AbortController();
     async function refresh() {
       try {
@@ -577,6 +504,8 @@ function News({ archive = false } = {}) {
         }
       } catch {
         /* Keep the last successful selection while offline. */
+      } finally {
+        if (!controller.signal.aborted) setLoaded(true);
       }
     }
     refresh();
@@ -587,10 +516,7 @@ function News({ archive = false } = {}) {
     };
   }, []);
   const [tab, setTab] = useState('News');
-  const [featured, ...more] = [
-    ...feed.news,
-    ...resources.filter(r => !feed.news.some(n => n.url === r.url))
-  ].sort((a, b) => b.date.localeCompare(a.date));
+  const [featured, ...more] = feed.news;
   return (
     <section id="news">
       <div className="flex justify-between gap-4 items-center">
@@ -624,20 +550,39 @@ function News({ archive = false } = {}) {
         </div>
       )}
       <div className={archive ? 'mt-8' : 'mn-grid mt-8'}>
-        {(!archive || tab === 'News') && (
+        {(!archive || tab === 'News') && !featured && (
+          <div className="mn-box p-6" role="status">
+            {loaded ? (
+              <>
+                <p>No recent stories available. Please check back soon.</p>
+                <a className="mn-secondary mt-4" href="/research">
+                  Research Hub
+                </a>
+              </>
+            ) : (
+              <div
+                className="h-64 animate-pulse rounded-xl bg-slate-800"
+                aria-busy="true"
+              />
+            )}
+          </div>
+        )}
+        {(!archive || tab === 'News') && featured && (
           <a
             className="mn-box mn-feature block"
-            href={articleLink(featured.url)}
+            href={featured.url}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <PreviewImage src={featured.image}>
               <img src={art('network')} alt="" />
             </PreviewImage>
             <div>
-              <small>NIST · Security & research</small>
+              <small>{featured.source}</small>
               <h3 data-news-copy>{featured.title}</h3>
-              <p data-news-copy>{featured.summary}</p>
+              {featured.summary && <p data-news-copy>{featured.summary}</p>}
               <div className="flex justify-between mt-5">
-                <span>{published(featured.date)} · NIST</span>
+                <span>{published(featured.date)}</span>
                 <b>Read article →</b>
               </div>
             </div>
@@ -684,16 +629,28 @@ function News({ archive = false } = {}) {
       </div>
       {archive &&
         tab === 'News' &&
-        more.map(({ title, summary, date, url }) => (
+        more.map(({ title, summary, date, url, source, image }) => (
           <a
             key={url}
-            className="mn-box block mt-5 p-6"
-            href={articleLink(url)}
+            className="mn-box grid sm:grid-cols-[180px_1fr] items-center gap-6 mt-5 p-5"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <small>{published(date)} · NIST</small>
-            <h3 data-news-copy>{title}</h3>
-            <p data-news-copy>{summary}</p>
-            <b>Read article →</b>
+            <img
+              src={image}
+              alt=""
+              className="rounded-xl aspect-video object-cover"
+              loading="lazy"
+            />
+            <div>
+              <small>
+                {published(date)} · {source}
+              </small>
+              <h3 data-news-copy>{title}</h3>
+              {summary && <p data-news-copy>{summary}</p>}
+              <b>Read article →</b>
+            </div>
           </a>
         ))}
     </section>
@@ -851,24 +808,33 @@ function Education() {
           trusted destinations.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-          {applications.slice(0, 8).map(([image, name, text]) => (
-            <article className="mn-box flex flex-col" key={name}>
-              {image === art('tokens') ? (
-                <WalletArt />
-              ) : (
-                <img src={image} className="aspect-video object-cover" alt="" />
-              )}
-              <div className="p-5 flex flex-col grow">
-                <h3>{name}</h3>
-                <p className="grow mb-5">{text}</p>
-                <small>Potential application</small>
-              </div>
-            </article>
-          ))}
+          {projects
+            .slice(0, 8)
+            .map(({ image, title: name, lead: text, slug }) => (
+              <a
+                href={`/applications/${slug}`}
+                className="mn-box flex flex-col"
+                key={name}
+              >
+                {image === art('tokens') ? (
+                  <WalletArt />
+                ) : (
+                  <img
+                    src={image}
+                    className="aspect-video object-cover"
+                    alt=""
+                  />
+                )}
+                <div className="p-5 flex flex-col grow">
+                  <h3>{name}</h3>
+                  <p className="grow mb-5">{text}</p>
+                  <small>See how it works</small>
+                </div>
+              </a>
+            ))}
         </div>
         <a className="mn-secondary mt-6" href="/applications">
-          Explore all {applications.length} applications{' '}
-          <ArrowRight size={18} />
+          Explore all {projects.length} applications <ArrowRight size={18} />
         </a>
       </section>
     </>

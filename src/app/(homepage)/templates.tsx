@@ -1,14 +1,8 @@
 'use client';
 import { type ReactNode } from 'react';
-import {
-  Header,
-  Footer,
-  Voices,
-  applications,
-  art,
-  resources,
-  published
-} from './homepage';
+import { Header, Footer, Voices, art, resources, published } from './homepage';
+import { projects } from '../applications/projects';
+import { Guide } from './guides';
 import { ChainArt, WalletArt } from './card-art';
 
 function Page({
@@ -106,6 +100,7 @@ export function ArchitecturePostQuantum() {
         </div>
         <Timeline steps={steps} />
       </div>
+      <Guide network />
     </Page>
   );
 }
@@ -130,8 +125,12 @@ export function Applications() {
       lead="What could be built on Metanews? Open each concept to explore a possible use."
     >
       <div className="mn-grid">
-        {applications.map(([image, name, text, example]) => (
-          <div className="mn-box" key={image}>
+        {projects.map(({ image, title: name, lead: text, slug }) => (
+          <a
+            href={`/applications/${slug}`}
+            className="mn-box flex flex-col"
+            key={slug}
+          >
             {image === art('tokens') ? (
               <WalletArt />
             ) : (
@@ -142,12 +141,14 @@ export function Applications() {
                 alt=""
               />
             )}
-            <details className="p-6">
-              <summary>{name}</summary>
-              <p>{text}</p>
-              <p>{example}</p>
-            </details>
-          </div>
+            <div className="p-6 grow flex flex-col">
+              <h3>{name}</h3>
+              <p className="grow">{text}</p>
+              <b className="mt-5">
+                See how it works <span aria-hidden>→</span>
+              </b>
+            </div>
+          </a>
         ))}
       </div>
     </Page>
@@ -185,6 +186,7 @@ export function PostQuantum() {
           Explore the research →
         </a>
       </div>
+      <Guide />
     </Page>
   );
 }

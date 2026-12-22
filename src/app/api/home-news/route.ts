@@ -1,10 +1,7 @@
 import { parse } from 'node-html-parser';
 import { NextResponse } from 'next/server';
 
-const nist = 'https://www.nist.gov';
-const baseline =
-  nist +
-  '/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards';
+import { currentEdition } from './edition';
 
 async function read(url: string) {
   const response = await fetch(url, {
@@ -13,48 +10,6 @@ async function read(url: string) {
   });
   if (!response.ok) throw new Error('Source unavailable');
   return parse(await response.text());
-}
-
-async function articles() {
-  const links = new Set([baseline]);
-  const listing = await read(nist + '/cybersecurity').catch(() => null);
-  for (const a of listing?.querySelectorAll('a[href]') ?? []) {
-    const path = a
-      .getAttribute('href')
-      ?.replace(/^https:\/\/www\.nist\.gov/, '');
-    if (
-      path &&
-      /^\/news-events\/news\/\d{4}\/\d{2}\/[a-z0-9-]+$/.test(path) &&
-      /cyber|quantum|cryptograph|encryption|digital-identity/.test(path)
-    )
-      links.add(nist + path);
-    if (links.size >= 5) break;
-  }
-  const results = await Promise.all(
-    [...links].map(async url => {
-      const page = await read(url).catch(() => null);
-      if (!page) return null;
-      const meta = (key: string) =>
-        page.querySelector(`meta[property="${key}"]`)?.getAttribute('content');
-      const title = page.querySelector('h1')?.text.trim();
-      const date =
-        meta('article:published_time') ||
-        page.querySelector('time[datetime]')?.getAttribute('datetime');
-      const image = meta('og:image');
-      if (!title || !date || isNaN(Date.parse(date))) return null;
-      return {
-        url,
-        title,
-        date: date.slice(0, 10),
-        summary: meta('og:description')?.slice(0, 220),
-        image:
-          image && /^https:\/\/www\.nist\.gov\//.test(image) ? image : undefined
-      };
-    })
-  );
-  return results
-    .filter(a => a !== null)
-    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 async function telegram() {
@@ -107,14 +62,13 @@ function pinned(url: string | undefined, pattern: RegExp, title: string) {
 }
 
 export async function GET() {
-  const [news, tg, yt] = await Promise.all([
-    articles().catch(() => []),
+  const [tg, yt] = await Promise.all([
     telegram().catch(() => null),
     youtube().catch(() => null)
   ]);
   return NextResponse.json(
     {
-      news,
+      news: currentEdition(),
       posts: {
         Telegram: tg,
         YouTube: yt,

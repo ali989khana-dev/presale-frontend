@@ -1168,3 +1168,61 @@
     padding-inline: 10px;
   }
 }
+
+.mn-project,
+.mn-flow,
+.mn-content {
+  overflow-wrap: anywhere;
+}
+.mn-flow {
+  display: flex;
+  gap: 22px;
+  margin: 26px 0 42px;
+}
+.mn-flow li {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid #559fff52;
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 26px);
+  background: linear-gradient(130deg, #193963, #0c1732);
+  position: relative;
+}
+.mn-flow li:last-child {
+  background: linear-gradient(130deg, #103e44, #0b1c33);
+  border-color: #57e7c460;
+}
+.mn-flow span {
+  display: block;
+  color: #78ceff;
+  font: 600 14px monospace;
+  margin-bottom: 14px;
+}
+.mn-flow svg {
+  position: absolute;
+  right: -22px;
+  top: calc(50% - 10px);
+  color: var(--gold);
+}
+.mn-project .mn-action {
+  white-space: normal;
+}
+@media (max-width: 760px) {
+  .mn-flow {
+    flex-direction: column;
+  }
+  .mn-flow li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .mn-flow span {
+    margin: 0;
+  }
+  .mn-flow svg {
+    top: auto;
+    bottom: -22px;
+    right: calc(50% - 10px);
+    transform: rotate(90deg);
+  }
+}

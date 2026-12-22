@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "source": "Hugging Face",
+    "date": "2026-12-17",
+    "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "image": "/images/home/research.png",
+    "summary": "Who gets to evaluate AI systems, and what access do independent researchers need?",
+    "selected": "2026-12-17"
+  },
+  {
+    "title": "Cirq 1.8.0",
+    "source": "Google Quantum AI • Cirq",
+    "date": "2026-12-16",
+    "url": "https://github.com/quantumlib/Cirq/releases/tag/v1.8.0",
+    "image": "/images/home/processor.png",
+    "summary": "Release notes for the open-source Python framework for quantum circuits.",
+    "selected": "2026-12-16"
+  },
+  {
+    "title": "Phonon TTS now speaks 15 languages",
+    "source": "Hugging Face",
+    "date": "2026-12-10",
+    "url": "https://huggingface.co/blog/phonon-15-languages",
+    "image": "/images/home/community.png",
+    "summary": "A look at multilingual speech generation and how voice quality varies across languages.",
+    "selected": "2026-12-10"
+  },
+  {
+    "title": "December security releases for Node.js",
+    "source": "Node.js",
+    "date": "2026-12-09",
+    "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "image": "/images/home/shield.png",
+    "summary": "The Node.js team lists the supported release lines covered by its December security update.",
+    "selected": "2026-12-09"
+  },
+  {
+    "title": "Post-quantum SSH on the Hub",
+    "source": "Hugging Face",
+    "date": "2026-12-08",
+    "url": "https://huggingface.co/blog/ssh-post-quantum",
+    "image": "/images/home/lock.png",
+    "summary": "How the Hub is updating the encrypted connections developers use to work with repositories.",
+    "selected": "2026-12-08"
+  },
+  {
+    "title": "Small Power Core (v1.17.11)",
+    "source": "Ethereum • Geth",
+    "date": "2026-12-03",
+    "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11",
+    "image": "/images/home/network.png",
+    "summary": "The Go Ethereum team documents changes for operators running the execution client.",
+    "selected": "2026-12-03"
+  },
+  {
+    "title": "Voice Code Bench joins the Open ASR Leaderboard",
+    "source": "Hugging Face",
+    "date": "2026-12-02",
+    "url": "https://huggingface.co/blog/voice-code-bench",
+    "image": "/images/home/education.png",
+    "summary": "How accurately can speech recognition systems transcribe spoken programming instructions?",
+    "selected": "2026-12-02"
+  },
+  {
+    "title": "Evaluating agents entirely on the Hub",
+    "source": "Hugging Face",
+    "date": "2026-11-28",
+    "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+    "image": "/images/company/agents.webp",
+    "summary": "A practical guide to running evaluations for AI agents on a shared platform.",
+    "selected": "2026-11-28"
+  }
+]

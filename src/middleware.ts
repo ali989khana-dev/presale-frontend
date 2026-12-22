@@ -74,7 +74,7 @@ export function middleware(request: NextRequest) {
     '/terms-of-service'
   ];
 
-  if (allowedPaths.includes(url.pathname)) {
+  if (allowedPaths.includes(url.pathname) || /^\/applications\/[a-z-]+$/.test(url.pathname)) {
     return NextResponse.next();
   }
 

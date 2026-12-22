@@ -13,9 +13,11 @@ const field =
   'mt-2 block w-full min-w-0 rounded-xl border border-white/20 bg-[#070f25] px-4 py-3 text-base font-normal text-white placeholder:text-slate-400 focus:border-amber-400';
 export default function ContactForm({
   kind = 'contact',
+  project,
   siteKey,
   ready
 }: {
+  project?: string;
   kind?: 'contact' | keyof typeof applicationFields;
   siteKey?: string;
   ready: boolean;
@@ -163,6 +165,9 @@ export default function ContactForm({
                 className={field}
                 required
                 name={'field' + i}
+                defaultValue={
+                  i === 3 && kind === 'collaborations' ? project : undefined
+                }
                 maxLength={180}
                 type={i === 1 ? 'url' : 'text'}
                 placeholder={i === 1 ? 'https://…' : undefined}
