@@ -1,5 +1,13 @@
 [
   {
+    "title": "Introducing Autonomous WAF: The attack is in the pattern",
+    "source": "Cloudflare",
+    "date": "2026-12-22",
+    "url": "https://blog.cloudflare.com/autonomous-waf/",
+    "image": "/images/home/shield.png",
+    "selected": "2026-12-22"
+  },
+  {
     "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
     "source": "Hugging Face",
     "date": "2026-12-17",
