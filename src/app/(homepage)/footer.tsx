@@ -216,7 +216,7 @@ export default function Footer() {
               <Youtube className="w-5 h-5" />
             </a>
             <a
-              href="https://www.instagram.com/metanewsblockchain?igsh=YXEyZHpvbGl4MWwy"
+              href="https://www.instagram.com/metanewscommunity?gwpx=MXRlbTB6c3o4MmYyMA=="
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"

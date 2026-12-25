@@ -50,7 +50,7 @@ const channels = [
   {
     name: 'Instagram',
     handle: '@metanewsblockchain',
-    url: 'https://www.instagram.com/metanewsblockchain/',
+    url: 'https://www.instagram.com/metanewscommunity?gwpx=MXRlbTB6c3o4MmYyMA==',
     icon: <Instagram />
   },
   {
